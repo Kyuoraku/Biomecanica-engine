@@ -100,7 +100,7 @@
       "depende_de": [
         "S-02"
       ],
-      "estado": "en_review",
+      "estado": "hecho",
       "pr": 5
     },
     {
@@ -118,7 +118,7 @@
       "depende_de": [
         "S-01"
       ],
-      "estado": "en_review",
+      "estado": "hecho",
       "pr": 10
     },
     {
@@ -135,7 +135,7 @@
       "depende_de": [
         "B-01"
       ],
-      "estado": "pendiente",
+      "estado": "en_progreso",
       "pr": null
     },
     {
@@ -624,8 +624,25 @@
       ]
     },
     {
-      "id": "X-01",
+      "id": "M-08",
       "prioridad": 36,
+      "fase": "musculos",
+      "titulo": "Tilde de sistema nervioso",
+      "descripcion": "Un tilde \"Sistema nervioso\" en las opciones de capa que no muestra ninguna capa: al marcarlo aparece un mensaje cerrable y el tilde vuelve a quedar desmarcado.",
+      "criterios_aceptacion": [
+        "En las opciones de capa hay un tilde \"Sistema nervioso\", en español e inglés",
+        "Al marcarlo aparece el mensaje \"¿Para qué querrías ver el sistema nervioso?\" y el tilde queda desmarcado",
+        "El mensaje se cierra con su botón o con Escape, y la capa que estaba elegida no cambia"
+      ],
+      "depende_de": [
+        "M-02"
+      ],
+      "estado": "pendiente",
+      "pr": null
+    },
+    {
+      "id": "X-01",
+      "prioridad": 37,
       "fase": "ejercicios",
       "titulo": "Ejercicios como datos",
       "descripcion": "Formato de definición de ejercicio y carga de los 7 actuales desde ese formato.",
@@ -644,7 +661,7 @@
     },
     {
       "id": "X-02",
-      "prioridad": 37,
+      "prioridad": 38,
       "fase": "ejercicios",
       "titulo": "Peso muerto convencional",
       "descripcion": "Arranque desde el piso con barra sobre el mediopié.",
@@ -664,7 +681,7 @@
     },
     {
       "id": "X-03",
-      "prioridad": 38,
+      "prioridad": 39,
       "fase": "ejercicios",
       "titulo": "Hip thrust",
       "descripcion": "Apoyo de espalda en banco y extensión de cadera.",
@@ -683,7 +700,7 @@
     },
     {
       "id": "X-04",
-      "prioridad": 39,
+      "prioridad": 40,
       "fase": "ejercicios",
       "titulo": "Press banca",
       "descripcion": "Acostado, barra con trayectoria en J y retracción escapular.",
@@ -702,7 +719,7 @@
     },
     {
       "id": "X-05",
-      "prioridad": 40,
+      "prioridad": 41,
       "fase": "ejercicios",
       "titulo": "Press militar y remo",
       "descripcion": "Empujes y tirones verticales y horizontales de pie.",
@@ -721,7 +738,7 @@
     },
     {
       "id": "X-06",
-      "prioridad": 41,
+      "prioridad": 42,
       "fase": "ejercicios",
       "titulo": "Movimientos fuera del plano sagital",
       "descripcion": "Stance, valgo, rotaciones y ejercicios unilaterales (zancada).",

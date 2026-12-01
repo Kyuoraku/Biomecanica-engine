@@ -115,6 +115,7 @@ Vertical del mediopié (punteada), centro de masa del sistema (esfera blanca y n
 ## 6. Músculos
 
 - **Capas**: Huesos (sin músculos), Músculos (todos, sobre los huesos) y Solo activos (solo los que superan el umbral, con los huesos atenuados).
+- **Sistema nervioso**: un tilde más en las capas. Al marcarlo aparece el mensaje "¿Para qué querrías ver el sistema nervioso?", que se puede cerrar, y el tilde queda desmarcado. No muestra ninguna capa (pedido de Nico, 01/12/2026).
 - **Activos en rojo**: gris claro si el músculo está inactivo, de rosado a rojo intenso según su activación. Apagado, cada músculo vuelve al color anatómico.
 - **Activación**: estimación cualitativa de 0 a 1 por músculo según el ejercicio, la fase y la postura de cada modelo (por ejemplo, más glúteo con barra baja, más erectores cuanto más inclinado el torso). Se muestra el aviso "Estimación cualitativa. No es EMG". La tabla la valida Nico (**pendiente D-11**).
 - **Músculos**: cuádriceps, recto femoral, glúteo mayor y medio, isquiotibiales, aductor mayor, psoas ilíaco, gemelos, sóleo, tibial anterior, erectores espinales, recto abdominal, oblicuos, dorsal ancho, trapecio superior / medio / inferior, romboides, serrato anterior, deltoides, pectoral mayor, bíceps y tríceps.

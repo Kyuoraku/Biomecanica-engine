@@ -72,6 +72,15 @@ Centro de masa del sistema: `(Σ masa·posición + carga·barra) / (1 + carga)`,
 
 Derivados: flexión de rodilla = α + ψ; flexión de cadera = ψ + β.
 
+## Cinemática directa
+
+Con el tobillo en (0, alto del tobillo):
+
+- Rodilla = tobillo + tibia · (sen α, cos α).
+- Cadera = rodilla + fémur · (−sen ψ, cos ψ).
+- Hombro = cadera + torso · (sen β, cos β).
+- Centro de la cabeza: la cabeza se inclina 0,55·β y su centro queda a (cabeza+cuello − 0,065·H) del hombro en esa dirección (valores del prototipo).
+
 ## Solvers
 
 En todos el resultado es una postura en la que el centro de masa del sistema cae sobre el mediopié. Se resuelve por bisección (40 iteraciones, error menor a 0,1 mm), porque la posición del centro de masa es monótona en la variable que se busca.
