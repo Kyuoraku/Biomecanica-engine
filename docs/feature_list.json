@@ -135,8 +135,8 @@
       "depende_de": [
         "B-01"
       ],
-      "estado": "en_progreso",
-      "pr": null
+      "estado": "en_review",
+      "pr": 11
     },
     {
       "id": "B-03",
