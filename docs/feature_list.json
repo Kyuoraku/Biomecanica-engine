@@ -495,7 +495,7 @@
     },
     {
       "id": "U-07",
-      "prioridad": 44,
+      "prioridad": 45,
       "fase": "ui",
       "titulo": "Enviar sugerencias y peticiones",
       "descripcion": "Botón abajo a la derecha que abre en una pestaña nueva un formulario para mandarle un mensaje al desarrollador. Una función de Netlify guarda el mensaje en una tabla de Supabase.",
@@ -748,7 +748,7 @@
     },
     {
       "id": "X-08",
-      "prioridad": 45,
+      "prioridad": 43,
       "fase": "ejercicios",
       "titulo": "Glosario de terminología",
       "descripcion": "Términos técnicos como datos reutilizables (id, nombre, definición simple, articulaciones y acción, con qué se confunde, postura o paso que lo muestra), en español e inglés.",
@@ -765,7 +765,7 @@
     },
     {
       "id": "X-07",
-      "prioridad": 43,
+      "prioridad": 44,
       "fase": "ejercicios",
       "titulo": "Paso a paso del peso muerto",
       "descripcion": "Modo paso a paso en los pesos muertos: cada paso del armado y la ejecución tiene su postura, título y explicación; se avanza a mano o en automático con la misma animación.",
