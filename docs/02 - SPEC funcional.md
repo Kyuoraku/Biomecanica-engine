@@ -45,7 +45,7 @@ Una sola pantalla. En computadora tiene tres zonas (escena, panel lateral y pane
 - La pelvis marca con esferas del color del modelo las EIAS (adelante) y las EIPS (atrás), para leer la inclinación pélvica.
 - La lordosis lumbar cambia con la inclinación pélvica relativa al torso: más anteversión, más curva; con retroversión se aplana o se invierte.
 - **Silueta** opcional: volumen translúcido del cuerpo sobre el esqueleto.
-- **Malla anatómica realista** en vez de primitivas: **pendiente D-03**.
+- **Malla anatómica realista** en vez de primitivas, después del esqueleto procedural y revisando la licencia (D-03).
 
 ## 3. Modelos y filtros anatómicos
 
@@ -85,7 +85,7 @@ Todos comparten la regla de equilibrio: el centro de masa del sistema (cuerpo + 
 
 Cada ejercicio tiene un texto de "Qué mirar" con 2–4 puntos clave, en los dos idiomas.
 
-**Ejercicios adicionales** (dentro del producto; cuáles y en qué orden: **pendiente D-15**): peso muerto convencional, hip thrust, press banca, press militar, remo, dominada y zancada. Los que necesitan movimiento fuera del plano sagital (zancada, valgo, rotaciones) dependen de ampliar el solver (**pendiente D-12**).
+**Ejercicios adicionales** (dentro del producto, en este orden: D-15): peso muerto convencional, hip thrust, press banca, press militar, remo, dominada y zancada. Los que necesitan movimiento fuera del plano sagital (zancada, valgo, rotaciones) dependen de ampliar el solver (D-12).
 
 ## 5. Lecturas y advertencias
 
@@ -115,11 +115,12 @@ Vertical del mediopié (punteada), centro de masa del sistema (esfera blanca y n
 ## 6. Músculos
 
 - **Capas**: Huesos (sin músculos), Músculos (todos, sobre los huesos) y Solo activos (solo los que superan el umbral, con los huesos atenuados).
+- **Sistema nervioso**: un tilde más en las capas. Al marcarlo aparece el mensaje "¿Para qué querrías ver el sistema nervioso?", que se puede cerrar, y el tilde queda desmarcado. No muestra ninguna capa (pedido de Nico, 01/12/2026).
 - **Activos en rojo**: gris claro si el músculo está inactivo, de rosado a rojo intenso según su activación. Apagado, cada músculo vuelve al color anatómico.
-- **Activación**: estimación cualitativa de 0 a 1 por músculo según el ejercicio, la fase y la postura de cada modelo (por ejemplo, más glúteo con barra baja, más erectores cuanto más inclinado el torso). Se muestra el aviso "Estimación cualitativa. No es EMG". La tabla la valida Nico (**pendiente D-11**).
+- **Activación**: estimación cualitativa de 0 a 1 por músculo según el ejercicio, la fase y la postura de cada modelo (por ejemplo, más glúteo con barra baja, más erectores cuanto más inclinado el torso). Se muestra el aviso "Estimación cualitativa. No es EMG". La tabla la valida Nico (D-11).
 - **Músculos**: cuádriceps, recto femoral, glúteo mayor y medio, isquiotibiales, aductor mayor, psoas ilíaco, gemelos, sóleo, tibial anterior, erectores espinales, recto abdominal, oblicuos, dorsal ancho, trapecio superior / medio / inferior, romboides, serrato anterior, deltoides, pectoral mayor, bíceps y tríceps.
 - **Panel "Músculos involucrados"**: hasta 9 músculos ordenados por la activación del modelo A, con una barra por modelo.
-- **Tipo de contracción** (concéntrica, excéntrica, isométrica) por músculo: **pendiente D-11**.
+- **Tipo de contracción** (concéntrica, excéntrica, isométrica) por músculo y fase (D-11).
 
 ## 7. Idiomas
 
@@ -160,3 +161,28 @@ Reglas de usabilidad:
 | Exactitud | Proporciones y masas de una fuente citada (Winter); las simplificaciones están documentadas |
 | Calidad de código | Componentes modulares que respetan SOLID (ver SPEC técnica) |
 | Pruebas | Cada criterio de aceptación tiene un test de caso feliz y uno de caso triste, y hay tests que verifican que esos tests detectan fallas (ver SPEC técnica) |
+
+## Paso a paso del peso muerto
+
+En los ejercicios de peso muerto, un modo "Paso a paso" muestra cómo armar y ejecutar el levantamiento con la misma animación de los modelos. Cada paso tiene una postura, un título corto y una o dos líneas de explicación; se avanza con Anterior / Siguiente o en automático (con pausa). Orden propuesto, basado en la secuencia de armado más usada para el convencional:
+
+Cada paso se muestra en lenguaje simple y, debajo, con su término técnico, que sale del glosario de terminología (ver más abajo).
+
+| Paso | En simple | Término técnico |
+| --- | --- | --- |
+| 1. Pies | Ancho de cadera, puntas apenas afuera, barra sobre el mediopié (a unos 3 cm de las tibias) | Base de apoyo; barra sobre el mediopié |
+| 2. Agarre | Inclinarse desde la cadera sin mover la barra y agarrarla justo por fuera de las piernas, brazos rectos | Bisagra de cadera (flexión de cadera con columna neutra); agarre prono |
+| 3. Tibias a la barra | Llevar las rodillas adelante hasta que las tibias toquen la barra | Flexión de rodilla con dorsiflexión de tobillo |
+| 4. Pecho arriba y cola afuera | Poner la espalda derecha llevando el pecho arriba y "sacando la cola"; la cadera queda entre rodillas y hombros | Columna neutra (extensión torácica + anteversión pélvica hasta neutro) |
+| 5. Dorsales trabados | Apretar las axilas como si quisieras doblar la barra hacia las piernas; los hombros quedan apenas delante de la barra | Extensión de hombro isométrica con depresión escapular (dorsal ancho). **No es retracción escapular**: las escápulas no se juntan hacia atrás; retraerlas alarga el recorrido y saca la barra de la línea |
+| 6. Tensión | Tirar de la barra hasta que haga clic contra los discos, sin despegarla del piso | Pretensión (sacar el juego de la barra) |
+| 7. Empujar el piso | Empujar el piso con las piernas; la barra sube pegada a las piernas; cadera y hombros suben juntos hasta pasar las rodillas | Extensión de rodilla y cadera; trayectoria vertical de la barra |
+| 8. Bloqueo | Terminar parado, con cadera y rodillas estiradas a la vez, sin echar los hombros atrás | Extensión completa de cadera y rodilla; sin hiperextensión lumbar |
+
+## Terminología
+
+Los términos técnicos (por ejemplo "bisagra de cadera", "depresión escapular", "retracción escapular") viven en un glosario de datos reutilizable, en español e inglés. Cada término tiene: un id, el nombre, una definición simple, las articulaciones y la acción que describe, si se confunde con otro (por ejemplo, "dorsales trabados" ≠ "retracción escapular") y la postura o el paso que lo muestra con el movimiento correcto. Hoy lo usa el paso a paso (X-07); más adelante sale de ahí la wiki de terminología (W-01), donde cada término se ve con su animación.
+
+## Sugerencias y peticiones
+
+Abajo a la derecha hay un botón "Enviar sugerencias / peticiones" que abre un formulario en una pestaña nueva. Campos: mensaje (obligatorio, hasta 1000 caracteres, no vale vacío ni solo espacios), nombre y email (opcionales). Al enviarlo se guarda en una tabla de Supabase a través de una función de Netlify (D-21), para que lo lea el desarrollador.

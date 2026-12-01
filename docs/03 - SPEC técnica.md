@@ -106,11 +106,11 @@ interface Translator { t(key: string, params?: Record<string, unknown>): string;
 
 ## Escena 3D
 
-- **Motor**: Three.js (**pendiente D-02**). El prototipo usa Three.js r160 con OrbitControls.
+- **Motor**: Three.js (D-02). El prototipo usa Three.js r160 con OrbitControls.
 - **Esqueleto procedural**: huesos con un perfil de revolución que se estira entre dos articulaciones; pelvis, caja torácica y cráneo como grupos rígidos; escápulas con geometría dinámica; columna de 24 vértebras sobre tres curvas de Bézier.
 - **Músculos**: husos estirados entre dos puntos anatómicos; cada músculo del catálogo declara origen, inserción y grosor en fracción de la altura. Material propio por músculo para pintarlo según su activación.
 - **Puntos anatómicos**: se calculan en cada cuadro a partir de la postura. Los comparten huesos, músculos y etiquetas.
-- **Malla realista**: **pendiente D-03**. Si se adopta, solo cambia `scene/rig`.
+- **Malla realista** (D-03): se evalúa después del esqueleto procedural. Si se adopta, solo cambia `scene/rig`.
 - **Rendimiento**: se actualizan transformaciones, no se recrea geometría por cuadro. En pantallas chicas o de alta densidad se limita el pixel ratio a 2 y el mapa de sombras a 1024.
 - **Encuadre responsive**: la distancia de la cámara se ajusta a la relación de aspecto del contenedor para que los dos modelos entren enteros, también en vertical (teléfono).
 - **Táctil**: el canvas usa `touch-action: none` para que los gestos no hagan scroll de la página.
@@ -128,12 +128,12 @@ interface Translator { t(key: string, params?: Record<string, unknown>): string;
 
 - Breakpoints: 640 px y 1024 px (ver SPEC funcional, sección 8). Mobile first: el CSS base es el del teléfono y se agregan reglas hacia arriba.
 - La escena ocupa un contenedor que se redimensiona con `ResizeObserver`; la cámara se reencuadra al cambiar el tamaño o la orientación.
-- Librería de estilos: **pendiente D-19** (sugerencia: Tailwind, como en Etha Joyas).
+- Librería de estilos: Tailwind (D-19).
 
 ## Estado y URL
 
 - Estado: ejercicio, recorrido, carga, modelos (preset + parámetros), instante, play/pausa, velocidad, vista de cámara, capa, opciones e idioma.
-- Librería de estado: **pendiente D-01** (sugerencia: Zustand si se elige React).
+- Librería de estado: Zustand (D-01).
 - **Estado en la URL para evidencia**: `?ex=squatHigh&t=0.5&cam=lateral&layer=muscles&a=femurCorto&b=femurLargo&anim=0&lng=en`. Con `anim=0` la animación arranca pausada en `t` y sin transición de cámara. No es una función para el usuario final (no hay links compartibles); es la base del modo evidencia.
 
 ## Pruebas
@@ -172,7 +172,7 @@ interface Translator { t(key: string, params?: Record<string, unknown>): string;
 | Motor 3D | Decidido (D-02) | Three.js directo, encapsulado en `src/scene/` |
 | i18n | Decidido | i18next + i18next-browser-languagedetector |
 | Gestor de paquetes, tests, evidencia, lint | Decidido (D-08) | pnpm, Vitest, Playwright, Biome |
-| Estilos | Pendiente D-19 | Tailwind |
+| Estilos | Decidido (D-19) | Tailwind |
 | Hosting | Decidido (D-05) | Netlify, plan gratuito (sitio estático) |
 
 ## Riesgos técnicos

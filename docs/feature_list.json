@@ -100,7 +100,7 @@
       "depende_de": [
         "S-02"
       ],
-      "estado": "en_review",
+      "estado": "hecho",
       "pr": 5
     },
     {
@@ -118,7 +118,7 @@
       "depende_de": [
         "S-01"
       ],
-      "estado": "en_review",
+      "estado": "hecho",
       "pr": 10
     },
     {
@@ -135,8 +135,8 @@
       "depende_de": [
         "B-01"
       ],
-      "estado": "pendiente",
-      "pr": null
+      "estado": "en_review",
+      "pr": 11
     },
     {
       "id": "B-03",
@@ -490,11 +490,26 @@
       "depende_de": [
         "U-04"
       ],
-      "estado": "bloqueado",
-      "pr": null,
-      "bloqueado_por": [
-        "D-19"
-      ]
+      "estado": "pendiente",
+      "pr": null
+    },
+    {
+      "id": "U-07",
+      "prioridad": 45,
+      "fase": "ui",
+      "titulo": "Enviar sugerencias y peticiones",
+      "descripcion": "Botón abajo a la derecha que abre en una pestaña nueva un formulario para mandarle un mensaje al desarrollador. Una función de Netlify guarda el mensaje en una tabla de Supabase.",
+      "criterios_aceptacion": [
+        "Abajo a la derecha hay un botón \"Enviar sugerencias / peticiones\" que abre el formulario en una pestaña nueva",
+        "El formulario tiene mensaje (hasta 1000 caracteres) y nombre y email opcionales",
+        "Un mensaje vacío o con solo espacios no se envía y se avisa por qué",
+        "Un mensaje válido queda guardado y se confirma el envío"
+      ],
+      "depende_de": [
+        "S-05"
+      ],
+      "estado": "pendiente",
+      "pr": null
     },
     {
       "id": "M-01",
@@ -545,11 +560,8 @@
         "M-01",
         "B-09"
       ],
-      "estado": "bloqueado",
-      "pr": null,
-      "bloqueado_por": [
-        "D-11"
-      ]
+      "estado": "pendiente",
+      "pr": null
     },
     {
       "id": "M-04",
@@ -593,16 +605,15 @@
       "titulo": "Concéntrico, excéntrico e isométrico",
       "descripcion": "Distinguir el tipo de contracción por músculo y fase.",
       "criterios_aceptacion": [
-        "Cada músculo activo indica su tipo de contracción en el instante actual"
+        "Cada músculo activo indica si su contracción es concéntrica, excéntrica o isométrica en el instante actual",
+        "En la bajada de la sentadilla el cuádriceps es excéntrico y en la subida concéntrico",
+        "Con la animación pausada en el punto más bajo, los músculos activos son isométricos"
       ],
       "depende_de": [
         "M-03"
       ],
-      "estado": "bloqueado",
-      "pr": null,
-      "bloqueado_por": [
-        "D-11"
-      ]
+      "estado": "pendiente",
+      "pr": null
     },
     {
       "id": "M-07",
@@ -617,15 +628,29 @@
       "depende_de": [
         "E-03"
       ],
-      "estado": "bloqueado",
-      "pr": null,
-      "bloqueado_por": [
-        "D-03"
-      ]
+      "estado": "pendiente",
+      "pr": null
+    },
+    {
+      "id": "M-08",
+      "prioridad": 36,
+      "fase": "musculos",
+      "titulo": "Tilde de sistema nervioso",
+      "descripcion": "Un tilde \"Sistema nervioso\" en las opciones de capa que no muestra ninguna capa: al marcarlo aparece un mensaje cerrable y el tilde vuelve a quedar desmarcado.",
+      "criterios_aceptacion": [
+        "En las opciones de capa hay un tilde \"Sistema nervioso\", en español e inglés",
+        "Al marcarlo aparece el mensaje \"¿Para qué querrías ver el sistema nervioso?\" y el tilde queda desmarcado",
+        "El mensaje se cierra con su botón o con Escape, y la capa que estaba elegida no cambia"
+      ],
+      "depende_de": [
+        "M-02"
+      ],
+      "estado": "pendiente",
+      "pr": null
     },
     {
       "id": "X-01",
-      "prioridad": 36,
+      "prioridad": 37,
       "fase": "ejercicios",
       "titulo": "Ejercicios como datos",
       "descripcion": "Formato de definición de ejercicio y carga de los 7 actuales desde ese formato.",
@@ -636,35 +661,30 @@
       "depende_de": [
         "U-01"
       ],
-      "estado": "bloqueado",
-      "pr": null,
-      "bloqueado_por": [
-        "D-10"
-      ]
+      "estado": "pendiente",
+      "pr": null
     },
     {
       "id": "X-02",
-      "prioridad": 37,
+      "prioridad": 38,
       "fase": "ejercicios",
       "titulo": "Peso muerto convencional",
       "descripcion": "Arranque desde el piso con barra sobre el mediopié.",
       "criterios_aceptacion": [
-        "El centro de masa queda sobre el mediopié en todo el recorrido",
+        "La barra queda sobre el mediopié en todo el recorrido",
+        "El centro de masa del sistema queda dentro del pie (entre talón y punta) en todo el recorrido",
         "La barra arranca a la altura de los discos apoyados en el piso"
       ],
       "depende_de": [
         "X-01",
         "B-07"
       ],
-      "estado": "bloqueado",
-      "pr": null,
-      "bloqueado_por": [
-        "D-15"
-      ]
+      "estado": "pendiente",
+      "pr": null
     },
     {
       "id": "X-03",
-      "prioridad": 38,
+      "prioridad": 39,
       "fase": "ejercicios",
       "titulo": "Hip thrust",
       "descripcion": "Apoyo de espalda en banco y extensión de cadera.",
@@ -675,15 +695,12 @@
       "depende_de": [
         "X-01"
       ],
-      "estado": "bloqueado",
-      "pr": null,
-      "bloqueado_por": [
-        "D-15"
-      ]
+      "estado": "pendiente",
+      "pr": null
     },
     {
       "id": "X-04",
-      "prioridad": 39,
+      "prioridad": 40,
       "fase": "ejercicios",
       "titulo": "Press banca",
       "descripcion": "Acostado, barra con trayectoria en J y retracción escapular.",
@@ -694,15 +711,12 @@
       "depende_de": [
         "X-01"
       ],
-      "estado": "bloqueado",
-      "pr": null,
-      "bloqueado_por": [
-        "D-15"
-      ]
+      "estado": "pendiente",
+      "pr": null
     },
     {
       "id": "X-05",
-      "prioridad": 40,
+      "prioridad": 41,
       "fase": "ejercicios",
       "titulo": "Press militar y remo",
       "descripcion": "Empujes y tirones verticales y horizontales de pie.",
@@ -713,15 +727,12 @@
       "depende_de": [
         "X-01"
       ],
-      "estado": "bloqueado",
-      "pr": null,
-      "bloqueado_por": [
-        "D-15"
-      ]
+      "estado": "pendiente",
+      "pr": null
     },
     {
       "id": "X-06",
-      "prioridad": 41,
+      "prioridad": 42,
       "fase": "ejercicios",
       "titulo": "Movimientos fuera del plano sagital",
       "descripcion": "Stance, valgo, rotaciones y ejercicios unilaterales (zancada).",
@@ -732,12 +743,63 @@
       "depende_de": [
         "X-01"
       ],
-      "estado": "bloqueado",
-      "pr": null,
-      "bloqueado_por": [
-        "D-12",
-        "D-15"
-      ]
+      "estado": "pendiente",
+      "pr": null
+    },
+    {
+      "id": "X-08",
+      "prioridad": 43,
+      "fase": "ejercicios",
+      "titulo": "Glosario de terminología",
+      "descripcion": "Términos técnicos como datos reutilizables (id, nombre, definición simple, articulaciones y acción, con qué se confunde, postura o paso que lo muestra), en español e inglés.",
+      "criterios_aceptacion": [
+        "Cada término del glosario tiene nombre y definición en español e inglés, articulaciones y acción",
+        "Los 8 pasos del peso muerto apuntan a términos que existen en el glosario",
+        "Un término que se confunde con otro lo indica (por ejemplo, dorsales trabados no es retracción escapular)"
+      ],
+      "depende_de": [
+        "S-05"
+      ],
+      "estado": "pendiente",
+      "pr": null
+    },
+    {
+      "id": "X-07",
+      "prioridad": 44,
+      "fase": "ejercicios",
+      "titulo": "Paso a paso del peso muerto",
+      "descripcion": "Modo paso a paso en los pesos muertos: cada paso del armado y la ejecución tiene su postura, título y explicación; se avanza a mano o en automático con la misma animación.",
+      "criterios_aceptacion": [
+        "En un peso muerto se puede activar el modo paso a paso con los 8 pasos de la SPEC funcional, cada uno en lenguaje simple y con su término técnico, en español e inglés",
+        "Anterior y Siguiente cambian de paso y la postura anima hacia la del paso nuevo; en el primero no hay anterior y en el último no hay siguiente",
+        "En automático los pasos avanzan solos con una pausa entre cada uno y se pueden pausar",
+        "En cada paso la barra queda sobre el mediopié"
+      ],
+      "depende_de": [
+        "X-02",
+        "U-02",
+        "X-08"
+      ],
+      "estado": "pendiente",
+      "pr": null
+    },
+    {
+      "id": "W-01",
+      "prioridad": 46,
+      "fase": "wiki",
+      "titulo": "Wiki de terminología",
+      "descripcion": "Sección donde cada término del glosario se muestra con su definición y la animación del movimiento correcto.",
+      "criterios_aceptacion": [
+        "La wiki lista todos los términos del glosario, en español e inglés",
+        "Cada término muestra su definición y la animación del movimiento correcto",
+        "Un término que se confunde con otro enlaza al otro"
+      ],
+      "depende_de": [
+        "X-08",
+        "E-02"
+      ],
+      "estado": "pendiente",
+      "pr": null
     }
   ]
 }
