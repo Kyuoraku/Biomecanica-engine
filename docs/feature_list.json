@@ -490,10 +490,28 @@
       "depende_de": [
         "U-04"
       ],
+      "estado": "pendiente",
+      "pr": null
+    },
+    {
+      "id": "U-07",
+      "prioridad": 44,
+      "fase": "ui",
+      "titulo": "Enviar sugerencias y peticiones",
+      "descripcion": "Botón abajo a la derecha que abre en una pestaña nueva un formulario para mandarle un mensaje al desarrollador.",
+      "criterios_aceptacion": [
+        "Abajo a la derecha hay un botón \"Enviar sugerencias / peticiones\" que abre el formulario en una pestaña nueva",
+        "El formulario tiene mensaje (hasta 1000 caracteres) y nombre y email opcionales",
+        "Un mensaje vacío o con solo espacios no se envía y se avisa por qué",
+        "Un mensaje válido queda guardado y se confirma el envío"
+      ],
+      "depende_de": [
+        "S-05"
+      ],
       "estado": "bloqueado",
       "pr": null,
       "bloqueado_por": [
-        "D-19"
+        "D-21"
       ]
     },
     {
@@ -545,11 +563,8 @@
         "M-01",
         "B-09"
       ],
-      "estado": "bloqueado",
-      "pr": null,
-      "bloqueado_por": [
-        "D-11"
-      ]
+      "estado": "pendiente",
+      "pr": null
     },
     {
       "id": "M-04",
@@ -593,16 +608,15 @@
       "titulo": "Concéntrico, excéntrico e isométrico",
       "descripcion": "Distinguir el tipo de contracción por músculo y fase.",
       "criterios_aceptacion": [
-        "Cada músculo activo indica su tipo de contracción en el instante actual"
+        "Cada músculo activo indica si su contracción es concéntrica, excéntrica o isométrica en el instante actual",
+        "En la bajada de la sentadilla el cuádriceps es excéntrico y en la subida concéntrico",
+        "Con la animación pausada en el punto más bajo, los músculos activos son isométricos"
       ],
       "depende_de": [
         "M-03"
       ],
-      "estado": "bloqueado",
-      "pr": null,
-      "bloqueado_por": [
-        "D-11"
-      ]
+      "estado": "pendiente",
+      "pr": null
     },
     {
       "id": "M-07",
@@ -617,11 +631,8 @@
       "depende_de": [
         "E-03"
       ],
-      "estado": "bloqueado",
-      "pr": null,
-      "bloqueado_por": [
-        "D-03"
-      ]
+      "estado": "pendiente",
+      "pr": null
     },
     {
       "id": "M-08",
@@ -653,11 +664,8 @@
       "depende_de": [
         "U-01"
       ],
-      "estado": "bloqueado",
-      "pr": null,
-      "bloqueado_por": [
-        "D-10"
-      ]
+      "estado": "pendiente",
+      "pr": null
     },
     {
       "id": "X-02",
@@ -666,18 +674,16 @@
       "titulo": "Peso muerto convencional",
       "descripcion": "Arranque desde el piso con barra sobre el mediopié.",
       "criterios_aceptacion": [
-        "El centro de masa queda sobre el mediopié en todo el recorrido",
+        "La barra queda sobre el mediopié en todo el recorrido",
+        "El centro de masa del sistema queda dentro del pie (entre talón y punta) en todo el recorrido",
         "La barra arranca a la altura de los discos apoyados en el piso"
       ],
       "depende_de": [
         "X-01",
         "B-07"
       ],
-      "estado": "bloqueado",
-      "pr": null,
-      "bloqueado_por": [
-        "D-15"
-      ]
+      "estado": "pendiente",
+      "pr": null
     },
     {
       "id": "X-03",
@@ -692,11 +698,8 @@
       "depende_de": [
         "X-01"
       ],
-      "estado": "bloqueado",
-      "pr": null,
-      "bloqueado_por": [
-        "D-15"
-      ]
+      "estado": "pendiente",
+      "pr": null
     },
     {
       "id": "X-04",
@@ -711,11 +714,8 @@
       "depende_de": [
         "X-01"
       ],
-      "estado": "bloqueado",
-      "pr": null,
-      "bloqueado_por": [
-        "D-15"
-      ]
+      "estado": "pendiente",
+      "pr": null
     },
     {
       "id": "X-05",
@@ -730,11 +730,8 @@
       "depende_de": [
         "X-01"
       ],
-      "estado": "bloqueado",
-      "pr": null,
-      "bloqueado_por": [
-        "D-15"
-      ]
+      "estado": "pendiente",
+      "pr": null
     },
     {
       "id": "X-06",
@@ -749,12 +746,27 @@
       "depende_de": [
         "X-01"
       ],
-      "estado": "bloqueado",
-      "pr": null,
-      "bloqueado_por": [
-        "D-12",
-        "D-15"
-      ]
+      "estado": "pendiente",
+      "pr": null
+    },
+    {
+      "id": "X-07",
+      "prioridad": 43,
+      "fase": "ejercicios",
+      "titulo": "Paso a paso del peso muerto",
+      "descripcion": "Modo paso a paso en los pesos muertos: cada paso del armado y la ejecución tiene su postura, título y explicación; se avanza a mano o en automático con la misma animación.",
+      "criterios_aceptacion": [
+        "En un peso muerto se puede activar el modo paso a paso con los 8 pasos de la SPEC funcional, en español e inglés",
+        "Anterior y Siguiente cambian de paso y la postura anima hacia la del paso nuevo; en el primero no hay anterior y en el último no hay siguiente",
+        "En automático los pasos avanzan solos con una pausa entre cada uno y se pueden pausar",
+        "En cada paso la barra queda sobre el mediopié"
+      ],
+      "depende_de": [
+        "X-02",
+        "U-02"
+      ],
+      "estado": "pendiente",
+      "pr": null
     }
   ]
 }

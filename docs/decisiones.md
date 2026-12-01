@@ -27,24 +27,28 @@ Toda decisión de diseño o arquitectura la toma Nico. Este archivo registra las
 | D-08 | Herramientas de calidad | pnpm, Vitest, Playwright y Biome. CI en GitHub Actions como check obligatorio de `main` |
 | D-05 | Hosting | Netlify, plan gratuito, deploy desde `main` |
 | D-02 | Motor 3D | Three.js directo, encapsulado en `src/scene/` |
+| D-03 | Representación del cuerpo | Arrancar con el esqueleto procedural del prototipo y evaluar después una malla anatómica con rig, revisando la licencia (las CC BY-SA obligan a liberar lo derivado) |
+| D-10 | Formato de ejercicio como datos | JSON con tipo de solver, recorrido, carga por defecto, vista de cámara, claves de texto y tabla de músculos |
+| D-11 | Tabla de activación muscular | Nico valida la tabla por ejercicio y fase. Se distingue concéntrico, excéntrico e isométrico |
+| D-12 | Movimientos fuera del plano sagital | Se amplía el solver para stance, valgo, rotaciones y ejercicios unilaterales |
+| D-15 | Ejercicios adicionales y su orden | Peso muerto convencional, hip thrust, press banca, press militar, remo, dominada, zancada |
+| D-19 | Librería de estilos | Tailwind |
+| D-20 | Criterio de equilibrio en tirones desde el piso | Barra sobre el mediopié y centro de masa del sistema dentro del pie (no exactamente sobre el mediopié). "Powerlifting" = convencional de competencia |
+| — | Paso a paso del peso muerto | Mostrar la técnica por pasos con la misma animación, avanzando a mano o en automático (X-07) |
+| — | Sugerencias y peticiones | Botón abajo a la derecha "Enviar sugerencias / peticiones" que abre un formulario en pestaña nueva: mensaje de hasta 1000 caracteres (no vacío ni solo espacios), nombre y email opcionales. Se guarda en una tabla nueva (U-07) |
 | — | Contexto para continuar | Un proyecto en la web de Claude con todo el contexto para seguir el desarrollo en un hilo |
 
 ## Pendientes
 
 | ID | Tema | Quién | Sugerencia de Claude | Bloquea |
 | --- | --- | --- | --- | --- |
-| D-03 | Representación del cuerpo | Nico | Arrancar con el esqueleto procedural del prototipo y evaluar después una malla anatómica con rig. Ojo con las licencias (las CC BY-SA obligan a liberar lo derivado) | M-07 |
-| D-10 | Formato de ejercicio como datos | Nico | JSON con tipo de solver, recorrido, carga por defecto, vista de cámara, claves de texto y tabla de músculos | X-01 |
-| D-11 | Tabla de activación muscular | Nico | Nico valida la tabla por ejercicio y fase del prototipo; decidir si se distingue concéntrico, excéntrico e isométrico | M-03, M-06 |
-| D-12 | Movimientos fuera del plano sagital | Nico | Stance, valgo, rotaciones y ejercicios unilaterales necesitan ampliar el solver | X-06 |
-| D-15 | Ejercicios adicionales y su orden | Nico | Peso muerto convencional, hip thrust, press banca, press militar, remo, dominada, zancada | X-02 a X-06 |
-| D-19 | Librería de estilos | Nico | Tailwind, como en Etha Joyas | U-06 |
+| D-21 | Dónde se guardan las sugerencias | Nico | Netlify Forms: el sitio sigue estático, sin servidor propio; los mensajes quedan en el panel de Netlify (100 por mes gratis) con aviso por email. Alternativa si se quiere una tabla consultable: una función de Netlify que escribe en Supabase (Postgres gratis) | U-07 |
 
 ## Descartadas
 
 | ID | Tema | Motivo |
 | --- | --- | --- |
-| D-04 | Backend, base de datos y auth | Sitio público sin cuentas ni datos guardados |
+| D-04 | Backend, base de datos y auth | Sitio público sin cuentas. Excepción: los mensajes de sugerencias (D-21) |
 | D-06 | Alcance (herramienta propia o producto para entrenadores) | Resuelto: sitio público para demostraciones |
 | D-09 | Perfiles de alumnos | Fuera de alcance |
 | D-13 | Soporte en celular y tablet | Resuelto: responsive obligatorio |
