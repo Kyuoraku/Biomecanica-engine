@@ -8,7 +8,7 @@ Antes de trabajar, leé lo que aplique de `docs/`: visión, SPEC funcional, SPEC
 - Una feature con algo en `bloqueado_por` no se empieza.
 - Un PR por feature, con sus criterios, capturas en `screenshots/<id>/` y tests que prueban esos criterios.
 - El motor biomecánico (`src/biomechanics/`) es TypeScript puro: no importa nada de la escena 3D ni de la UI.
-- Una sola versión, sitio público, sin backend ni base de datos.
+- Una sola versión, sitio público, sin cuentas. Única base de datos: la tabla de sugerencias en Supabase (D-21), detrás de una función de Netlify; ninguna clave en el repo.
 - Ningún número anatómico suelto en el código: proporciones, masas y límites viven en `src/constants/` y salen de `docs/04 - Modelo biomecánico.md`.
 
 ## Preferencias de código

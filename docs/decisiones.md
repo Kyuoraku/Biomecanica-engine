@@ -36,19 +36,20 @@ Toda decisión de diseño o arquitectura la toma Nico. Este archivo registra las
 | D-20 | Criterio de equilibrio en tirones desde el piso | Barra sobre el mediopié y centro de masa del sistema dentro del pie (no exactamente sobre el mediopié). "Powerlifting" = convencional de competencia |
 | — | Paso a paso del peso muerto | Mostrar la técnica por pasos con la misma animación, avanzando a mano o en automático (X-07) |
 | — | Sugerencias y peticiones | Botón abajo a la derecha "Enviar sugerencias / peticiones" que abre un formulario en pestaña nueva: mensaje de hasta 1000 caracteres (no vacío ni solo espacios), nombre y email opcionales. Se guarda en una tabla nueva (U-07) |
+| D-21 | Dónde se guardan las sugerencias | Supabase: una función de Netlify recibe el formulario y escribe en una tabla de Supabase. La clave de Supabase vive en las variables de entorno de Netlify, nunca en el repo |
+| — | Terminología | Cada paso o indicación técnica se muestra en lenguaje simple y además con su término técnico. A futuro, una wiki de terminología que muestre cada término con su movimiento correcto (W-01) |
 | — | Contexto para continuar | Un proyecto en la web de Claude con todo el contexto para seguir el desarrollo en un hilo |
 
 ## Pendientes
 
 | ID | Tema | Quién | Sugerencia de Claude | Bloquea |
 | --- | --- | --- | --- | --- |
-| D-21 | Dónde se guardan las sugerencias | Nico | Netlify Forms: el sitio sigue estático, sin servidor propio; los mensajes quedan en el panel de Netlify (100 por mes gratis) con aviso por email. Alternativa si se quiere una tabla consultable: una función de Netlify que escribe en Supabase (Postgres gratis) | U-07 |
 
 ## Descartadas
 
 | ID | Tema | Motivo |
 | --- | --- | --- |
-| D-04 | Backend, base de datos y auth | Sitio público sin cuentas. Excepción: los mensajes de sugerencias (D-21) |
+| D-04 | Backend, base de datos y auth | Sitio público sin cuentas. Única excepción: los mensajes de sugerencias, en Supabase (D-21) |
 | D-06 | Alcance (herramienta propia o producto para entrenadores) | Resuelto: sitio público para demostraciones |
 | D-09 | Perfiles de alumnos | Fuera de alcance |
 | D-13 | Soporte en celular y tablet | Resuelto: responsive obligatorio |

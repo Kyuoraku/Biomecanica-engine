@@ -498,7 +498,7 @@
       "prioridad": 44,
       "fase": "ui",
       "titulo": "Enviar sugerencias y peticiones",
-      "descripcion": "Botón abajo a la derecha que abre en una pestaña nueva un formulario para mandarle un mensaje al desarrollador.",
+      "descripcion": "Botón abajo a la derecha que abre en una pestaña nueva un formulario para mandarle un mensaje al desarrollador. Una función de Netlify guarda el mensaje en una tabla de Supabase.",
       "criterios_aceptacion": [
         "Abajo a la derecha hay un botón \"Enviar sugerencias / peticiones\" que abre el formulario en una pestaña nueva",
         "El formulario tiene mensaje (hasta 1000 caracteres) y nombre y email opcionales",
@@ -508,11 +508,8 @@
       "depende_de": [
         "S-05"
       ],
-      "estado": "bloqueado",
-      "pr": null,
-      "bloqueado_por": [
-        "D-21"
-      ]
+      "estado": "pendiente",
+      "pr": null
     },
     {
       "id": "M-01",
@@ -750,20 +747,56 @@
       "pr": null
     },
     {
+      "id": "X-08",
+      "prioridad": 45,
+      "fase": "ejercicios",
+      "titulo": "Glosario de terminología",
+      "descripcion": "Términos técnicos como datos reutilizables (id, nombre, definición simple, articulaciones y acción, con qué se confunde, postura o paso que lo muestra), en español e inglés.",
+      "criterios_aceptacion": [
+        "Cada término del glosario tiene nombre y definición en español e inglés, articulaciones y acción",
+        "Los 8 pasos del peso muerto apuntan a términos que existen en el glosario",
+        "Un término que se confunde con otro lo indica (por ejemplo, dorsales trabados no es retracción escapular)"
+      ],
+      "depende_de": [
+        "S-05"
+      ],
+      "estado": "pendiente",
+      "pr": null
+    },
+    {
       "id": "X-07",
       "prioridad": 43,
       "fase": "ejercicios",
       "titulo": "Paso a paso del peso muerto",
       "descripcion": "Modo paso a paso en los pesos muertos: cada paso del armado y la ejecución tiene su postura, título y explicación; se avanza a mano o en automático con la misma animación.",
       "criterios_aceptacion": [
-        "En un peso muerto se puede activar el modo paso a paso con los 8 pasos de la SPEC funcional, en español e inglés",
+        "En un peso muerto se puede activar el modo paso a paso con los 8 pasos de la SPEC funcional, cada uno en lenguaje simple y con su término técnico, en español e inglés",
         "Anterior y Siguiente cambian de paso y la postura anima hacia la del paso nuevo; en el primero no hay anterior y en el último no hay siguiente",
         "En automático los pasos avanzan solos con una pausa entre cada uno y se pueden pausar",
         "En cada paso la barra queda sobre el mediopié"
       ],
       "depende_de": [
         "X-02",
-        "U-02"
+        "U-02",
+        "X-08"
+      ],
+      "estado": "pendiente",
+      "pr": null
+    },
+    {
+      "id": "W-01",
+      "prioridad": 46,
+      "fase": "wiki",
+      "titulo": "Wiki de terminología",
+      "descripcion": "Sección donde cada término del glosario se muestra con su definición y la animación del movimiento correcto.",
+      "criterios_aceptacion": [
+        "La wiki lista todos los términos del glosario, en español e inglés",
+        "Cada término muestra su definición y la animación del movimiento correcto",
+        "Un término que se confunde con otro enlaza al otro"
+      ],
+      "depende_de": [
+        "X-08",
+        "E-02"
       ],
       "estado": "pendiente",
       "pr": null

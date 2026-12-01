@@ -166,15 +166,23 @@ Reglas de usabilidad:
 
 En los ejercicios de peso muerto, un modo "Paso a paso" muestra cómo armar y ejecutar el levantamiento con la misma animación de los modelos. Cada paso tiene una postura, un título corto y una o dos líneas de explicación; se avanza con Anterior / Siguiente o en automático (con pausa). Orden propuesto, basado en la secuencia de armado más usada para el convencional:
 
-1. **Pies**: ancho de cadera, puntas apenas afuera, barra sobre el mediopié (a unos 3 cm de las tibias).
-2. **Agarre**: bisagra de cadera sin mover la barra y agarre justo por fuera de las piernas, brazos rectos.
-3. **Tibias a la barra**: rodillas hacia adelante hasta que las tibias tocan la barra.
-4. **Pecho arriba y cadera atrás**: la espalda se pone neutra llevando el pecho arriba y "sacando la cola"; la cadera queda entre rodillas y hombros.
-5. **Dorsales trabados**: escápulas firmes y hombros apenas delante de la barra ("proteger las axilas"); no se retraen de más, para no alargar el recorrido.
-6. **Tensión**: sacar el juego de la barra (el clic contra los discos) sin despegarla.
-7. **Empujar el piso**: la barra sube pegada a las piernas sobre el mediopié; cadera y hombros suben juntos hasta pasar las rodillas.
-8. **Bloqueo**: cadera y rodillas extendidas a la vez, sin echar los hombros atrás.
+Cada paso se muestra en lenguaje simple y, debajo, con su término técnico, que sale del glosario de terminología (ver más abajo).
+
+| Paso | En simple | Término técnico |
+| --- | --- | --- |
+| 1. Pies | Ancho de cadera, puntas apenas afuera, barra sobre el mediopié (a unos 3 cm de las tibias) | Base de apoyo; barra sobre el mediopié |
+| 2. Agarre | Inclinarse desde la cadera sin mover la barra y agarrarla justo por fuera de las piernas, brazos rectos | Bisagra de cadera (flexión de cadera con columna neutra); agarre prono |
+| 3. Tibias a la barra | Llevar las rodillas adelante hasta que las tibias toquen la barra | Flexión de rodilla con dorsiflexión de tobillo |
+| 4. Pecho arriba y cola afuera | Poner la espalda derecha llevando el pecho arriba y "sacando la cola"; la cadera queda entre rodillas y hombros | Columna neutra (extensión torácica + anteversión pélvica hasta neutro) |
+| 5. Dorsales trabados | Apretar las axilas como si quisieras doblar la barra hacia las piernas; los hombros quedan apenas delante de la barra | Extensión de hombro isométrica con depresión escapular (dorsal ancho). **No es retracción escapular**: las escápulas no se juntan hacia atrás; retraerlas alarga el recorrido y saca la barra de la línea |
+| 6. Tensión | Tirar de la barra hasta que haga clic contra los discos, sin despegarla del piso | Pretensión (sacar el juego de la barra) |
+| 7. Empujar el piso | Empujar el piso con las piernas; la barra sube pegada a las piernas; cadera y hombros suben juntos hasta pasar las rodillas | Extensión de rodilla y cadera; trayectoria vertical de la barra |
+| 8. Bloqueo | Terminar parado, con cadera y rodillas estiradas a la vez, sin echar los hombros atrás | Extensión completa de cadera y rodilla; sin hiperextensión lumbar |
+
+## Terminología
+
+Los términos técnicos (por ejemplo "bisagra de cadera", "depresión escapular", "retracción escapular") viven en un glosario de datos reutilizable, en español e inglés. Cada término tiene: un id, el nombre, una definición simple, las articulaciones y la acción que describe, si se confunde con otro (por ejemplo, "dorsales trabados" ≠ "retracción escapular") y la postura o el paso que lo muestra con el movimiento correcto. Hoy lo usa el paso a paso (X-07); más adelante sale de ahí la wiki de terminología (W-01), donde cada término se ve con su animación.
 
 ## Sugerencias y peticiones
 
-Abajo a la derecha hay un botón "Enviar sugerencias / peticiones" que abre un formulario en una pestaña nueva. Campos: mensaje (obligatorio, hasta 1000 caracteres, no vale vacío ni solo espacios), nombre y email (opcionales). Al enviarlo se guarda para que lo lea el desarrollador. Dónde se guarda: **pendiente D-21**.
+Abajo a la derecha hay un botón "Enviar sugerencias / peticiones" que abre un formulario en una pestaña nueva. Campos: mensaje (obligatorio, hasta 1000 caracteres, no vale vacío ni solo espacios), nombre y email (opcionales). Al enviarlo se guarda en una tabla de Supabase a través de una función de Netlify (D-21), para que lo lea el desarrollador.
