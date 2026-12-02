@@ -524,8 +524,8 @@
       "depende_de": [
         "S-05"
       ],
-      "estado": "en_progreso",
-      "pr": null
+      "estado": "en_review",
+      "pr": 13
     },
     {
       "id": "M-01",
