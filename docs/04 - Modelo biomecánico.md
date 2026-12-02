@@ -117,7 +117,7 @@ De pie. El borde medial está a d de la columna, 0,04·H en posición neutra (�
 
 ### Brazos
 
-Cinemática inversa de dos segmentos en 3D, con un vector de polo que decide hacia dónde apunta el codo: abajo y atrás con barra trasera, adelante y arriba con barra frontal, atrás en la bisagra y colgando. Agarre (mitad del ancho, en H): alta 0,24, baja 0,20, frontal 0,115, colgando 0,11.
+Cinemática inversa de dos segmentos en 3D, con un vector de polo que decide hacia dónde apunta el codo: abajo y atrás con barra trasera, adelante y arriba con barra frontal, atrás en la bisagra y colgando. Agarre (mitad del ancho, en H): alta 0,24, baja 0,20, frontal 0,115, colgando 0,11. En la bisagra se usa el mismo ancho que colgando (0,11). Vectores de polo (x, y, z), los del prototipo: barra alta y baja (−0,5, −1, 0,4); frontal (1, 0,5, 0,4); bisagra (−1, 0, 0,3); colgando (−1, 0, 0,2). Colgando, la mano apunta al 99 % del largo del brazo debajo del hombro y 0,01·H hacia afuera. Si el objetivo queda fuera de alcance, el brazo se extiende hacia él sin estirar los segmentos.
 
 ## Lecturas
 
