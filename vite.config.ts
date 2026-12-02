@@ -1,8 +1,9 @@
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vitest/config";
+import { servePrototype } from "./build/servePrototype";
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), servePrototype()],
   test: {
     environment: "jsdom",
     setupFiles: ["tests/setup.ts"],

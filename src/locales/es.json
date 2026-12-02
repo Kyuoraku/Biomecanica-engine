@@ -1,7 +1,8 @@
 {
   "home": {
     "title": "Biomecánica Lab",
-    "subtitle": "Modelos humanos en 3D para entender cómo se mueve cada cuerpo en cada ejercicio"
+    "subtitle": "Modelos humanos en 3D para entender cómo se mueve cada cuerpo en cada ejercicio",
+    "prototypeLink": "Ver prototipo"
   },
   "language": {
     "label": "Idioma",

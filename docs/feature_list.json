@@ -66,7 +66,7 @@
     },
     {
       "id": "S-04",
-      "prioridad": 4,
+      "prioridad": 13,
       "fase": "setup",
       "titulo": "Estado en la URL y modo evidencia",
       "descripcion": "La URL define ejercicio, instante, cámara, capa, modelos e idioma; con anim=0 la escena arranca pausada y el canvas avisa con data-ready cuando terminó de dibujar.",
@@ -85,7 +85,7 @@
     },
     {
       "id": "S-05",
-      "prioridad": 5,
+      "prioridad": 4,
       "fase": "setup",
       "titulo": "Idiomas: español e inglés",
       "descripcion": "i18next con es.json y en.json, detección automática (elección previa en localStorage y después idioma del navegador), desplegable en el encabezado, formato de números por idioma y chequeo de claves.",
@@ -105,7 +105,7 @@
     },
     {
       "id": "B-01",
-      "prioridad": 7,
+      "prioridad": 5,
       "fase": "motor",
       "titulo": "Modelo antropométrico y presets",
       "descripcion": "buildModel convierte los parámetros (altura y % de segmentos) en longitudes; presets de la SPEC; cabeza+cuello toma lo que sobra. Constantes de Winter en src/constants.",
@@ -123,7 +123,7 @@
     },
     {
       "id": "B-02",
-      "prioridad": 8,
+      "prioridad": 6,
       "fase": "motor",
       "titulo": "Cinemática directa sagital",
       "descripcion": "Posiciones de tobillo, rodilla, cadera, hombro y cabeza a partir de α, ψ y β.",
@@ -140,7 +140,7 @@
     },
     {
       "id": "B-03",
-      "prioridad": 9,
+      "prioridad": 7,
       "fase": "motor",
       "titulo": "Cinemática inversa de brazos",
       "descripcion": "IK de dos segmentos en 3D con vector de polo, y agarres por tipo de barra.",
@@ -152,12 +152,12 @@
       "depende_de": [
         "B-02"
       ],
-      "estado": "en_review",
+      "estado": "hecho",
       "pr": 12
     },
     {
       "id": "B-04",
-      "prioridad": 10,
+      "prioridad": 11,
       "fase": "motor",
       "titulo": "Centro de masa segmentario",
       "descripcion": "Centro de masa del cuerpo con las masas de Winter y del sistema con la carga.",
@@ -175,7 +175,7 @@
     },
     {
       "id": "B-05",
-      "prioridad": 11,
+      "prioridad": 12,
       "fase": "motor",
       "titulo": "Solver de sentadilla",
       "descripcion": "Barra alta, baja y frontal: recorrido por flexión de muslo, avance de rodilla hasta el tope de dorsiflexión y búsqueda del torso que equilibra sobre el mediopié.",
@@ -193,7 +193,7 @@
     },
     {
       "id": "B-06",
-      "prioridad": 12,
+      "prioridad": 14,
       "fase": "motor",
       "titulo": "Compensación pélvica en sentadilla",
       "descripcion": "Si la flexión de cadera necesaria supera la disponible, el exceso se pasa a retroversión.",
@@ -210,7 +210,7 @@
     },
     {
       "id": "B-07",
-      "prioridad": 13,
+      "prioridad": 15,
       "fase": "motor",
       "titulo": "Solver de bisagra / RDL",
       "descripcion": "Torso por recorrido, barra pegada a las piernas sobre el mediopié, búsqueda de cuánto va la cadera hacia atrás y compensación lumbar por límite de isquios.",
@@ -227,7 +227,7 @@
     },
     {
       "id": "B-08",
-      "prioridad": 14,
+      "prioridad": 16,
       "fase": "motor",
       "titulo": "Pelvis y escápulas",
       "descripcion": "Postura de pie equilibrada, oscilación de la inclinación pélvica y estados escapulares (retracción/protracción, elevación/depresión).",
@@ -244,7 +244,7 @@
     },
     {
       "id": "B-09",
-      "prioridad": 15,
+      "prioridad": 17,
       "fase": "motor",
       "titulo": "Lecturas y advertencias",
       "descripcion": "Brazos de momento, ratio, profundidad y las advertencias de la SPEC funcional.",
@@ -264,7 +264,7 @@
     },
     {
       "id": "E-01",
-      "prioridad": 16,
+      "prioridad": 9,
       "fase": "escena",
       "titulo": "Escena base",
       "descripcion": "Canvas 3D con luces, sombras, piso, grilla de 10 cm y cámara orbital.",
@@ -281,7 +281,7 @@
     },
     {
       "id": "E-02",
-      "prioridad": 17,
+      "prioridad": 10,
       "fase": "escena",
       "titulo": "Esqueleto procedural",
       "descripcion": "Huesos de piernas, brazos, pies y manos estirados entre articulaciones según la postura.",
@@ -509,6 +509,22 @@
         "S-05"
       ],
       "estado": "pendiente",
+      "pr": null
+    },
+    {
+      "id": "U-08",
+      "prioridad": 8,
+      "fase": "ui",
+      "titulo": "Acceso al prototipo",
+      "descripcion": "Link en el encabezado al prototipo original, servido en /prototipo/, para ofrecer las dos alternativas.",
+      "criterios_aceptacion": [
+        "El encabezado tiene un link \"Ver prototipo\" (\"See prototype\" en inglés) que lleva a /prototipo/",
+        "/prototipo/ sirve el prototipo original y su escena 3D se dibuja"
+      ],
+      "depende_de": [
+        "S-05"
+      ],
+      "estado": "en_progreso",
       "pr": null
     },
     {
