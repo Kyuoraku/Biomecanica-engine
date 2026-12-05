@@ -31,3 +31,5 @@ export const RESIZED_VIEWPORT = { width: 900, height: 700 } as const;
 export const DISTANCE_TOLERANCE_M = 1e-6;
 
 export const CELL_PRECISION_DIGITS = 6;
+
+export const INTERACTION_TEST_TIMEOUT_MS = 120_000;

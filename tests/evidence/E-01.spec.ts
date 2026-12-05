@@ -3,11 +3,14 @@ import { READY_ATTRIBUTE } from "../../src/constants/scene";
 import {
   DRAG_DISTANCE_PX,
   DRAG_STEPS,
+  INTERACTION_TEST_TIMEOUT_MS,
   RESIZED_VIEWPORT,
   SETTLE_MS,
   WHEEL_DELTA_PX,
 } from "../constants/scene";
 import { captureEvidence } from "../helpers/evidence";
+
+test.describe.configure({ timeout: INTERACTION_TEST_TIMEOUT_MS });
 
 const canvasSelector = `canvas[${READY_ATTRIBUTE}="true"]`;
 
