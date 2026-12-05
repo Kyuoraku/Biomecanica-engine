@@ -9,9 +9,9 @@ test("[S-02.3][evidencia] las capturas usan WebGL por software en el viewport de
   await page.goto("/");
   const renderer = await readWebGlRenderer(page);
   expect(renderer).toMatch(SOFTWARE_RENDERER_PATTERN);
-  writeEvidenceData(testInfo, "S-02", "S-02.3-webgl-por-software", {
+  writeEvidenceData(testInfo, "S-02.3-webgl-por-software", {
     renderer,
     viewport: page.viewportSize(),
   });
-  await captureEvidence(page, testInfo, "S-02", "S-02.3-webgl-por-software", false);
+  await captureEvidence(page, testInfo, "S-02.3-webgl-por-software", false);
 });

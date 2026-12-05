@@ -1,10 +1,13 @@
+import { SceneCanvas } from "./SceneCanvas";
 import { SiteHeader } from "./SiteHeader";
 
 export function HomePage() {
   return (
     <div className="home">
       <SiteHeader />
-      <main className="home__content" />
+      <main className="home__content">
+        <SceneCanvas />
+      </main>
     </div>
   );
 }

@@ -11,7 +11,7 @@ Toda decisión de diseño o arquitectura la toma Nico. Este archivo registra las
 | — | Vista | El modelo se rota en 3D y se ve desde cualquier posición |
 | — | Prototipo | El prototipo es la base aprobada ("me parece excelente") |
 | — | Capas | Ver músculos en vez de huesos y marcar en rojo los músculos involucrados en el ejercicio |
-| — | Forma de trabajo | La misma metodología que Etha Joyas: `feature_list.json`, una feature atómica por PR, evidencia en `screenshots/<id>/`, tests. Ver `flujo-de-trabajo.md` |
+| — | Forma de trabajo | La misma metodología que Etha Joyas: `feature_list.json`, una feature atómica por PR, evidencia en `evidence/pr-<número>/` y en la descripción del PR, tests. Ver `flujo-de-trabajo.md` |
 | — | Ubicación | Carpeta propia en Documents (`Biomecanica Lab`) con repositorio de Git |
 | — | Versiones | No hay v1, v1.5 ni v2: el producto se desarrolla de principio a fin en una sola versión |
 | — | Tipo de sitio | Sitio público donde la gente lo usa para hacer demostraciones. Sin cuentas, perfiles de alumnos ni links compartibles |
@@ -38,12 +38,15 @@ Toda decisión de diseño o arquitectura la toma Nico. Este archivo registra las
 | — | Sugerencias y peticiones | Botón abajo a la derecha "Enviar sugerencias / peticiones" que abre un formulario en pestaña nueva: mensaje de hasta 1000 caracteres (no vacío ni solo espacios), nombre y email opcionales. Se guarda en una tabla nueva (U-07) |
 | D-21 | Dónde se guardan las sugerencias | Supabase: una función de Netlify recibe el formulario y escribe en una tabla de Supabase. La clave de Supabase vive en las variables de entorno de Netlify, nunca en el repo |
 | — | Terminología | Cada paso o indicación técnica se muestra en lenguaje simple y además con su término técnico. A futuro, una wiki de terminología que muestre cada término con su movimiento correcto (W-01) |
+| — | Evidencia por PR | Desde el 04/12/2026: capturas en `evidence/pr-<número>/` y adjuntas en la descripción del PR. Un solo PR abierto a la vez; el siguiente arranca apenas se mergea el anterior. Claude se suscribe a cada PR para atender comentarios |
+| — | Actores | Por defecto se muestra un solo actor; un botón agrega otro, con sus propias características (U-10) |
 | — | Contexto para continuar | Un proyecto en la web de Claude con todo el contexto para seguir el desarrollo en un hilo |
 
 ## Pendientes
 
 | ID | Tema | Quién | Sugerencia de Claude | Bloquea |
 | --- | --- | --- | --- | --- |
+| D-22 | Fuente anatómica 3D y de contenido para el detalle de articulaciones y la base de conocimientos | Nico | Modelos de **Z-Anatomy** (huesos, músculos, tendones y ligamentos con sus nombres; licencia CC BY-SA 4.0, derivada de BodyParts3D) en una carpeta de assets con su propia licencia y atribución, sin cambiar la MIT del código. Textos de la base de conocimientos redactados por Claude con referencias a fuentes abiertas (OpenStax *Anatomy and Physiology*, CC BY 4.0). Alternativas: BodyParts3D directo (CC BY-SA 2.1 JP, menos curado) o un modelo comercial (Zygote, pago) | A-01, K-01 |
 
 ## Descartadas
 

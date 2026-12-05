@@ -14,7 +14,7 @@ Reglas definidas por Nico, las mismas que en Etha Joyas, adaptadas a una app 3D.
 - Cada criterio de aceptación se identifica como `<feature>.<n>` (`B-05.2` = segundo criterio de B-05).
 - Un PR por feature. El PR incluye:
   - los criterios de aceptación de la feature;
-  - las capturas que demuestran cada criterio, en `screenshots/<id-de-feature>/`;
+  - las capturas que demuestran cada criterio, en `evidence/pr-<número>/` y mostradas como imágenes en la descripción del PR;
   - los tests de cada criterio (caso feliz y caso triste).
 - Al abrir un PR, la feature pasa a `en_review` y se carga el número de PR en `feature_list.json`. Al mergear, pasa a `hecho`.
 - Claude se suscribe a cada PR y lo mantiene actualizado: resuelve conflictos y responde las preguntas de Nico.
@@ -33,7 +33,8 @@ Reglas definidas por Nico, las mismas que en Etha Joyas, adaptadas a una app 3D.
 
 ## Evidencia
 
-- Las capturas se generan con Playwright, una por criterio de aceptación como mínimo, en `screenshots/<id>/`.
+- Las capturas se generan con Playwright, una por criterio de aceptación como mínimo: `EVIDENCE_PR=<número> pnpm evidence tests/evidence/<id>.spec.ts` las deja en `evidence/pr-<número>/`. Sin la variable van a `evidence/local/`, que no se versiona.
+- Un solo PR abierto a la vez. Apenas se mergea, arranca el siguiente por prioridad.
 - Cada captura se nombra con el número de criterio que demuestra (ej.: `B-05.2-fémur-largo-inclina-más.png`). Si el criterio tiene UI, hay captura en computadora y en teléfono.
 - La escena se abre por URL con ejercicio, modelos, instante, cámara, capa e idioma fijos y la animación pausada (`S-04`). Sin esto, dos corridas dan capturas distintas.
 - WebGL en Playwright corre por software (SwiftShader).

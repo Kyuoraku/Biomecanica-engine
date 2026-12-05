@@ -159,7 +159,7 @@ interface Translator { t(key: string, params?: Record<string, unknown>): string;
 
 ### 3. Evidencia
 
-- Playwright abre la URL de la feature, espera a que el canvas tenga `data-ready="true"` y saca una captura por criterio en `screenshots/<id>/`, nombrada con el número de criterio.
+- Playwright abre la URL de la feature, espera a que el canvas tenga `data-ready="true"` y saca una captura por criterio en `evidence/pr-<número>/` (con `EVIDENCE_PR=<número>`; sin esa variable van a `evidence/local/`, que no se versiona), nombrada con el número de criterio.
 - Viewports: computadora (1400×1000) y teléfono (390×844) para todo lo que tenga UI.
 - WebGL por software (`--use-angle=swiftshader`) para que las capturas sean reproducibles.
 - Junto a cada captura se puede volcar un `.json` con las lecturas del instante, para que el PR muestre números al lado de la imagen.

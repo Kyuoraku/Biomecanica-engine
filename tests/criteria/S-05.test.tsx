@@ -16,10 +16,11 @@ import {
   findMissingKeys,
   findUnusedKeys,
 } from "../helpers/locales";
+import { noopSceneMounter } from "../helpers/scene";
 
 function renderApp() {
   const translator = createTranslator({ document });
-  return { translator, ...render(<App translator={translator} />) };
+  return { translator, ...render(<App translator={translator} mountScene={noopSceneMounter} />) };
 }
 
 describe("S-05 Idiomas: español e inglés", () => {

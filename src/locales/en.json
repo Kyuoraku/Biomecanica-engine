@@ -10,5 +10,8 @@
       "es": "Español",
       "en": "English"
     }
+  },
+  "scene": {
+    "label": "3D scene: drag to rotate, pinch or scroll to zoom"
   }
 }

@@ -186,3 +186,16 @@ Los términos técnicos (por ejemplo "bisagra de cadera", "depresión escapular"
 ## Sugerencias y peticiones
 
 Abajo a la derecha hay un botón "Enviar sugerencias / peticiones" que abre un formulario en una pestaña nueva. Campos: mensaje (obligatorio, hasta 1000 caracteres, no vale vacío ni solo espacios), nombre y email (opcionales). Al enviarlo se guarda en una tabla de Supabase a través de una función de Netlify (D-21), para que lo lea el desarrollador.
+
+## Detalle de articulaciones y músculos
+
+Tocar una articulación o un músculo en la escena abre una pantalla aparte con esa estructura sola y en detalle: huesos, músculos, tendones y ligamentos que la forman, cada uno con su nombre. Desde ahí se ejecutan los movimientos propios de la estructura (flexión, extensión, abducción, aducción, rotaciones, según corresponda) y se ve cómo trabajan los músculos y ligamentos. Un botón Volver regresa a la escena como estaba. La fuente anatómica 3D está **pendiente D-22**.
+
+## Base de conocimientos
+
+El repositorio tiene una base de conocimientos de biomecánica (`docs/conocimiento/`): una ficha por articulación, músculo, ligamento y movimiento, con definición simple, términos técnicos, acciones, origen e inserción cuando corresponde y referencias. La app toma de ahí los textos del detalle de articulaciones y del glosario (X-08), en español e inglés.
+
+## Actores y pantalla
+
+- Por defecto la escena muestra **un solo actor**. Un botón "Agregar actor" suma un segundo, con su propio preset y su propia anatomía, para comparar; también se puede quitar.
+- Un botón maximiza la animación para que ocupe toda la pantalla, en computadora y en teléfono; Escape o el mismo botón la devuelven a su lugar.

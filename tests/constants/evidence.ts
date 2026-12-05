@@ -2,7 +2,13 @@ export const EVIDENCE_SERVER_PORT = 4173;
 
 export const EVIDENCE_BASE_URL = `http://localhost:${EVIDENCE_SERVER_PORT}`;
 
-export const SCREENSHOTS_FOLDER = "screenshots";
+export const EVIDENCE_FOLDER = "evidence";
+
+export const LOCAL_EVIDENCE_FOLDER = "evidence/local";
+
+export const EVIDENCE_PR_VARIABLE = "EVIDENCE_PR";
+
+export const SOFTWARE_WEBGL_EVIDENCE_FOLDER = "evidence/pr-3";
 
 export const DESKTOP_VIEWPORT = { width: 1400, height: 1000 } as const;
 
