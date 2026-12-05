@@ -13,7 +13,7 @@ test("[U-08.1][evidencia] el encabezado muestra el link al prototipo", async ({
 }, testInfo) => {
   await page.goto("/");
   await expect(page.getByRole("link", { name: es.home.prototypeLink })).toBeVisible();
-  await captureEvidence(page, testInfo, "U-08", "U-08.1-link-al-prototipo");
+  await captureEvidence(page, testInfo, "U-08.1-link-al-prototipo");
 });
 
 test("[U-08.2][evidencia] el link abre el prototipo y su escena 3D se dibuja", async ({
@@ -25,5 +25,5 @@ test("[U-08.2][evidencia] el link abre el prototipo y su escena 3D se dibuja", a
   const canvas = page.locator(PROTOTYPE_CANVAS_SELECTOR).first();
   await expect(canvas).toBeVisible({ timeout: PROTOTYPE_RENDER_TIMEOUT_MS });
   await page.waitForTimeout(PROTOTYPE_SETTLE_MS);
-  await captureEvidence(page, testInfo, "U-08", "U-08.2-prototipo-en-el-sitio", false);
+  await captureEvidence(page, testInfo, "U-08.2-prototipo-en-el-sitio", false);
 });

@@ -8,22 +8,25 @@ import en from "../../src/locales/en.json";
 import es from "../../src/locales/es.json";
 import { App } from "../../src/ui/App";
 import { PROTOTYPE_SCENE_MARKERS } from "../constants/prototype";
+import { noopSceneMounter } from "../helpers/scene";
 
 describe("U-08 Acceso al prototipo", () => {
   it('[U-08.1][feliz] el encabezado tiene un link "Ver prototipo" que lleva a /prototipo/, también en inglés', () => {
-    const { unmount } = render(<App translator={createTranslator({ language: "es" })} />);
+    const { unmount } = render(
+      <App translator={createTranslator({ language: "es" })} mountScene={noopSceneMounter} />,
+    );
     expect(screen.getByRole("link", { name: es.home.prototypeLink }).getAttribute("href")).toBe(
       PROTOTYPE_PATH,
     );
     unmount();
-    render(<App translator={createTranslator({ language: "en" })} />);
+    render(<App translator={createTranslator({ language: "en" })} mountScene={noopSceneMounter} />);
     expect(screen.getByRole("link", { name: en.home.prototypeLink }).getAttribute("href")).toBe(
       PROTOTYPE_PATH,
     );
   });
 
   it("[U-08.1][triste] el link no queda con el texto del otro idioma", () => {
-    render(<App translator={createTranslator({ language: "en" })} />);
+    render(<App translator={createTranslator({ language: "en" })} mountScene={noopSceneMounter} />);
     expect(screen.queryByRole("link", { name: es.home.prototypeLink })).toBeNull();
   });
 

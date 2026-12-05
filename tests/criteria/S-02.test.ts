@@ -3,8 +3,8 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   GPU_RENDERER_EXAMPLE,
-  SCREENSHOTS_FOLDER,
   SOFTWARE_RENDERER_PATTERN,
+  SOFTWARE_WEBGL_EVIDENCE_FOLDER,
   VIEWPORTS_BY_PROJECT,
 } from "../constants/evidence";
 import {
@@ -18,7 +18,7 @@ import {
 import { NotPngError, readPngSize } from "../helpers/png";
 import { createProject, isolatedBiomeConfig, runLint, runTests } from "../helpers/tooling";
 
-const evidenceFolder = join(SCREENSHOTS_FOLDER, "S-02");
+const evidenceFolder = SOFTWARE_WEBGL_EVIDENCE_FOLDER;
 
 function evidenceFile(project: string, extension: string): string {
   return join(evidenceFolder, `S-02.3-webgl-por-software-${project}.${extension}`);
@@ -71,7 +71,7 @@ describe("S-02 Calidad: lint, tests y evidencia", () => {
     TOOL_TIMEOUT_MS,
   );
 
-  it("[S-02.3][feliz] hay capturas en screenshots/S-02/ en 1400×1000 y 390×844 con WebGL por software", () => {
+  it("[S-02.3][feliz] hay capturas de S-02 en 1400×1000 y 390×844 con WebGL por software", () => {
     for (const [project, viewport] of Object.entries(VIEWPORTS_BY_PROJECT)) {
       expect(readPngSize(evidenceFile(project, "png"))).toEqual(viewport);
       const data = JSON.parse(readFileSync(evidenceFile(project, "json"), "utf-8"));

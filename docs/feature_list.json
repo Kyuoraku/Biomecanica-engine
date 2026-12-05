@@ -10,7 +10,7 @@
       "en_review",
       "hecho"
     ],
-    "evidencia": "Capturas en screenshots/<id>/, una por criterio de aceptación como mínimo, generadas con Playwright desde una URL determinista (S-04)",
+    "evidencia": "Capturas en evidence/pr-<número>/, una por criterio de aceptación como mínimo, generadas con Playwright y mostradas en la descripción del PR",
     "criterios": "Cada criterio se identifica como <id>.<n> (B-05.2 = segundo criterio de B-05) y tiene al menos un test [feliz] y uno [triste]",
     "pr": "Un PR por feature. El PR lista los criterios, enlaza las capturas (computadora y teléfono si hay UI) y tiene los tests de cada criterio",
     "reglas": "Ver docs/flujo-de-trabajo.md"
@@ -40,7 +40,7 @@
       "criterios_aceptacion": [
         "El comando de tests corre y pasa con al menos un test",
         "El lint corre sin errores",
-        "El script de evidencia genera capturas en screenshots/S-02/ con WebGL por software, en 1400×1000 y en 390×844"
+        "El script de evidencia genera capturas con WebGL por software, en 1400×1000 y en 390×844 (las de S-02 están en evidence/pr-3/)"
       ],
       "depende_de": [
         "S-01"
@@ -276,7 +276,7 @@
       "depende_de": [
         "S-01"
       ],
-      "estado": "pendiente",
+      "estado": "en_progreso",
       "pr": null
     },
     {
@@ -320,8 +320,8 @@
       "id": "E-04",
       "prioridad": 19,
       "fase": "escena",
-      "titulo": "Dos modelos y disposición",
-      "descripcion": "Modelos A y B con sus colores; lado a lado según la vista o superpuestos con B translúcido.",
+      "titulo": "Uno o dos actores y disposición",
+      "descripcion": "Por defecto un solo actor; con un segundo actor, disposición lado a lado o superpuestos, cada uno con su color.",
       "criterios_aceptacion": [
         "En vista lateral los modelos quedan uno al lado del otro sin superponerse",
         "En frontal y posterior quedan lado a lado en el ancho",
@@ -524,8 +524,43 @@
       "depende_de": [
         "S-05"
       ],
-      "estado": "en_review",
+      "estado": "hecho",
       "pr": 13
+    },
+    {
+      "id": "U-09",
+      "prioridad": 47,
+      "fase": "ui",
+      "titulo": "Maximizar la animación",
+      "descripcion": "Botón que lleva la escena a pantalla completa y vuelve, en computadora y teléfono.",
+      "criterios_aceptacion": [
+        "Un botón sobre la escena la maximiza para que ocupe toda la pantalla",
+        "El mismo botón o Escape la devuelve a su lugar sin perder la cámara ni la animación",
+        "Maximizada, la escena se reencuadra al nuevo tamaño en computadora y en teléfono"
+      ],
+      "depende_de": [
+        "E-01"
+      ],
+      "estado": "pendiente",
+      "pr": null
+    },
+    {
+      "id": "U-10",
+      "prioridad": 48,
+      "fase": "ui",
+      "titulo": "Un actor por defecto y agregar otro",
+      "descripcion": "La escena arranca con un solo actor; un botón agrega un segundo con sus propias características y se puede quitar.",
+      "criterios_aceptacion": [
+        "Al abrir la app hay un solo actor en la escena",
+        "\"Agregar actor\" suma un segundo actor con su propio preset y anatomía editables",
+        "El segundo actor se puede quitar y la escena vuelve a uno solo; nunca hay más de dos"
+      ],
+      "depende_de": [
+        "E-04",
+        "U-03"
+      ],
+      "estado": "pendiente",
+      "pr": null
     },
     {
       "id": "M-01",
@@ -816,6 +851,49 @@
       ],
       "estado": "pendiente",
       "pr": null
+    },
+    {
+      "id": "A-01",
+      "prioridad": 49,
+      "fase": "anatomia",
+      "titulo": "Detalle de articulación y músculo",
+      "descripcion": "Tocar una articulación o músculo abre una pantalla aparte con la estructura en detalle (huesos, músculos, tendones y ligamentos con nombre) y sus movimientos propios.",
+      "criterios_aceptacion": [
+        "Tocar una articulación o un músculo en la escena abre la pantalla de detalle de esa estructura",
+        "El detalle muestra huesos, músculos, tendones y ligamentos de la estructura, cada uno con su nombre en español e inglés",
+        "Se pueden ejecutar los movimientos propios de la estructura (por ejemplo flexión, extensión, abducción) y se animan",
+        "El botón Volver regresa a la escena con la misma cámara, ejercicio e instante"
+      ],
+      "depende_de": [
+        "E-02",
+        "M-02",
+        "K-01"
+      ],
+      "estado": "bloqueado",
+      "pr": null,
+      "bloqueado_por": [
+        "D-22"
+      ]
+    },
+    {
+      "id": "K-01",
+      "prioridad": 50,
+      "fase": "conocimiento",
+      "titulo": "Base de conocimientos de biomecánica",
+      "descripcion": "Fichas en docs/conocimiento/ por articulación, músculo, ligamento y movimiento, con definición simple, términos técnicos, acciones, origen e inserción y referencias, en español e inglés.",
+      "criterios_aceptacion": [
+        "Cada articulación y músculo que usa la app tiene su ficha con definición, acciones y referencias",
+        "Las fichas de músculos tienen origen, inserción y acción",
+        "Los textos del detalle de articulaciones y del glosario salen de la base, sin copias en otro lugar"
+      ],
+      "depende_de": [
+        "X-08"
+      ],
+      "estado": "bloqueado",
+      "pr": null,
+      "bloqueado_por": [
+        "D-22"
+      ]
     }
   ]
 }

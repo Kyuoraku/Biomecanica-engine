@@ -38,6 +38,6 @@ jobs:
         with:
           name: evidence
           path: |
-            screenshots/
+            evidence/local/
             playwright-report/
           if-no-files-found: ignore

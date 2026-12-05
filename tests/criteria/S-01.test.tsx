@@ -28,6 +28,7 @@ import {
   findMissingFolders,
   listFiles,
 } from "../helpers/architecture";
+import { noopSceneMounter } from "../helpers/scene";
 
 function collectStrings(value: unknown): string[] {
   if (typeof value === "string") {
@@ -47,7 +48,7 @@ describe("S-01 Proyecto base", () => {
     localStorage.setItem(LANGUAGE_STORAGE_KEY, "es");
     let root: ReturnType<typeof mountApp> | undefined;
     act(() => {
-      root = mountApp(document);
+      root = mountApp(document, noopSceneMounter);
     });
     expect(document.querySelector("h1")?.textContent).toBe(es.home.title);
     expect(document.querySelector("p")?.textContent).toBe(es.home.subtitle);
@@ -56,11 +57,13 @@ describe("S-01 Proyecto base", () => {
 
   it("[S-01.1][triste] sin el elemento #root la app no se monta y avisa por qué", () => {
     document.body.innerHTML = '<div id="other"></div>';
-    expect(() => mountApp(document)).toThrow(MissingRootElementError);
+    expect(() => mountApp(document, noopSceneMounter)).toThrow(MissingRootElementError);
   });
 
   it("[S-01.2][feliz] todo el texto visible sale de locales/ y ningún componente tiene texto escrito", () => {
-    const { container } = render(<App translator={createTranslator({ language: "en" })} />);
+    const { container } = render(
+      <App translator={createTranslator({ language: "en" })} mountScene={noopSceneMounter} />,
+    );
     const visibleTexts = [...container.querySelectorAll("h1, p")].map((node) => node.textContent);
     const localeTexts = collectStrings(en);
     expect(visibleTexts.length).toBeGreaterThan(0);

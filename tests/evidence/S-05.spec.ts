@@ -12,7 +12,7 @@ test.describe("navegador en inglés", () => {
     await page.goto("/");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(en.home.title);
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
-    await captureEvidence(page, testInfo, "S-05", "S-05.1-navegador-en-ingles");
+    await captureEvidence(page, testInfo, "S-05.1-navegador-en-ingles");
   });
 });
 
@@ -24,7 +24,7 @@ test.describe("navegador en francés", () => {
   }, testInfo) => {
     await page.goto("/");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(es.home.title);
-    await captureEvidence(page, testInfo, "S-05", "S-05.2-idioma-no-soportado-espanol");
+    await captureEvidence(page, testInfo, "S-05.2-idioma-no-soportado-espanol");
   });
 });
 
@@ -38,7 +38,7 @@ test.describe("navegador en español", () => {
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(es.home.title);
     await page.getByRole("combobox").selectOption("en");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(en.home.title);
-    await captureEvidence(page, testInfo, "S-05", "S-05.3-cambio-a-ingles");
+    await captureEvidence(page, testInfo, "S-05.3-cambio-a-ingles");
   });
 
   test("[S-05.4][evidencia] la elección se recuerda al volver a entrar", async ({
@@ -49,6 +49,6 @@ test.describe("navegador en español", () => {
     await page.reload();
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(en.home.title);
     await expect(page.getByRole("combobox")).toHaveValue("en");
-    await captureEvidence(page, testInfo, "S-05", "S-05.4-eleccion-recordada");
+    await captureEvidence(page, testInfo, "S-05.4-eleccion-recordada");
   });
 });
