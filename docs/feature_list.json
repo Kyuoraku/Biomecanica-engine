@@ -857,7 +857,7 @@
       "prioridad": 49,
       "fase": "anatomia",
       "titulo": "Detalle de articulación y músculo",
-      "descripcion": "Tocar una articulación o músculo abre una pantalla aparte con la estructura en detalle (huesos, músculos, tendones y ligamentos con nombre) y sus movimientos propios.",
+      "descripcion": "Tocar una articulación o músculo abre una pantalla aparte con la estructura en detalle (huesos, músculos, tendones y ligamentos con nombre, generados por la app) y sus movimientos propios.",
       "criterios_aceptacion": [
         "Tocar una articulación o un músculo en la escena abre la pantalla de detalle de esa estructura",
         "El detalle muestra huesos, músculos, tendones y ligamentos de la estructura, cada uno con su nombre en español e inglés",
@@ -869,11 +869,8 @@
         "M-02",
         "K-01"
       ],
-      "estado": "bloqueado",
-      "pr": null,
-      "bloqueado_por": [
-        "D-22"
-      ]
+      "estado": "pendiente",
+      "pr": null
     },
     {
       "id": "K-01",
@@ -889,11 +886,8 @@
       "depende_de": [
         "X-08"
       ],
-      "estado": "bloqueado",
-      "pr": null,
-      "bloqueado_por": [
-        "D-22"
-      ]
+      "estado": "pendiente",
+      "pr": null
     }
   ]
 }

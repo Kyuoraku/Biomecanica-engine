@@ -189,7 +189,7 @@ Abajo a la derecha hay un botón "Enviar sugerencias / peticiones" que abre un f
 
 ## Detalle de articulaciones y músculos
 
-Tocar una articulación o un músculo en la escena abre una pantalla aparte con esa estructura sola y en detalle: huesos, músculos, tendones y ligamentos que la forman, cada uno con su nombre. Desde ahí se ejecutan los movimientos propios de la estructura (flexión, extensión, abducción, aducción, rotaciones, según corresponda) y se ve cómo trabajan los músculos y ligamentos. Un botón Volver regresa a la escena como estaba. La fuente anatómica 3D está **pendiente D-22**.
+Tocar una articulación o un músculo en la escena abre una pantalla aparte con esa estructura sola y en detalle: huesos, músculos, tendones y ligamentos que la forman, cada uno con su nombre. Desde ahí se ejecutan los movimientos propios de la estructura (flexión, extensión, abducción, aducción, rotaciones, según corresponda) y se ve cómo trabajan los músculos y ligamentos. Un botón Volver regresa a la escena como estaba. La app genera la estructura proceduralmente, sin modelos externos (D-22).
 
 ## Base de conocimientos
 

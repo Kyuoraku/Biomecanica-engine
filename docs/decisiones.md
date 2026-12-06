@@ -40,13 +40,13 @@ Toda decisión de diseño o arquitectura la toma Nico. Este archivo registra las
 | — | Terminología | Cada paso o indicación técnica se muestra en lenguaje simple y además con su término técnico. A futuro, una wiki de terminología que muestre cada término con su movimiento correcto (W-01) |
 | — | Evidencia por PR | Desde el 04/12/2026: capturas en `evidence/pr-<número>/` y adjuntas en la descripción del PR. Un solo PR abierto a la vez; el siguiente arranca apenas se mergea el anterior. Claude se suscribe a cada PR para atender comentarios |
 | — | Actores | Por defecto se muestra un solo actor; un botón agrega otro, con sus propias características (U-10) |
+| D-22 | Fuente anatómica del detalle de articulaciones y de la base de conocimientos | La app genera todo proceduralmente (huesos, músculos, tendones y ligamentos con su nombre), sin modelos ni sitios externos, para no depender de terceros. Los textos de la base de conocimientos los redacta Claude con referencias a fuentes abiertas |
 | — | Contexto para continuar | Un proyecto en la web de Claude con todo el contexto para seguir el desarrollo en un hilo |
 
 ## Pendientes
 
 | ID | Tema | Quién | Sugerencia de Claude | Bloquea |
 | --- | --- | --- | --- | --- |
-| D-22 | Fuente anatómica 3D y de contenido para el detalle de articulaciones y la base de conocimientos | Nico | Modelos de **Z-Anatomy** (huesos, músculos, tendones y ligamentos con sus nombres; licencia CC BY-SA 4.0, derivada de BodyParts3D) en una carpeta de assets con su propia licencia y atribución, sin cambiar la MIT del código. Textos de la base de conocimientos redactados por Claude con referencias a fuentes abiertas (OpenStax *Anatomy and Physiology*, CC BY 4.0). Alternativas: BodyParts3D directo (CC BY-SA 2.1 JP, menos curado) o un modelo comercial (Zygote, pago) | A-01, K-01 |
 
 ## Descartadas
 
