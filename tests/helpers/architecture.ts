@@ -9,7 +9,7 @@ import {
 const importSpecifierPattern =
   /(?:import|export)\s[^"']*?from\s*["']([^"']+)["']|import\s*\(\s*["']([^"']+)["']\s*\)|import\s+["']([^"']+)["']/g;
 
-const jsxTextPattern = />([^<>{}]*\p{L}[^<>{}]*)</gu;
+const jsxTextPattern = />([^<>{}();=]*\p{L}[^<>{}();=]*)</gu;
 
 export function listFiles(folder: string, extensions: readonly string[]): string[] {
   if (!existsSync(folder)) {

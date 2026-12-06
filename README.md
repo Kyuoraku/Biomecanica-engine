@@ -16,11 +16,11 @@ Prototipo publicado: https://claude.ai/artifact/TuV7PaNVL7xhunw5dERqSb (copia en
 | `docs/decisiones.md` | Decisiones tomadas y pendientes |
 | `docs/flujo-de-trabajo.md` | Reglas de trabajo: PRs, evidencia, tests |
 | `prototipo/` | Prototipo de referencia (un solo HTML) y capturas |
-| `screenshots/<id>/` | Evidencia de cada PR |
+| `evidence/pr-<número>/` | Evidencia de cada PR |
 
 ## Cómo contribuir
 
-Las reglas de trabajo están en `docs/flujo-de-trabajo.md`: una feature de `docs/feature_list.json` por PR, rama `feature/<id>-<slug>`, Conventional Commits, tests por criterio (caso feliz y triste) y capturas en `screenshots/<id>/`. La rama `main` está protegida: todo entra por PR.
+Las reglas de trabajo están en `docs/flujo-de-trabajo.md`: una feature de `docs/feature_list.json` por PR, rama `feature/<id>-<slug>`, Conventional Commits, tests por criterio (caso feliz y triste) y capturas en `evidence/pr-<número>/`. La rama `main` está protegida: todo entra por PR.
 
 ## Estado
 
@@ -36,7 +36,7 @@ pnpm dev          # servidor local
 pnpm lint        # Biome
 pnpm typecheck   # TypeScript estricto
 pnpm test        # tests de criterios (Vitest)
-pnpm evidence    # capturas con Playwright en screenshots/<id>/
+pnpm evidence    # capturas con Playwright (EVIDENCE_PR=<número> para guardarlas en evidence/pr-<número>/)
 ```
 
 El CI de GitHub Actions corre lint, typecheck, tests, build y capturas en cada PR.

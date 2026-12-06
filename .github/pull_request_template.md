@@ -10,11 +10,11 @@ Rama: `feature/<id>-<slug>`
 
 | Criterio | Test feliz | Test triste | Evidencia |
 | --- | --- | --- | --- |
-| `<id>.1` … | `[<id>.1][feliz] …` | `[<id>.1][triste] …` | `screenshots/<id>/<id>.1-….png` |
+| `<id>.1` … | `[<id>.1][feliz] …` | `[<id>.1][triste] …` | `evidence/pr-<número>/<id>.1-….png` |
 
 ## Evidencia
 
-<!-- Capturas en screenshots/<id>/, una por criterio como mínimo; computadora (1400×1000) y teléfono (390×844) si hay UI. URL determinista usada (?ex=&t=&cam=&layer=&a=&b=&lng=&anim=0). -->
+<!-- Capturas en evidence/pr-<número>/ (EVIDENCE_PR=<número> pnpm evidence tests/evidence/<id>.spec.ts), una por criterio como mínimo; computadora (1400×1000) y teléfono (390×844) si hay UI. Además se muestran acá abajo como imágenes. -->
 
 ## Checklist
 

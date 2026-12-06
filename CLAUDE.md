@@ -6,7 +6,7 @@ Antes de trabajar, leé lo que aplique de `docs/`: visión, SPEC funcional, SPEC
 
 - Toda decisión de diseño o arquitectura la toma Nico. Claude ejecuta lo decidido; lo no decidido va a `decisiones.md` como pendiente y se pregunta.
 - Una feature con algo en `bloqueado_por` no se empieza.
-- Un PR por feature, con sus criterios, capturas en `screenshots/<id>/` y tests que prueban esos criterios.
+- Un PR por feature y un solo PR abierto a la vez: el siguiente arranca apenas se mergea el anterior. Cada PR trae sus criterios, los tests que los prueban y la evidencia en `evidence/pr-<número>/`, con las capturas también mostradas en la descripción del PR.
 - El motor biomecánico (`src/biomechanics/`) es TypeScript puro: no importa nada de la escena 3D ni de la UI.
 - Una sola versión, sitio público, sin cuentas. Única base de datos: la tabla de sugerencias en Supabase (D-21), detrás de una función de Netlify; ninguna clave en el repo.
 - Ningún número anatómico suelto en el código: proporciones, masas y límites viven en `src/constants/` y salen de `docs/04 - Modelo biomecánico.md`.

@@ -2,7 +2,9 @@ import { StrictMode } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { ROOT_ELEMENT_ID } from "../constants/app";
 import { createTranslator } from "../i18n/createTranslator";
+import { mountScene } from "../scene/mountScene";
 import { App } from "./App";
+import type { SceneMounter } from "./sceneMounter";
 
 export class MissingRootElementError extends Error {
   constructor(id: string) {
@@ -11,7 +13,11 @@ export class MissingRootElementError extends Error {
   }
 }
 
-export function mountApp(document: Document, rootId: string = ROOT_ELEMENT_ID): Root {
+export function mountApp(
+  document: Document,
+  sceneMounter: SceneMounter = mountScene,
+  rootId: string = ROOT_ELEMENT_ID,
+): Root {
   const element = document.getElementById(rootId);
   if (!element) {
     throw new MissingRootElementError(rootId);
@@ -19,7 +25,7 @@ export function mountApp(document: Document, rootId: string = ROOT_ELEMENT_ID): 
   const root = createRoot(element);
   root.render(
     <StrictMode>
-      <App translator={createTranslator({ document })} />
+      <App translator={createTranslator({ document })} mountScene={sceneMounter} />
     </StrictMode>,
   );
   return root;
