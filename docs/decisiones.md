@@ -40,6 +40,7 @@ Toda decisión de diseño o arquitectura la toma Nico. Este archivo registra las
 | — | Terminología | Cada paso o indicación técnica se muestra en lenguaje simple y además con su término técnico. A futuro, una wiki de terminología que muestre cada término con su movimiento correcto (W-01) |
 | — | Evidencia por PR | Desde el 04/12/2026: capturas en `evidence/pr-<número>/` y adjuntas en la descripción del PR. Un solo PR abierto a la vez; el siguiente arranca apenas se mergea el anterior. Claude se suscribe a cada PR para atender comentarios |
 | — | Actores | Por defecto se muestra un solo actor; un botón agrega otro, con sus propias características (U-10) |
+| D-23 | Topes reales en la sentadilla | La flexión de cadera nunca pasa el máximo del modelo más 30° de retroversión. Si para equilibrar haría falta más, primero se usa la dorsiflexión que queda libre y, si no alcanza, el modelo baja menos y se avisa "No llega a esa profundidad". Vale para el prototipo (P-01) y para el motor (B-05) |
 | — | Contexto para continuar | Un proyecto en la web de Claude con todo el contexto para seguir el desarrollo en un hilo |
 
 ## Pendientes

@@ -66,7 +66,7 @@
     },
     {
       "id": "S-04",
-      "prioridad": 13,
+      "prioridad": 14,
       "fase": "setup",
       "titulo": "Estado en la URL y modo evidencia",
       "descripcion": "La URL define ejercicio, instante, cámara, capa, modelos e idioma; con anim=0 la escena arranca pausada y el canvas avisa con data-ready cuando terminó de dibujar.",
@@ -157,7 +157,7 @@
     },
     {
       "id": "B-04",
-      "prioridad": 11,
+      "prioridad": 12,
       "fase": "motor",
       "titulo": "Centro de masa segmentario",
       "descripcion": "Centro de masa del cuerpo con las masas de Winter y del sistema con la carga.",
@@ -175,7 +175,7 @@
     },
     {
       "id": "B-05",
-      "prioridad": 12,
+      "prioridad": 13,
       "fase": "motor",
       "titulo": "Solver de sentadilla",
       "descripcion": "Barra alta, baja y frontal: recorrido por flexión de muslo, avance de rodilla hasta el tope de dorsiflexión y búsqueda del torso que equilibra sobre el mediopié.",
@@ -183,7 +183,9 @@
         "En p ∈ {0, 0,25, 0,5, 0,75, 1} el centro de masa queda a menos de 1 mm del mediopié",
         "A igual altura, el modelo de fémur largo se inclina más que el de fémur corto en el punto más bajo",
         "Barra baja da más inclinación que barra alta y barra frontal menos",
-        "Con menos dorsiflexión, más inclinación"
+        "Con menos dorsiflexión, más inclinación",
+        "La flexión de cadera nunca supera el máximo del modelo más 30° de compensación",
+        "Si no puede equilibrar a la profundidad pedida, usa la dorsiflexión libre y, si no alcanza, baja menos e informa la profundidad alcanzada"
       ],
       "depende_de": [
         "B-04"
@@ -193,7 +195,7 @@
     },
     {
       "id": "B-06",
-      "prioridad": 14,
+      "prioridad": 15,
       "fase": "motor",
       "titulo": "Compensación pélvica en sentadilla",
       "descripcion": "Si la flexión de cadera necesaria supera la disponible, el exceso se pasa a retroversión.",
@@ -210,7 +212,7 @@
     },
     {
       "id": "B-07",
-      "prioridad": 15,
+      "prioridad": 16,
       "fase": "motor",
       "titulo": "Solver de bisagra / RDL",
       "descripcion": "Torso por recorrido, barra pegada a las piernas sobre el mediopié, búsqueda de cuánto va la cadera hacia atrás y compensación lumbar por límite de isquios.",
@@ -227,7 +229,7 @@
     },
     {
       "id": "B-08",
-      "prioridad": 16,
+      "prioridad": 17,
       "fase": "motor",
       "titulo": "Pelvis y escápulas",
       "descripcion": "Postura de pie equilibrada, oscilación de la inclinación pélvica y estados escapulares (retracción/protracción, elevación/depresión).",
@@ -244,7 +246,7 @@
     },
     {
       "id": "B-09",
-      "prioridad": 17,
+      "prioridad": 18,
       "fase": "motor",
       "titulo": "Lecturas y advertencias",
       "descripcion": "Brazos de momento, ratio, profundidad y las advertencias de la SPEC funcional.",
@@ -276,19 +278,36 @@
       "depende_de": [
         "S-01"
       ],
-      "estado": "en_review",
+      "estado": "hecho",
       "pr": 14
     },
     {
-      "id": "E-02",
+      "id": "P-01",
       "prioridad": 10,
+      "fase": "escena",
+      "titulo": "Topes de la sentadilla en el prototipo",
+      "descripcion": "Arreglo del prototipo publicado en /prototipo/: con fémur largo y barra baja el torso atravesaba el muslo (flexión de cadera de 176°). Se aplican los topes de D-23 y el aviso de profundidad.",
+      "criterios_aceptacion": [
+        "En el punto más bajo de las tres sentadillas, ningún modelo pasa la flexión de cadera máxima más 30°",
+        "Cuando un modelo no llega a la profundidad pedida, aparece el aviso \"No llega a esa profundidad\" y no se cae hacia atrás"
+      ],
+      "depende_de": [
+        "U-08"
+      ],
+      "estado": "en_progreso",
+      "pr": null
+    },
+    {
+      "id": "E-02",
+      "prioridad": 11,
       "fase": "escena",
       "titulo": "Esqueleto procedural",
       "descripcion": "Huesos de piernas, brazos, pies y manos estirados entre articulaciones según la postura.",
       "criterios_aceptacion": [
         "Con una postura de sentadilla los huesos siguen las articulaciones del motor",
         "Los huesos no cambian de largo durante la animación",
-        "Las capturas lateral y frontal muestran los dos lados del cuerpo"
+        "Las capturas lateral y frontal muestran los dos lados del cuerpo",
+        "En ninguna postura de los ejercicios el torso y el muslo se cruzan"
       ],
       "depende_de": [
         "E-01",
@@ -300,7 +319,7 @@
     },
     {
       "id": "E-03",
-      "prioridad": 18,
+      "prioridad": 19,
       "fase": "escena",
       "titulo": "Pelvis, columna, tórax y cráneo",
       "descripcion": "Pelvis con EIAS/EIPS marcadas, columna con curvas lumbar, dorsal y cervical, caja torácica, clavículas, escápulas y cráneo.",
@@ -318,7 +337,7 @@
     },
     {
       "id": "E-04",
-      "prioridad": 19,
+      "prioridad": 20,
       "fase": "escena",
       "titulo": "Uno o dos actores y disposición",
       "descripcion": "Por defecto un solo actor; con un segundo actor, disposición lado a lado o superpuestos, cada uno con su color.",
@@ -335,7 +354,7 @@
     },
     {
       "id": "E-05",
-      "prioridad": 20,
+      "prioridad": 21,
       "fase": "escena",
       "titulo": "Vistas rápidas de cámara",
       "descripcion": "Lateral, Frontal, Posterior, Superior y 3/4 con transición suave, y vista por defecto por ejercicio.",
@@ -352,7 +371,7 @@
     },
     {
       "id": "E-06",
-      "prioridad": 21,
+      "prioridad": 22,
       "fase": "escena",
       "titulo": "Ayudas visuales",
       "descripcion": "Vertical del mediopié, centro de masa, brazos de momento, trayectoria, barra y discos (translúcidos por defecto).",
@@ -370,7 +389,7 @@
     },
     {
       "id": "E-07",
-      "prioridad": 22,
+      "prioridad": 23,
       "fase": "escena",
       "titulo": "Etiquetas en la escena",
       "descripcion": "Ángulos, brazos de momento en cm, inclinación pélvica, distancia escapular y rótulo de compensación, proyectados en pantalla.",
@@ -387,7 +406,7 @@
     },
     {
       "id": "U-01",
-      "prioridad": 23,
+      "prioridad": 24,
       "fase": "ui",
       "titulo": "Selector de ejercicio y parámetros",
       "descripcion": "Selector con los 7 ejercicios, recorrido propio de cada uno y carga en ejercicios con barra.",
@@ -405,7 +424,7 @@
     },
     {
       "id": "U-02",
-      "prioridad": 24,
+      "prioridad": 25,
       "fase": "ui",
       "titulo": "Línea de tiempo",
       "descripcion": "Play/pausa, barra de instante y velocidad.",
@@ -422,7 +441,7 @@
     },
     {
       "id": "U-03",
-      "prioridad": 25,
+      "prioridad": 26,
       "fase": "ui",
       "titulo": "Panel de modelos",
       "descripcion": "Preset y filtros anatómicos por modelo, con paso a Personalizado.",
@@ -440,7 +459,7 @@
     },
     {
       "id": "U-04",
-      "prioridad": 26,
+      "prioridad": 27,
       "fase": "ui",
       "titulo": "Paneles de lecturas, advertencias y qué mirar",
       "descripcion": "Tabla de lecturas y advertencias por modelo, texto de qué mirar y resumen comparativo.",
@@ -458,7 +477,7 @@
     },
     {
       "id": "U-05",
-      "prioridad": 27,
+      "prioridad": 28,
       "fase": "ui",
       "titulo": "Opciones de capa y vista",
       "descripcion": "Toggles de silueta, lado a lado, trayectoria, brazos de momento, centro de masa, etiquetas, grilla y discos opacos.",
@@ -475,7 +494,7 @@
     },
     {
       "id": "U-06",
-      "prioridad": 28,
+      "prioridad": 29,
       "fase": "ui",
       "titulo": "Layout responsive",
       "descripcion": "Distribución por breakpoint (teléfono < 640 px con pestañas Ejercicio, Modelos, Vista y Datos; tablet; computadora), gestos táctiles y encuadre de cámara según el aspecto.",
@@ -495,7 +514,7 @@
     },
     {
       "id": "U-07",
-      "prioridad": 45,
+      "prioridad": 46,
       "fase": "ui",
       "titulo": "Enviar sugerencias y peticiones",
       "descripcion": "Botón abajo a la derecha que abre en una pestaña nueva un formulario para mandarle un mensaje al desarrollador. Una función de Netlify guarda el mensaje en una tabla de Supabase.",
@@ -529,7 +548,7 @@
     },
     {
       "id": "U-09",
-      "prioridad": 47,
+      "prioridad": 48,
       "fase": "ui",
       "titulo": "Maximizar la animación",
       "descripcion": "Botón que lleva la escena a pantalla completa y vuelve, en computadora y teléfono.",
@@ -546,7 +565,7 @@
     },
     {
       "id": "U-10",
-      "prioridad": 48,
+      "prioridad": 49,
       "fase": "ui",
       "titulo": "Un actor por defecto y agregar otro",
       "descripcion": "La escena arranca con un solo actor; un botón agrega un segundo con sus propias características y se puede quitar.",
@@ -564,7 +583,7 @@
     },
     {
       "id": "M-01",
-      "prioridad": 29,
+      "prioridad": 30,
       "fase": "musculos",
       "titulo": "Catálogo de músculos",
       "descripcion": "Músculos de la SPEC como datos: origen, inserción y grosor por punto anatómico.",
@@ -581,7 +600,7 @@
     },
     {
       "id": "M-02",
-      "prioridad": 30,
+      "prioridad": 31,
       "fase": "musculos",
       "titulo": "Capa de músculos",
       "descripcion": "Selector Huesos / Músculos / Solo activos.",
@@ -598,7 +617,7 @@
     },
     {
       "id": "M-03",
-      "prioridad": 31,
+      "prioridad": 32,
       "fase": "musculos",
       "titulo": "Activación por ejercicio y fase",
       "descripcion": "Tabla cualitativa de activación de 0 a 1 por ejercicio, fase y postura.",
@@ -616,7 +635,7 @@
     },
     {
       "id": "M-04",
-      "prioridad": 32,
+      "prioridad": 33,
       "fase": "musculos",
       "titulo": "Resaltado en rojo",
       "descripcion": "Gris si el músculo está inactivo, de rosado a rojo según la activación.",
@@ -634,7 +653,7 @@
     },
     {
       "id": "M-05",
-      "prioridad": 33,
+      "prioridad": 34,
       "fase": "musculos",
       "titulo": "Panel de músculos involucrados",
       "descripcion": "Hasta 9 músculos ordenados por activación de A, con barra por modelo y aviso de estimación cualitativa.",
@@ -651,7 +670,7 @@
     },
     {
       "id": "M-06",
-      "prioridad": 34,
+      "prioridad": 35,
       "fase": "musculos",
       "titulo": "Concéntrico, excéntrico e isométrico",
       "descripcion": "Distinguir el tipo de contracción por músculo y fase.",
@@ -668,7 +687,7 @@
     },
     {
       "id": "M-07",
-      "prioridad": 35,
+      "prioridad": 36,
       "fase": "musculos",
       "titulo": "Malla anatómica realista",
       "descripcion": "Reemplazar el esqueleto procedural por una malla con rig sin tocar el motor.",
@@ -684,7 +703,7 @@
     },
     {
       "id": "M-08",
-      "prioridad": 36,
+      "prioridad": 37,
       "fase": "musculos",
       "titulo": "Tilde de sistema nervioso",
       "descripcion": "Un tilde \"Sistema nervioso\" en las opciones de capa que no muestra ninguna capa: al marcarlo aparece un mensaje cerrable y el tilde vuelve a quedar desmarcado.",
@@ -701,7 +720,7 @@
     },
     {
       "id": "X-01",
-      "prioridad": 37,
+      "prioridad": 38,
       "fase": "ejercicios",
       "titulo": "Ejercicios como datos",
       "descripcion": "Formato de definición de ejercicio y carga de los 7 actuales desde ese formato.",
@@ -717,7 +736,7 @@
     },
     {
       "id": "X-02",
-      "prioridad": 38,
+      "prioridad": 39,
       "fase": "ejercicios",
       "titulo": "Peso muerto convencional",
       "descripcion": "Arranque desde el piso con barra sobre el mediopié.",
@@ -735,7 +754,7 @@
     },
     {
       "id": "X-03",
-      "prioridad": 39,
+      "prioridad": 40,
       "fase": "ejercicios",
       "titulo": "Hip thrust",
       "descripcion": "Apoyo de espalda en banco y extensión de cadera.",
@@ -751,7 +770,7 @@
     },
     {
       "id": "X-04",
-      "prioridad": 40,
+      "prioridad": 41,
       "fase": "ejercicios",
       "titulo": "Press banca",
       "descripcion": "Acostado, barra con trayectoria en J y retracción escapular.",
@@ -767,7 +786,7 @@
     },
     {
       "id": "X-05",
-      "prioridad": 41,
+      "prioridad": 42,
       "fase": "ejercicios",
       "titulo": "Press militar y remo",
       "descripcion": "Empujes y tirones verticales y horizontales de pie.",
@@ -783,7 +802,7 @@
     },
     {
       "id": "X-06",
-      "prioridad": 42,
+      "prioridad": 43,
       "fase": "ejercicios",
       "titulo": "Movimientos fuera del plano sagital",
       "descripcion": "Stance, valgo, rotaciones y ejercicios unilaterales (zancada).",
@@ -799,7 +818,7 @@
     },
     {
       "id": "X-08",
-      "prioridad": 43,
+      "prioridad": 44,
       "fase": "ejercicios",
       "titulo": "Glosario de terminología",
       "descripcion": "Términos técnicos como datos reutilizables (id, nombre, definición simple, articulaciones y acción, con qué se confunde, postura o paso que lo muestra), en español e inglés.",
@@ -816,7 +835,7 @@
     },
     {
       "id": "X-07",
-      "prioridad": 44,
+      "prioridad": 45,
       "fase": "ejercicios",
       "titulo": "Paso a paso del peso muerto",
       "descripcion": "Modo paso a paso en los pesos muertos: cada paso del armado y la ejecución tiene su postura, título y explicación; se avanza a mano o en automático con la misma animación.",
@@ -836,7 +855,7 @@
     },
     {
       "id": "W-01",
-      "prioridad": 46,
+      "prioridad": 47,
       "fase": "wiki",
       "titulo": "Wiki de terminología",
       "descripcion": "Sección donde cada término del glosario se muestra con su definición y la animación del movimiento correcto.",
@@ -854,7 +873,7 @@
     },
     {
       "id": "A-01",
-      "prioridad": 49,
+      "prioridad": 50,
       "fase": "anatomia",
       "titulo": "Detalle de articulación y músculo",
       "descripcion": "Tocar una articulación o músculo abre una pantalla aparte con la estructura en detalle (huesos, músculos, tendones y ligamentos con nombre) y sus movimientos propios.",
@@ -877,7 +896,7 @@
     },
     {
       "id": "K-01",
-      "prioridad": 50,
+      "prioridad": 51,
       "fase": "conocimiento",
       "titulo": "Base de conocimientos de biomecánica",
       "descripcion": "Fichas en docs/conocimiento/ por articulación, músculo, ligamento y movimiento, con definición simple, términos técnicos, acciones, origen e inserción y referencias, en español e inglés.",
