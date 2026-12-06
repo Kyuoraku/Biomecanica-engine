@@ -294,8 +294,8 @@
       "depende_de": [
         "U-08"
       ],
-      "estado": "en_progreso",
-      "pr": null
+      "estado": "en_review",
+      "pr": 15
     },
     {
       "id": "E-02",
