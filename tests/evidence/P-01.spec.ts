@@ -10,6 +10,7 @@ import {
   LONG_FEMUR_READOUT,
   LONG_FEMUR_WARNINGS,
   LOW_BAR_SQUAT,
+  PROTOTYPE_TEST_TIMEOUT_MS,
   RENDER_SETTLE_MS,
   SHORT_FEMUR_READOUT,
   SHORT_FEMUR_WARNINGS,
@@ -17,8 +18,12 @@ import {
 } from "../constants/prototypeSquat";
 import { captureEvidence } from "../helpers/evidence";
 
+test.describe.configure({ timeout: PROTOTYPE_TEST_TIMEOUT_MS });
+
 async function squatBottom(page: Page, exercise: string) {
-  await page.goto(PROTOTYPE_PATH);
+  if (!page.url().endsWith(PROTOTYPE_PATH)) {
+    await page.goto(PROTOTYPE_PATH);
+  }
   await page.locator("#ex").selectOption(exercise);
   await page.locator("#scrub").fill(BOTTOM_SCRUB_VALUE);
   await page.locator("#scrub").dispatchEvent("input");

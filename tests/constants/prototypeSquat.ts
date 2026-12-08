@@ -27,3 +27,5 @@ export const SHORT_FEMUR_READOUT = "#roA";
 export const SHORT_FEMUR_WARNINGS = "#wA";
 
 export const RENDER_SETTLE_MS = 800;
+
+export const PROTOTYPE_TEST_TIMEOUT_MS = 120_000;
