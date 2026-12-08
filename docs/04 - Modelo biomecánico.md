@@ -95,6 +95,7 @@ En todos el resultado es una postura en la que el centro de masa del sistema cae
    - Baja: −0,03·H sobre u y 0,05·H atrás.
    - Frontal: +0,005·H sobre u y 0,055·H adelante.
 5. Compensación pélvica: si ψ + β supera la flexión de cadera máxima, el exceso (hasta 30°) se resta de la inclinación pélvica. Es la retroversión al fondo.
+6. Topes (D-23): β no puede superar (flexión de cadera máxima + 30°) − ψ. Si con ese tope el centro de masa sigue detrás del mediopié, la tibia avanza hasta la dorsiflexión máxima; si tampoco alcanza, se busca por bisección la mayor profundidad ψ que se puede equilibrar y la lectura avisa que no llega a la profundidad pedida. Así el torso nunca se pliega sobre el muslo (con fémur largo y barra baja, sin tope la flexión de cadera llegaba a 176°).
 
 ### Bisagra / RDL
 

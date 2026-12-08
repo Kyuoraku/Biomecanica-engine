@@ -256,13 +256,40 @@ function bisect(make,lo,hi,target,increasing){
   for(let i=0;i<38;i++){const mid=(lo+hi)/2;if(f(make(mid))<0)lo=mid;else hi=mid;}
   return [make((lo+hi)/2),null];
 }
-function solveSquat(m,ex,p,range,load){
-  const psi0=p*range*DEG, amax=m.ankleDF*DEG, s=Math.min(1,psi0/(100*DEG));
+const SQ_COMP_MAX=30, SQ_BETA_MIN=-15*DEG, SQ_BETA_MAX=88*DEG;
+function squatAngles(m,ex,psi0,kneeBoost){
+  const amax=m.ankleDF*DEG, s=Math.min(1,psi0/(100*DEG));
   const psi=psi0-10*DEG*(1-s)*(1-s);
-  const alpha=Math.min(amax,amax*Math.sin(s*Math.PI/2)*ex.knee), L=load/100;
-  const [P,flag]=bisect(beta=>{const P=fk(m,alpha,psi,beta);P.bar=barFrom(m,P,ex.bar);setArms(m,P,ex.bar,P.bar);P.com=comOf(m,P,L);return P;},-15*DEG,88*DEG,m.M,true);
+  const base=Math.min(amax,amax*Math.sin(s*Math.PI/2)*ex.knee);
+  return {psi,alpha:base+(amax-base)*kneeBoost,amax};
+}
+function squatPose(m,ex,psi0,kneeBoost,L){
+  const {psi,alpha,amax}=squatAngles(m,ex,psi0,kneeBoost);
+  const betaHi=Math.min(SQ_BETA_MAX,(m.hipFlex+SQ_COMP_MAX)*DEG-psi);
+  const make=beta=>{const P=fk(m,alpha,psi,beta);P.bar=barFrom(m,P,ex.bar);setArms(m,P,ex.bar,P.bar);P.com=comOf(m,P,L);return P;};
+  if(betaHi<=SQ_BETA_MIN){const P=make(SQ_BETA_MIN);return {P,flag:'back',alpha,psi,amax};}
+  const [P,flag]=bisect(make,SQ_BETA_MIN,betaHi,m.M,true);
+  return {P,flag,alpha,psi,amax};
+}
+function solveSquat(m,ex,p,range,load){
+  const L=load/100, psiTarget=p*range*DEG;
+  let r=squatPose(m,ex,psiTarget,0,L), depthLimited=false;
+  if(r.flag==='back'){
+    const full=squatPose(m,ex,psiTarget,1,L);
+    if(full.flag!=='back'){
+      let lo=0,hi=1;
+      for(let i=0;i<30;i++){const mid=(lo+hi)/2;if(squatPose(m,ex,psiTarget,mid,L).flag==='back')lo=mid;else hi=mid;}
+      r=squatPose(m,ex,psiTarget,hi,L);
+    }else{
+      let lo=0,hi=psiTarget;
+      for(let i=0;i<30;i++){const mid=(lo+hi)/2;if(squatPose(m,ex,mid,1,L).flag==='back')hi=mid;else lo=mid;}
+      r=squatPose(m,ex,lo,1,L);depthLimited=psiTarget-lo>.5*DEG;
+    }
+  }
+  const {P,flag,alpha,psi,amax}=r;
   const hipFlex=(P.psi+P.beta)*RAD, excess=Math.max(0,hipFlex-m.hipFlex);
-  Object.assign(P,{tilt:m.pelvicTilt-Math.min(30,excess),excess,hipFlex,flag,kneeFlex:Math.max(0,(alpha+psi)*RAD),ankleUsed:alpha*RAD,ankleCapped:alpha>=amax-1e-3&&psi>20*DEG});
+  Object.assign(P,{tilt:m.pelvicTilt-Math.min(SQ_COMP_MAX,excess),excess,hipFlex,flag,depthLimited,depthReached:psi*RAD,depthRequested:psiTarget*RAD,
+    kneeFlex:Math.max(0,(alpha+psi)*RAD),ankleUsed:alpha*RAD,ankleCapped:alpha>=amax-1e-3&&psi>20*DEG});
   return P;
 }
 function solveHinge(m,ex,p,range,load){
@@ -684,6 +711,7 @@ function renderReadouts(poses){
       if(kind==='squat'&&P.ankleCapped&&m.ankleDF<28)warns.push('La dorsiflexión limita el avance de rodilla → el torso se inclina más.');
       if(kind==='squat'&&EX[state.ex].bar==='front'&&P.beta*RAD>45)warns.push('Torso >45° con barra frontal: la barra tiende a rodar de los hombros.');
       if(kind==='squat'&&EX[state.ex].bar!=='front'&&P.beta*RAD>55)warns.push('Torso muy inclinado: se parece más a un good morning.');
+      if(kind==='squat'&&P.depthLimited)warns.push(`No llega a esa profundidad: con este cuerpo y esta barra el muslo baja hasta ${P.depthReached.toFixed(0)}° (pedido ${P.depthRequested.toFixed(0)}°). Más abajo la cadera pasaría su tope de flexión aun con retroversión.`);
       if(P.flag==='back')warns.push('No puede mantener el centro de masa sobre el mediopié: se cae hacia atrás.');
       if(P.flag==='forward')warns.push('El centro de masa queda adelante del mediopié.');
     } else if(kind==='pelvic'){
