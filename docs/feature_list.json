@@ -314,8 +314,8 @@
         "B-02",
         "B-03"
       ],
-      "estado": "en_progreso",
-      "pr": null
+      "estado": "en_review",
+      "pr": 16
     },
     {
       "id": "E-03",
