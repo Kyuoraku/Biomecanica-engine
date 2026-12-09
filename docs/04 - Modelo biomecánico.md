@@ -81,6 +81,8 @@ Con el tobillo en (0, alto del tobillo):
 - Hombro = cadera + torso · (sen β, cos β).
 - Centro de la cabeza: la cabeza se inclina 0,55·β y su centro queda a (cabeza+cuello − 0,065·H) del hombro en esa dirección (valores del prototipo).
 
+En 3D (E-02): las caderas están a ±0,05·H del plano medio y los hombros a ±(0,04 + 0,07)·H (borde medial de la escápula + articulación), valores del prototipo. Los brazos se resuelven con el IK de cada lado en espejo. Entre torso y muslo tiene que quedar un ángulo de al menos 20° (flexión de cadera ≤ 160°): por debajo, los volúmenes del torso y del muslo se cruzan.
+
 ## Solvers
 
 En todos el resultado es una postura en la que el centro de masa del sistema cae sobre el mediopié. Se resuelve por bisección (40 iteraciones, error menor a 0,1 mm), porque la posición del centro de masa es monótona en la variable que se busca.

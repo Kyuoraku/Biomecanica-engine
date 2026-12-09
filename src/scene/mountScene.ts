@@ -1,5 +1,9 @@
 import { PCFSoftShadowMap, WebGLRenderer } from "three";
+import { buildModel } from "../biomechanics/model/buildModel";
+import { STANDING_ANGLES, STANDING_GRIP } from "../constants/actor";
+import { DEFAULT_MODEL_A_PRESET, PRESETS } from "../constants/presets";
 import { MAX_PIXEL_RATIO, READY_ATTRIBUTE } from "../constants/scene";
+import { createActor } from "./actors/createActor";
 import { createCamera } from "./camera/createCamera";
 import { createCameraControls } from "./camera/createCameraControls";
 import { resizeViewport } from "./camera/resizeViewport";
@@ -15,6 +19,9 @@ export function mountScene(container: HTMLElement, canvas: HTMLCanvasElement): M
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = PCFSoftShadowMap;
   const scene = createStage();
+  const actor = createActor(buildModel(PRESETS[DEFAULT_MODEL_A_PRESET]));
+  actor.pose(STANDING_ANGLES, STANDING_GRIP, null);
+  scene.add(actor.rig.group);
   const camera = createCamera(1);
   const controls = createCameraControls(camera, canvas);
   const resize = () =>
