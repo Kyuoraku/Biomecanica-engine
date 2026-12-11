@@ -88,11 +88,12 @@ type ExerciseInput = { progress: number; range: number; loadFraction: number };
 type Pose = {
   joints: { ankle: Vec2; knee: Vec2; hip: Vec2; shoulder: Vec2; headCenter: Vec2 };
   arms: { shoulder: Vec3; elbow: Vec3; wrist: Vec3 };
-  angles: { shinRad: number; thighRad: number; torsoRad: number; pelvicTiltDeg: number };
-  scapula: { medialDistance: number; vertical: number };
+  angles: { shinRad: number; thighRad: number; torsoRad: number; pelvicTiltRad: number };
   bar: Vec2 | null;
   centerOfMass: Vec2;
-  compensationDeg: number;
+  compensationRad: number;
+  hipFlexionRad: number;
+  depth: { requestedRad: number; reachedRad: number; limited: boolean };
   solverStatus: 'ok' | 'fallsBackward' | 'fallsForward';
 };
 
@@ -102,7 +103,7 @@ interface WarningRule { id: WarningId; applies(pose: Pose, model: BodyModel, exe
 interface Translator { t(key: string, params?: Record<string, unknown>): string; formatNumber(value: number, digits: number): string }
 ```
 
-`progress` va de 0 a 1 (arriba → punto más bajo). La animación lo convierte con `p = ½ − ½·cos(2πt)`.
+`progress` va de 0 a 1 (arriba → punto más bajo); `range` es el recorrido del ejercicio en radianes (en la sentadilla, la flexión de muslo en el punto más bajo) y `loadFraction` la carga como fracción del peso corporal. Los ángulos van en radianes, como todo el motor; la UI los pasa a grados. El estado de las escápulas se suma a `Pose` con B-08. La animación lo convierte con `p = ½ − ½·cos(2πt)`.
 
 ## Escena 3D
 
