@@ -1,9 +1,11 @@
 import { PCFSoftShadowMap, WebGLRenderer } from "three";
 import { buildModel } from "../biomechanics/model/buildModel";
-import { STANDING_ANGLES, STANDING_GRIP } from "../constants/actor";
-import { DEFAULT_MODEL_A_PRESET, PRESETS } from "../constants/presets";
+import { PRESETS } from "../constants/presets";
 import { MAX_PIXEL_RATIO, READY_ATTRIBUTE } from "../constants/scene";
+import type { SceneConfig } from "../url/sceneConfig";
 import { createActor } from "./actors/createActor";
+import { createExercisePoser } from "./actors/exercisePose";
+import { progressAtTime } from "./animation/cycleProgress";
 import { createCamera } from "./camera/createCamera";
 import { createCameraControls } from "./camera/createCameraControls";
 import { resizeViewport } from "./camera/resizeViewport";
@@ -13,14 +15,27 @@ export type MountedScene = {
   dispose(): void;
 };
 
-export function mountScene(container: HTMLElement, canvas: HTMLCanvasElement): MountedScene {
+export type Clock = () => number;
+
+export function mountScene(
+  container: HTMLElement,
+  canvas: HTMLCanvasElement,
+  config: SceneConfig,
+  clock: Clock = () => performance.now(),
+): MountedScene {
   const renderer = new WebGLRenderer({ canvas, antialias: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, MAX_PIXEL_RATIO));
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = PCFSoftShadowMap;
   const scene = createStage();
-  const actor = createActor(buildModel(PRESETS[DEFAULT_MODEL_A_PRESET]));
-  actor.pose(STANDING_ANGLES, STANDING_GRIP, null);
+  const model = buildModel(PRESETS[config.modelA]);
+  const actor = createActor(model);
+  const poser = createExercisePoser(model, config.exercise);
+  const showProgress = (progress: number) => {
+    const pose = poser.poseAt(progress);
+    actor.pose(pose.angles, poser.bar, pose.bar);
+  };
+  showProgress(config.progress);
   scene.add(actor.rig.group);
   const camera = createCamera(1);
   const controls = createCameraControls(camera, canvas);
@@ -29,8 +44,12 @@ export function mountScene(container: HTMLElement, canvas: HTMLCanvasElement): M
   resize();
   const observer = new ResizeObserver(resize);
   observer.observe(container);
+  const start = clock();
   let frame = 0;
   const render = () => {
+    if (config.animate) {
+      showProgress(progressAtTime(config.progress, clock() - start));
+    }
     controls.update();
     renderer.render(scene, camera);
     canvas.setAttribute(READY_ATTRIBUTE, "true");

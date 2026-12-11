@@ -4,6 +4,7 @@ import {
   DRAG_DISTANCE_PX,
   DRAG_STEPS,
   INTERACTION_TEST_TIMEOUT_MS,
+  PAUSED_SCENE_PATH,
   RESIZED_VIEWPORT,
   SETTLE_MS,
   WHEEL_DELTA_PX,
@@ -15,7 +16,7 @@ test.describe.configure({ timeout: INTERACTION_TEST_TIMEOUT_MS });
 const canvasSelector = `canvas[${READY_ATTRIBUTE}="true"]`;
 
 async function openScene(page: Page) {
-  await page.goto("/");
+  await page.goto(PAUSED_SCENE_PATH);
   const canvas = page.locator(canvasSelector);
   await expect(canvas).toBeVisible();
   await page.waitForTimeout(SETTLE_MS);

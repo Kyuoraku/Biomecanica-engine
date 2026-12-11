@@ -136,6 +136,9 @@ interface Translator { t(key: string, params?: Record<string, unknown>): string;
 - Estado: ejercicio, recorrido, carga, modelos (preset + parámetros), instante, play/pausa, velocidad, vista de cámara, capa, opciones e idioma.
 - Librería de estado: Zustand (D-01).
 - **Estado en la URL para evidencia**: `?ex=squatHigh&t=0.5&cam=lateral&layer=muscles&a=femurCorto&b=femurLargo&anim=0&lng=en`. Con `anim=0` la animación arranca pausada en `t` y sin transición de cámara. No es una función para el usuario final (no hay links compartibles); es la base del modo evidencia.
+  - `t` es el instante del recorrido: 0 arriba, 1 en el punto más bajo (pendiente de confirmar por Nico, ver S-04). Con animación, el ciclo dura 3,4 s y pasa por `p = ½ − ½·cos(2π·fase)`, arrancando en la fase que da ese `t`.
+  - Un valor que no existe (ejercicio, preset) o que no es un número se ignora y se usa el de defecto; un `t` fuera de [0, 1] se ajusta al límite.
+  - S-04 lee `ex` (las tres sentadillas), `t`, `anim`, `a` y `lng`. `cam`, `layer` y `b` se suman con las features que crean vistas (E-05), capas (M-02) y el segundo actor (E-04).
 
 ## Pruebas
 
