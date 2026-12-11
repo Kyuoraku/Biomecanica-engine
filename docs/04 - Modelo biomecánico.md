@@ -51,7 +51,7 @@ Fracción del peso corporal y posición del centro de masa en el segmento.
 
 | Segmento | Masa (ambos lados) | Centro de masa |
 | --- | --- | --- |
-| Pies | 0,029 | Mitad del pie |
+| Pies | 0,029 | Mitad del pie (0,28·pie delante del tobillo) a la mitad del alto del tobillo |
 | Piernas (tibia) | 0,093 | 0,433 desde la rodilla |
 | Muslos | 0,200 | 0,433 desde la cadera |
 | Tronco | 0,497 | Mitad entre cadera y hombro |
