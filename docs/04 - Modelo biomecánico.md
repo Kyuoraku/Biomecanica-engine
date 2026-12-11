@@ -112,6 +112,7 @@ En todos el resultado es una postura en la que el centro de masa del sistema cae
    - Frontal: +0,005·H sobre u y 0,055·H adelante.
 5. Compensación pélvica: si ψ + β supera la flexión de cadera máxima, el exceso (hasta 30°) se resta de la inclinación pélvica. Es la retroversión al fondo.
 6. Topes (D-23): β no puede superar (flexión de cadera máxima + 30°) − ψ. Si con ese tope el centro de masa sigue detrás del mediopié, la tibia avanza hasta la dorsiflexión máxima; si tampoco alcanza, se busca por bisección la mayor profundidad ψ que se puede equilibrar y la lectura avisa que no llega a la profundidad pedida. Así el torso nunca se pliega sobre el muslo (con fémur largo y barra baja, sin tope la flexión de cadera llegaba a 176°).
+7. Hacia adelante no hay rescate: si aun con β = −15° el centro de masa queda delante del mediopié (por ejemplo, barra frontal con una carga de 3 veces el peso, o parámetros extremos con fémur corto y mucha dorsiflexión a más de 120° de muslo), el solver devuelve `solverStatus = fallsForward` en vez de una postura inventada. D-23 solo define el caso hacia atrás.
 
 ### Bisagra / RDL
 
