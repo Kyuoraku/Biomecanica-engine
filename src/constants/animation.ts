@@ -1,0 +1,3 @@
+export const ANIMATION_CYCLE_SECONDS = 3.4;
+
+export const MILLISECONDS_PER_SECOND = 1000;

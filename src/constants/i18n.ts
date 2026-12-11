@@ -6,4 +6,6 @@ export const FALLBACK_LANGUAGE: SupportedLanguage = "es";
 
 export const LANGUAGE_STORAGE_KEY = "biomecanica.language";
 
-export const LANGUAGE_DETECTION_ORDER = ["localStorage", "navigator"];
+export const LANGUAGE_DETECTION_ORDER = ["querystring", "localStorage", "navigator"];
+
+export const LANGUAGE_QUERY_PARAM = "lng";

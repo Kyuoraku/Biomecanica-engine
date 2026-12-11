@@ -1,6 +1,6 @@
 import { expect, type Page, test } from "@playwright/test";
 import { READY_ATTRIBUTE } from "../../src/constants/scene";
-import { INTERACTION_TEST_TIMEOUT_MS, SETTLE_MS } from "../constants/scene";
+import { INTERACTION_TEST_TIMEOUT_MS, PAUSED_SCENE_PATH, SETTLE_MS } from "../constants/scene";
 import {
   CLOSE_UP_WHEEL_DELTA,
   CLOSE_UP_WHEEL_STEPS,
@@ -16,7 +16,7 @@ const canvasSelector = `canvas[${READY_ATTRIBUTE}="true"]`;
 const FULL_TURN_DEG = 360;
 
 async function openScene(page: Page) {
-  await page.goto("/");
+  await page.goto(PAUSED_SCENE_PATH);
   await expect(page.locator(canvasSelector)).toBeVisible();
   await page.waitForTimeout(SETTLE_MS);
 }

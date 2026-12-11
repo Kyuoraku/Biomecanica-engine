@@ -4,6 +4,7 @@ import { initReactI18next } from "react-i18next";
 import {
   FALLBACK_LANGUAGE,
   LANGUAGE_DETECTION_ORDER,
+  LANGUAGE_QUERY_PARAM,
   LANGUAGE_STORAGE_KEY,
   SUPPORTED_LANGUAGES,
   type SupportedLanguage,
@@ -51,6 +52,7 @@ export function createTranslator({ language, document }: TranslatorOptions = {})
         order: LANGUAGE_DETECTION_ORDER,
         caches: [],
         lookupLocalStorage: LANGUAGE_STORAGE_KEY,
+        lookupQuerystring: LANGUAGE_QUERY_PARAM,
       },
       initAsync: false,
       interpolation: { escapeValue: false },
