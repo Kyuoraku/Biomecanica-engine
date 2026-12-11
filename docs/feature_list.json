@@ -80,7 +80,7 @@
         "E-01",
         "B-05"
       ],
-      "estado": "en_review",
+      "estado": "hecho",
       "pr": 19
     },
     {
@@ -207,7 +207,7 @@
       "depende_de": [
         "B-05"
       ],
-      "estado": "pendiente",
+      "estado": "en_review",
       "pr": null
     },
     {
