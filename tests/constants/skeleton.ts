@@ -42,4 +42,35 @@ export const JOINT_PRECISION_DIGITS = 6;
 
 export const ZERO_LENGTH_POINT = { x: 0.1, y: 0.5, z: 0.08 } as const;
 
-export const ZERO_LENGTH_RADIUS = 0.01;
+export const ZERO_LENGTH_REST = 0.4;
+
+export const ANATOMICAL_PARTS = {
+  femur: [
+    "femoralHead",
+    "femoralNeck",
+    "greaterTrochanter",
+    "lesserTrochanter",
+    "femoralShaft",
+    "lateralCondyle",
+    "medialCondyle",
+    "patella",
+  ],
+  tibia: [
+    "tibialPlateau",
+    "tibialShaft",
+    "medialMalleolus",
+    "fibularHead",
+    "fibularShaft",
+    "lateralMalleolus",
+  ],
+  humerus: ["humeralHead", "humeralShaft", "lateralEpicondyle", "medialEpicondyle"],
+  forearm: ["olecranon", "ulnaShaft", "radialHead", "radiusShaft"],
+  foot: ["calcaneus", "metatarsal1", "metatarsal5", "phalanx1", "phalanx5"],
+  hand: ["carpals", "metacarpal1", "metacarpal5", "distalPhalanx2", "distalPhalanx5"],
+} as const;
+
+export const MIRROR_POSES = [{ shinRad: 0, thighRad: 0, torsoRad: 0 }, SQUAT_LIKE_ANGLES] as const;
+
+export const CLOSE_UP_WHEEL_STEPS = 10;
+
+export const CLOSE_UP_WHEEL_DELTA = -150;

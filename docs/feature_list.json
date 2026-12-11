@@ -307,7 +307,8 @@
         "Con una postura de sentadilla los huesos siguen las articulaciones del motor",
         "Los huesos no cambian de largo durante la animación",
         "Las capturas lateral y frontal muestran los dos lados del cuerpo",
-        "En ninguna postura de los ejercicios el torso y el muslo se cruzan"
+        "En ninguna postura de los ejercicios el torso y el muslo se cruzan",
+        "Cada hueso tiene su forma anatómica: fémur con cabeza, cuello, trocánteres y cóndilos; rótula; tibia y peroné con maléolos; húmero con cabeza y epicóndilos; radio y cúbito; huesos del pie y de la mano"
       ],
       "depende_de": [
         "E-01",

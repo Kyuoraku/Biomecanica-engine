@@ -1,7 +1,12 @@
 import { expect, type Page, test } from "@playwright/test";
 import { READY_ATTRIBUTE } from "../../src/constants/scene";
 import { INTERACTION_TEST_TIMEOUT_MS, SETTLE_MS } from "../constants/scene";
-import { FRONTAL_DRAG_DEG, LATERAL_DRAG_DEG } from "../constants/skeleton";
+import {
+  CLOSE_UP_WHEEL_DELTA,
+  CLOSE_UP_WHEEL_STEPS,
+  FRONTAL_DRAG_DEG,
+  LATERAL_DRAG_DEG,
+} from "../constants/skeleton";
 import { captureEvidence } from "../helpers/evidence";
 
 test.describe.configure({ timeout: INTERACTION_TEST_TIMEOUT_MS });
@@ -46,4 +51,22 @@ test("[E-02.3][evidencia] vista lateral y frontal con los dos lados del cuerpo",
   await captureEvidence(page, testInfo, "E-02.3-vista-lateral", false);
   await orbit(page, FRONTAL_DRAG_DEG);
   await captureEvidence(page, testInfo, "E-02.3-vista-frontal", false);
+});
+
+test("[E-02.5][evidencia] de cerca se ven las formas de fémur, rodilla, tibia y peroné, pie y mano", async ({
+  page,
+}, testInfo) => {
+  await openScene(page);
+  const box = await page.locator(canvasSelector).boundingBox();
+  if (!box) {
+    throw new Error("canvas without box");
+  }
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  for (let step = 0; step < CLOSE_UP_WHEEL_STEPS; step += 1) {
+    await page.mouse.wheel(0, CLOSE_UP_WHEEL_DELTA);
+  }
+  await page.waitForTimeout(SETTLE_MS * 2);
+  await captureEvidence(page, testInfo, "E-02.5-huesos-de-cerca", false);
+  await orbit(page, LATERAL_DRAG_DEG);
+  await captureEvidence(page, testInfo, "E-02.5-huesos-de-cerca-lateral", false);
 });

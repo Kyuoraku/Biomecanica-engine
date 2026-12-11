@@ -83,6 +83,20 @@ Con el tobillo en (0, alto del tobillo):
 
 En 3D (E-02): las caderas están a ±0,05·H del plano medio y los hombros a ±(0,04 + 0,07)·H (borde medial de la escápula + articulación), valores del prototipo. Los brazos se resuelven con el IK de cada lado en espejo. Entre torso y muslo tiene que quedar un ángulo de al menos 20° (flexión de cadera ≤ 160°): por debajo, los volúmenes del torso y del muslo se cruzan.
 
+Forma de los huesos (E-02.5): cada hueso se arma con piezas (diáfisis torneadas y relieves elipsoidales) en un sistema propio: a lo largo del hueso en fracción de su largo, y hacia adelante, hacia afuera y los radios en fracción de la altura H. Valores aproximados de la anatomía adulta para una persona de 1,75 m, solo de representación (no entran al motor):
+
+| Hueso | Piezas y medidas principales |
+| --- | --- |
+| Fémur | Cabeza de radio 0,0135·H centrada en la articulación de la cadera; cuello de 125° que lleva la diáfisis 0,028·H hacia afuera (offset femoral ≈ 4–5 cm); trocánter mayor y menor; cóndilos medial y lateral a ±0,011·H; diáfisis de ≈ 2,7 cm de diámetro |
+| Rótula | Elipsoide de 0,012·H de alto, 0,022·H delante de la rodilla |
+| Tibia y peroné | Meseta tibial de 0,048·H de ancho; tuberosidad tibial; maléolo medial; peroné 0,019·H por fuera y atrás, con cabeza y maléolo lateral más bajo que el medial; astrágalo en el tobillo |
+| Húmero | Cabeza de radio 0,0125·H en el hombro; troquíter; epicóndilos lateral y medial (el medial más saliente) |
+| Radio y cúbito | Olécranon detrás del codo; cúbito del lado del meñique y radio del lado del pulgar, con la cabeza del radio arriba y su extremo distal ensanchado |
+| Pie | Calcáneo, bloque del mediopié (navicular, cuboides y cuñas), cinco metatarsianos con arco y cinco dedos (el hallux más grueso) |
+| Mano | Carpo, cinco metacarpianos y falanges; el pulgar adelante y hacia adentro (agarre neutro, palma hacia el muslo) |
+
+Pelvis, columna, tórax y cráneo quedan para E-03.
+
 ## Solvers
 
 En todos el resultado es una postura en la que el centro de masa del sistema cae sobre el mediopié. Se resuelve por bisección (40 iteraciones, error menor a 0,1 mm), porque la posición del centro de masa es monótona en la variable que se busca.

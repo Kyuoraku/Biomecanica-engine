@@ -4,7 +4,7 @@ import { forwardKinematics } from "../../src/biomechanics/kinematics/forwardKine
 import { buildModel } from "../../src/biomechanics/model/buildModel";
 import { PRESETS } from "../../src/constants/presets";
 import { MIN_TORSO_THIGH_CLEARANCE_DEG } from "../../src/constants/skeletonLayout";
-import { placeBetween } from "../../src/scene/geometry/placeBetween";
+import { orientSegment } from "../../src/scene/geometry/orientSegment";
 import {
   BODY_SIDES,
   skeletonPose,
@@ -12,6 +12,7 @@ import {
 } from "../../src/scene/landmarks/skeletonPose";
 import { SkeletonRig } from "../../src/scene/rig/SkeletonRig";
 import {
+  ANATOMICAL_PARTS,
   ANIMATION_MAX_ANGLES,
   ANIMATION_STEPS,
   ARM_PRECISION_DIGITS,
@@ -20,10 +21,11 @@ import {
   JOINT_PRECISION_DIGITS,
   LIMIT_POSE_ANGLES,
   LOW_BAR_HANDS,
+  MIRROR_POSES,
   POSITION_PRECISION_DIGITS,
   SQUAT_LIKE_ANGLES,
   ZERO_LENGTH_POINT,
-  ZERO_LENGTH_RADIUS,
+  ZERO_LENGTH_REST,
 } from "../constants/skeleton";
 
 function tip(rig: SkeletonRig, index: number): Vector3 {
@@ -32,7 +34,17 @@ function tip(rig: SkeletonRig, index: number): Vector3 {
     throw new Error("missing segment");
   }
   segment.mesh.updateMatrixWorld();
-  return new Vector3(0, 1, 0).applyMatrix4(segment.mesh.matrixWorld);
+  return new Vector3(0, segment.restLength, 0).applyMatrix4(segment.mesh.matrixWorld);
+}
+
+function part(rig: SkeletonRig, bone: string, side: number, name: string): Vector3 {
+  const segment = rig.segments.find((item) => item.name === bone && item.side === side);
+  const mesh = segment?.mesh.getObjectByName(name);
+  if (!mesh) {
+    throw new Error(`missing ${bone}.${name}`);
+  }
+  mesh.updateWorldMatrix(true, false);
+  return new Vector3().setFromMatrixPosition(mesh.matrixWorld);
 }
 
 function expectClose(
@@ -45,8 +57,12 @@ function expectClose(
 }
 
 function lengthOf(rig: SkeletonRig, name: string, side: number): number {
-  const segment = rig.segments.find((item) => item.name === name && item.side === side);
-  return segment?.mesh.scale.y ?? Number.NaN;
+  const index = rig.segments.findIndex((item) => item.name === name && item.side === side);
+  const segment = rig.segments[index];
+  if (!segment) {
+    return Number.NaN;
+  }
+  return tip(rig, index).distanceTo(segment.mesh.position);
 }
 
 describe("E-02 Esqueleto procedural", () => {
@@ -76,7 +92,7 @@ describe("E-02 Esqueleto procedural", () => {
       throw new Error("missing segment");
     }
     const point = ZERO_LENGTH_POINT;
-    placeBetween(mesh, point, point, ZERO_LENGTH_RADIUS);
+    orientSegment(mesh, point, point, ZERO_LENGTH_REST);
     expectClose(mesh.position, point);
     expect(mesh.scale.y).toBe(0);
     expect(Number.isFinite(mesh.quaternion.x + mesh.quaternion.w)).toBe(true);
@@ -170,5 +186,43 @@ describe("E-02 Esqueleto procedural", () => {
     expect(
       torsoThighClearanceDeg(buildModel(PRESETS.longFemur), BROKEN_LOW_BAR_ANGLES),
     ).toBeLessThan(MIN_TORSO_THIGH_CLEARANCE_DEG);
+  });
+
+  it("[E-02.5][feliz] cada hueso tiene sus partes anatómicas y la cabeza del fémur queda en la cadera", () => {
+    const model = buildModel(PRESETS.longFemur);
+    const pose = skeletonPose(model, SQUAT_LIKE_ANGLES, "lowBar", LOW_BAR_HANDS);
+    const rig = new SkeletonRig(model, BODY_SIDES);
+    rig.update(pose);
+    for (const limb of pose.limbs) {
+      for (const [bone, names] of Object.entries(ANATOMICAL_PARTS)) {
+        for (const name of names) {
+          expect(part(rig, bone, limb.side, name)).toBeInstanceOf(Vector3);
+        }
+      }
+      expectClose(part(rig, "femur", limb.side, "femoralHead"), limb.hip);
+    }
+  });
+
+  it("[E-02.5][triste] en los dos lados y también en sentadilla el peroné queda afuera y la rótula adelante", () => {
+    const model = buildModel(PRESETS.average);
+    const rig = new SkeletonRig(model, BODY_SIDES);
+    for (const angles of MIRROR_POSES) {
+      const pose = skeletonPose(model, angles, "hanging", null);
+      rig.update(pose);
+      for (const limb of pose.limbs) {
+        const fibula = part(rig, "tibia", limb.side, "fibularShaft");
+        const tibia = part(rig, "tibia", limb.side, "tibialShaft");
+        expect(Math.abs(fibula.z)).toBeGreaterThan(Math.abs(tibia.z));
+        const thigh = new Vector3(
+          limb.knee.x - limb.hip.x,
+          limb.knee.y - limb.hip.y,
+          0,
+        ).normalize();
+        const front = new Vector3(-thigh.y, thigh.x, 0);
+        const patella = part(rig, "femur", limb.side, "patella");
+        const condyle = part(rig, "femur", limb.side, "lateralCondyle");
+        expect(patella.clone().sub(condyle).dot(front)).toBeGreaterThan(0);
+      }
+    }
   });
 });

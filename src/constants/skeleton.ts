@@ -18,16 +18,6 @@ export const BONE_COLOR = 0xe9dfca;
 
 export const BONE_ROUGHNESS = 0.7;
 
-export const BONE_RADIUS_HEIGHT_FRACTION = {
-  femur: 0.012,
-  tibia: 0.011,
-  foot: 0.009,
-  humerus: 0.008,
-  forearm: 0.0065,
-  hand: 0.006,
-  spine: 0.008,
-} as const;
-
 export const HEAD_RADIUS_HEIGHT_FRACTION = 0.06;
 
 export const SPHERE_WIDTH_SEGMENTS = 20;
