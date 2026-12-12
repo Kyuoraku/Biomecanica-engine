@@ -89,6 +89,7 @@ type Pose = {
   joints: { ankle: Vec2; knee: Vec2; hip: Vec2; shoulder: Vec2; headCenter: Vec2 };
   arms: { shoulder: Vec3; elbow: Vec3; wrist: Vec3 };
   angles: { shinRad: number; thighRad: number; torsoRad: number; pelvicTiltRad: number };
+  scapula: { medialDistance: number; vertical: number };
   bar: Vec2 | null;
   centerOfMass: Vec2;
   compensationRad: number;
@@ -103,7 +104,7 @@ interface WarningRule { id: WarningId; applies(pose: Pose, model: BodyModel, exe
 interface Translator { t(key: string, params?: Record<string, unknown>): string; formatNumber(value: number, digits: number): string }
 ```
 
-`progress` va de 0 a 1 (arriba → punto más bajo); `range` es el recorrido del ejercicio en radianes (en la sentadilla, la flexión de muslo en el punto más bajo) y `loadFraction` la carga como fracción del peso corporal. Los ángulos van en radianes, como todo el motor; la UI los pasa a grados. El estado de las escápulas se suma a `Pose` con B-08. La animación lo convierte con `p = ½ − ½·cos(2πt)`.
+`progress` va de 0 a 1 (arriba → punto más bajo); `range` es el recorrido del ejercicio en radianes (en la sentadilla, la flexión de muslo en el punto más bajo) y `loadFraction` la carga como fracción del peso corporal. Los ángulos van en radianes, como todo el motor; la UI los pasa a grados. `scapula` es la distancia de cada borde medial a la columna y el desplazamiento vertical de la escápula (m); en los solvers de pie (B-08) `range` es la amplitud: radianes de inclinación pélvica o fracción 0–1 del recorrido escapular, ajustada al límite. La animación lo convierte con `p = ½ − ½·cos(2πt)`.
 
 ## Escena 3D
 

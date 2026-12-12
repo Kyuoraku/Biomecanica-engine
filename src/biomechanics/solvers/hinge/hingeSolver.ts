@@ -4,16 +4,13 @@ import {
   HINGE_THIGH_MIN_RAD,
   LUMBAR_COMPENSATION_MAX_RAD,
 } from "../../../constants/hinge";
-import {
-  SCAPULA_MEDIAL_DISTANCE_HEIGHT_FRACTION,
-  SHOULDER_BEYOND_SCAPULA_HEIGHT_FRACTION,
-} from "../../../constants/skeletonLayout";
 import { BALANCE_BISECTION_ITERATIONS } from "../../../constants/solver";
 import { forwardKinematics } from "../../kinematics/forwardKinematics";
 import { solveArm } from "../../kinematics/solveArm";
 import { bodyCenterOfMass, systemCenterOfMass } from "../../mass/centerOfMass";
 import type { BodyModel } from "../../model/bodyModel";
 import { type BisectionOutcome, bisectIncreasing } from "../bisection";
+import { neutralScapula, shoulderHalfWidth } from "../neutralScapula";
 import { pelvicCompensation } from "../pelvicCompensation";
 import type { Pose, PoseSolver, SolverStatus } from "../poseSolver";
 import { hingeHandTarget } from "./hingeHands";
@@ -29,9 +26,7 @@ function clampUnit(value: number): number {
 }
 
 function poseBuilder(model: BodyModel, progress: number, torsoRad: number, load: number) {
-  const shoulderHalf =
-    (SCAPULA_MEDIAL_DISTANCE_HEIGHT_FRACTION + SHOULDER_BEYOND_SCAPULA_HEIGHT_FRACTION) *
-    model.height;
+  const shoulderHalf = shoulderHalfWidth(model, neutralScapula(model));
   const shinRad = HINGE_SHIN_MAX_RAD * progress;
   return (thighRad: number) => {
     const angles = { shinRad, thighRad, torsoRad };
@@ -44,6 +39,7 @@ function poseBuilder(model: BodyModel, progress: number, torsoRad: number, load:
       joints,
       arms: { shoulder: arm.shoulder, elbow: arm.elbow, wrist: arm.wrist },
       angles,
+      scapula: neutralScapula(model),
       bar,
       centerOfMass: systemCenterOfMass(body, bar && { bodyWeightFraction: load, position: bar }),
     };
