@@ -1,0 +1,5 @@
+import { RADIANS_PER_DEGREE } from "./units";
+
+export const MOMENT_ARM_RATIO_MIN_KNEE_ARM_M = 0.005;
+
+export const SUMMARY_EQUAL_TORSO_TOLERANCE_RAD = 0.5 * RADIANS_PER_DEGREE;
