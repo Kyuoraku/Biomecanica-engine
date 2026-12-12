@@ -106,6 +106,8 @@ interface Translator { t(key: string, params?: Record<string, unknown>): string;
 
 `progress` va de 0 a 1 (arriba → punto más bajo); `range` es el recorrido del ejercicio en radianes (en la sentadilla, la flexión de muslo en el punto más bajo) y `loadFraction` la carga como fracción del peso corporal. Los ángulos van en radianes, como todo el motor; la UI los pasa a grados. `scapula` es la distancia de cada borde medial a la columna y el desplazamiento vertical de la escápula (m); en los solvers de pie (B-08) `range` es la amplitud: radianes de inclinación pélvica o fracción 0–1 del recorrido escapular, ajustada al límite. La animación lo convierte con `p = ½ − ½·cos(2πt)`.
 
+`ExerciseDefinition` por ahora trae solo `pattern` (`squat`, `hinge`, `standing`) y `bar` (la barra de la sentadilla o `null`), que es lo que necesitan las advertencias (B-09); X-01 lo amplía con el resto de los datos del ejercicio. Las advertencias devuelven solo su id: el valor que muestran ("faltan X°") es `pose.compensationRad`, y el texto sale de `es.json`/`en.json` en U-04. Los umbrales están en `src/constants/warnings.ts`.
+
 ## Escena 3D
 
 - **Motor**: Three.js (D-02). El prototipo usa Three.js r160 con OrbitControls.
