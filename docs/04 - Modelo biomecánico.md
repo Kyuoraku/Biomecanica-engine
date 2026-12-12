@@ -95,7 +95,15 @@ Forma de los huesos (E-02.5): cada hueso se arma con piezas (diáfisis torneadas
 | Pie | Calcáneo, bloque del mediopié (navicular, cuboides y cuñas), cinco metatarsianos con arco y cinco dedos (el hallux más grueso) |
 | Mano | Carpo, cinco metacarpianos y falanges; el pulgar adelante y hacia adentro (agarre neutro, palma hacia el muslo) |
 
-Pelvis, columna, tórax y cráneo quedan para E-03.
+Pelvis, columna, tórax y cráneo (E-03), valores del prototipo en fracción de H. Se ubican en el sistema de la pelvis (origen en el centro de las caderas, girado β + inclinación pélvica) o del torso (girado β):
+
+| Parte | Piezas y medidas principales |
+| --- | --- |
+| Pelvis | Alas ilíacas elipsoidales (0,05 × 0,036 × 0,009) a 0,06 del plano medio; acetábulo en la articulación de la cadera; ramas del pubis e isquion; sacro. EIAS en (adelante 0,038, arriba 0,05, afuera 0,068) y EIPS en (−0,05, 0,05, 0,025), con el color del modelo. Gira sobre las cabezas femorales |
+| Columna | 24 vértebras (5 lumbares, 12 dorsales, 7 cervicales) sobre tres curvas de Bézier: sacro → T12 → C7 → base del cráneo. La flecha lumbar es (0,016 + 0,0011 por grado de inclinación pélvica)·H hacia adelante, así la lordosis crece con la anteversión y se aplana (o se invierte) con la retroversión; la dorsal es 0,028·H hacia atrás y la cervical 0,012·H hacia adelante |
+| Tórax | 10 costillas en anillo (0,058 × 0,088 de semiejes, más chicas arriba y abajo), inclinadas 0,22 rad hacia adelante y abajo; esternón |
+| Cintura escapular | Escápula plana de 5 puntos que sigue a `scapula` (borde medial a d de la columna, sube con el desplazamiento vertical y en protracción avanza sobre la parrilla); espina de la escápula, acromion y clavícula hasta el esternón |
+| Cráneo | Bóveda (0,054 × 0,055 × 0,043), maxilar y mandíbula; se inclina 0,55 de β |
 
 ## Solvers
 

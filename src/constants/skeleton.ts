@@ -18,8 +18,6 @@ export const BONE_COLOR = 0xe9dfca;
 
 export const BONE_ROUGHNESS = 0.7;
 
-export const HEAD_RADIUS_HEIGHT_FRACTION = 0.06;
-
 export const SPHERE_WIDTH_SEGMENTS = 20;
 
 export const SPHERE_HEIGHT_SEGMENTS = 14;

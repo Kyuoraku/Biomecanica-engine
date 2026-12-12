@@ -1,4 +1,4 @@
-import { DEFAULT_EXERCISE, type ExerciseId, SQUAT_EXERCISES } from "../constants/exercises";
+import { DEFAULT_EXERCISE, EXERCISES, type ExerciseId } from "../constants/exercises";
 import { DEFAULT_MODEL_A_PRESET, PRESET_IDS, type PresetId } from "../constants/presets";
 import { ANIMATION_OFF_VALUE, DEFAULT_PROGRESS, URL_PARAMS } from "../constants/url";
 
@@ -10,7 +10,7 @@ export type SceneConfig = {
 };
 
 function isExercise(value: string | null): value is ExerciseId {
-  return value !== null && Object.hasOwn(SQUAT_EXERCISES, value);
+  return value !== null && Object.hasOwn(EXERCISES, value);
 }
 
 function isPreset(value: string | null): value is PresetId {

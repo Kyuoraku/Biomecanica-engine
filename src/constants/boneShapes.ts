@@ -123,5 +123,3 @@ export const FOREARM_SHAPE: BoneShape = [
   shaft("radiusShaft", [0.05, 0.003, 0.008], [0.96, 0.007, 0.004], 0.0052),
   knob("distalRadius", [0.98, 0.006, 0.003], [0.008, 0.006, 0.006]),
 ];
-
-export const SPINE_SHAPE: BoneShape = [shaft("spine", [0, 0, 0], [1, 0, 0], 0.008)];

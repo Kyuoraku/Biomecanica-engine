@@ -1,5 +1,6 @@
 import { PCFSoftShadowMap, WebGLRenderer } from "three";
 import { buildModel } from "../biomechanics/model/buildModel";
+import { ACTOR_COLORS } from "../constants/actorColors";
 import { PRESETS } from "../constants/presets";
 import { MAX_PIXEL_RATIO, READY_ATTRIBUTE } from "../constants/scene";
 import type { SceneConfig } from "../url/sceneConfig";
@@ -29,11 +30,11 @@ export function mountScene(
   renderer.shadowMap.type = PCFSoftShadowMap;
   const scene = createStage();
   const model = buildModel(PRESETS[config.modelA]);
-  const actor = createActor(model);
+  const actor = createActor(model, ACTOR_COLORS.a);
   const poser = createExercisePoser(model, config.exercise);
   const showProgress = (progress: number) => {
     const pose = poser.poseAt(progress);
-    actor.pose(pose.angles, poser.bar, pose.bar);
+    actor.pose(pose, poser.grip);
   };
   showProgress(config.progress);
   scene.add(actor.rig.group);
