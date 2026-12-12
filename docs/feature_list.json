@@ -207,7 +207,7 @@
       "depende_de": [
         "B-05"
       ],
-      "estado": "en_review",
+      "estado": "hecho",
       "pr": 20
     },
     {
@@ -224,7 +224,7 @@
       "depende_de": [
         "B-04"
       ],
-      "estado": "pendiente",
+      "estado": "en_review",
       "pr": null
     },
     {

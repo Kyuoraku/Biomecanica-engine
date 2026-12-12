@@ -9,9 +9,10 @@ export function pelvicCompensation(
   hipFlexionRad: number,
   hipFlexionMaxRad: number,
   restingTiltRad: number,
+  compensationMaxRad: number = PELVIC_COMPENSATION_MAX_RAD,
 ): PelvicCompensation {
   const compensationRad = Math.min(
-    PELVIC_COMPENSATION_MAX_RAD,
+    compensationMaxRad,
     Math.max(0, hipFlexionRad - hipFlexionMaxRad),
   );
   return { compensationRad, pelvicTiltRad: restingTiltRad - compensationRad };
