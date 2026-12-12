@@ -23,6 +23,7 @@ import {
   largestPassing,
   smallestPassing,
 } from "../bisection";
+import { pelvicCompensation } from "../pelvicCompensation";
 import type { Pose, PoseSolver, SolverStatus } from "../poseSolver";
 import { squatLegAngles } from "./legAngles";
 import { squatBarPosition } from "./squatBar";
@@ -116,13 +117,14 @@ export function createSquatSolver(bar: SquatBar): PoseSolver {
       }
       const { pose, outcome } = result;
       const hipFlexionRad = pose.angles.thighRad + pose.angles.torsoRad;
-      const compensationRad = Math.min(
-        PELVIC_COMPENSATION_MAX_RAD,
-        Math.max(0, hipFlexionRad - model.limits.hipFlexionRad),
+      const { compensationRad, pelvicTiltRad } = pelvicCompensation(
+        hipFlexionRad,
+        model.limits.hipFlexionRad,
+        model.pelvicTiltRad,
       );
       return {
         ...pose,
-        angles: { ...pose.angles, pelvicTiltRad: model.pelvicTiltRad - compensationRad },
+        angles: { ...pose.angles, pelvicTiltRad },
         compensationRad,
         hipFlexionRad,
         depth: {
