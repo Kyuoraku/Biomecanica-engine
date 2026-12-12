@@ -11,10 +11,16 @@ export type ExerciseInput = {
 
 export type SolverStatus = "ok" | "fallsBackward" | "fallsForward";
 
+export type ScapulaState = {
+  medialDistance: number;
+  vertical: number;
+};
+
 export type Pose = {
   joints: SagittalJoints;
   arms: { shoulder: Vec3; elbow: Vec3; wrist: Vec3 };
   angles: SagittalAngles & { pelvicTiltRad: number };
+  scapula: ScapulaState;
   bar: Vec2 | null;
   centerOfMass: Vec2;
   compensationRad: number;

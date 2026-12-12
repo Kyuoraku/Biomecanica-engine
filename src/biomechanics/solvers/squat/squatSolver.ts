@@ -1,8 +1,4 @@
 import {
-  SCAPULA_MEDIAL_DISTANCE_HEIGHT_FRACTION,
-  SHOULDER_BEYOND_SCAPULA_HEIGHT_FRACTION,
-} from "../../../constants/skeletonLayout";
-import {
   BALANCE_BISECTION_ITERATIONS,
   FALLBACK_BISECTION_ITERATIONS,
 } from "../../../constants/solver";
@@ -23,6 +19,7 @@ import {
   largestPassing,
   smallestPassing,
 } from "../bisection";
+import { neutralScapula, shoulderHalfWidth } from "../neutralScapula";
 import { pelvicCompensation } from "../pelvicCompensation";
 import type { Pose, PoseSolver, SolverStatus } from "../poseSolver";
 import { squatLegAngles } from "./legAngles";
@@ -46,9 +43,7 @@ function clampUnit(value: number): number {
 export function createSquatSolver(bar: SquatBar): PoseSolver {
   function build(model: BodyModel, depthRad: number, freeDorsiflexion: number, load: number) {
     const legs = squatLegAngles(model, bar, depthRad, freeDorsiflexion);
-    const shoulderHalf =
-      (SCAPULA_MEDIAL_DISTANCE_HEIGHT_FRACTION + SHOULDER_BEYOND_SCAPULA_HEIGHT_FRACTION) *
-      model.height;
+    const shoulderHalf = shoulderHalfWidth(model, neutralScapula(model));
     return (torsoRad: number): Attempt["pose"] => {
       const angles = { ...legs, torsoRad };
       const joints = forwardKinematics(model, angles);
@@ -59,6 +54,7 @@ export function createSquatSolver(bar: SquatBar): PoseSolver {
         joints,
         arms: { shoulder: arm.shoulder, elbow: arm.elbow, wrist: arm.wrist },
         angles: { ...angles, pelvicTiltRad: model.pelvicTiltRad },
+        scapula: neutralScapula(model),
         bar: barPosition,
         centerOfMass: systemCenterOfMass(body, { bodyWeightFraction: load, position: barPosition }),
       };
