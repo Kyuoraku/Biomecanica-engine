@@ -3,6 +3,7 @@ import type { SkeletonPose } from "../../landmarks/skeletonPose";
 
 export type RigMaterials = {
   bone: Material;
+  blade: Material;
   landmark: Material;
 };
 

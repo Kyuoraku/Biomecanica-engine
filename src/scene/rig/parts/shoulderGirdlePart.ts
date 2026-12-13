@@ -1,4 +1,4 @@
-import { BufferAttribute, BufferGeometry, DoubleSide, Group, Mesh } from "three";
+import { BufferAttribute, BufferGeometry, Group, Mesh } from "three";
 import type { BodyModel } from "../../../biomechanics/model/bodyModel";
 import {
   CLAVICLE_RADIUS_HEIGHT_FRACTION,
@@ -28,9 +28,7 @@ function scapulaBlade(materials: RigMaterials): Mesh {
     new BufferAttribute(new Float32Array(count * 2 * VECTOR_SIZE), VECTOR_SIZE),
   );
   geometry.setIndex(fanIndices(count));
-  const material = materials.bone.clone();
-  material.side = DoubleSide;
-  const mesh = new Mesh(geometry, material);
+  const mesh = new Mesh(geometry, materials.blade);
   mesh.name = "scapula";
   mesh.castShadow = true;
   mesh.frustumCulled = false;
