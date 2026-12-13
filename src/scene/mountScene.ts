@@ -1,11 +1,8 @@
 import { PCFSoftShadowMap, WebGLRenderer } from "three";
-import { buildModel } from "../biomechanics/model/buildModel";
-import { ACTOR_COLORS } from "../constants/actorColors";
-import { PRESETS } from "../constants/presets";
+import { CAMERA_VIEW_POSITIONS } from "../constants/cameraViews";
 import { MAX_PIXEL_RATIO, READY_ATTRIBUTE } from "../constants/scene";
 import type { SceneConfig } from "../url/sceneConfig";
-import { createActor } from "./actors/createActor";
-import { createExercisePoser } from "./actors/exercisePose";
+import { createCast } from "./actors/createCast";
 import { progressAtTime } from "./animation/cycleProgress";
 import { createCamera } from "./camera/createCamera";
 import { createCameraControls } from "./camera/createCameraControls";
@@ -29,19 +26,21 @@ export function mountScene(
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = PCFSoftShadowMap;
   const scene = createStage();
-  const model = buildModel(PRESETS[config.modelA]);
-  const actor = createActor(model, ACTOR_COLORS.a);
-  const poser = createExercisePoser(model, config.exercise);
-  const showProgress = (progress: number) => {
-    const pose = poser.poseAt(progress);
-    actor.pose(pose, poser.grip);
-  };
-  showProgress(config.progress);
-  scene.add(actor.rig.group);
-  const camera = createCamera(1);
+  const cast = createCast(config);
+  cast.showProgress(config.progress);
+  for (const { actor } of cast.members) {
+    scene.add(actor.rig.group);
+  }
+  const camera = createCamera(1, CAMERA_VIEW_POSITIONS[config.view]);
   const controls = createCameraControls(camera, canvas);
   const resize = () =>
-    resizeViewport(renderer, camera, container.clientWidth, container.clientHeight);
+    resizeViewport(
+      renderer,
+      camera,
+      container.clientWidth,
+      container.clientHeight,
+      cast.framedAspect,
+    );
   resize();
   const observer = new ResizeObserver(resize);
   observer.observe(container);
@@ -49,7 +48,7 @@ export function mountScene(
   let frame = 0;
   const render = () => {
     if (config.animate) {
-      showProgress(progressAtTime(config.progress, clock() - start));
+      cast.showProgress(progressAtTime(config.progress, clock() - start));
     }
     controls.update();
     renderer.render(scene, camera);

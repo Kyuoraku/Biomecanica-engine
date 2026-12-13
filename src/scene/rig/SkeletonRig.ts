@@ -1,4 +1,4 @@
-import { Group, MeshStandardMaterial, type Object3D, SphereGeometry } from "three";
+import { DoubleSide, Group, MeshStandardMaterial, type Object3D, SphereGeometry } from "three";
 import type { Vec3 } from "../../biomechanics/kinematics/vector3";
 import { add, normalize, scale, subtract } from "../../biomechanics/kinematics/vector3";
 import type { BodyModel } from "../../biomechanics/model/bodyModel";
@@ -101,8 +101,14 @@ export class SkeletonRig {
   readonly materials: RigMaterials;
 
   constructor(model: BodyModel, sides: readonly number[], landmarkColor: number = ACTOR_COLORS.a) {
+    const bone = new MeshStandardMaterial({ color: BONE_COLOR, roughness: BONE_ROUGHNESS });
     this.materials = {
-      bone: new MeshStandardMaterial({ color: BONE_COLOR, roughness: BONE_ROUGHNESS }),
+      bone,
+      blade: new MeshStandardMaterial({
+        color: BONE_COLOR,
+        roughness: BONE_ROUGHNESS,
+        side: DoubleSide,
+      }),
       landmark: new MeshStandardMaterial({ color: landmarkColor, roughness: BONE_ROUGHNESS }),
     };
     const geometries: BoneGeometries = {
@@ -132,6 +138,16 @@ export class SkeletonRig {
     this.head = skull.object;
     for (const part of this.parts) {
       this.group.add(part.object);
+    }
+  }
+
+  setOpacity(opacity: number): void {
+    const translucent = opacity < 1;
+    for (const material of Object.values(this.materials)) {
+      material.transparent = translucent;
+      material.opacity = opacity;
+      material.depthWrite = !translucent;
+      material.needsUpdate = true;
     }
   }
 

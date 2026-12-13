@@ -9,12 +9,14 @@ export function resizeViewport(
   camera: PerspectiveCamera,
   width: number,
   height: number,
+  minFramedAspect = 0,
 ): boolean {
   if (!(width > 0 && height > 0)) {
     return false;
   }
   renderer.setSize(width, height, false);
   camera.aspect = width / height;
+  camera.zoom = minFramedAspect > 0 ? Math.min(1, camera.aspect / minFramedAspect) : 1;
   camera.updateProjectionMatrix();
   return true;
 }

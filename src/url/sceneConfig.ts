@@ -1,12 +1,21 @@
+import { CAMERA_VIEW_IDS, type CameraViewId, DEFAULT_CAMERA_VIEW } from "../constants/cameraViews";
 import { DEFAULT_EXERCISE, EXERCISES, type ExerciseId } from "../constants/exercises";
 import { DEFAULT_MODEL_A_PRESET, PRESET_IDS, type PresetId } from "../constants/presets";
-import { ANIMATION_OFF_VALUE, DEFAULT_PROGRESS, URL_PARAMS } from "../constants/url";
+import {
+  ANIMATION_OFF_VALUE,
+  DEFAULT_PROGRESS,
+  SIDE_BY_SIDE_OFF_VALUE,
+  URL_PARAMS,
+} from "../constants/url";
 
 export type SceneConfig = {
   exercise: ExerciseId;
   progress: number;
   animate: boolean;
   modelA: PresetId;
+  modelB: PresetId | null;
+  view: CameraViewId;
+  sideBySide: boolean;
 };
 
 function isExercise(value: string | null): value is ExerciseId {
@@ -15,6 +24,10 @@ function isExercise(value: string | null): value is ExerciseId {
 
 function isPreset(value: string | null): value is PresetId {
   return value !== null && (PRESET_IDS as readonly string[]).includes(value);
+}
+
+function isView(value: string | null): value is CameraViewId {
+  return value !== null && (CAMERA_VIEW_IDS as readonly string[]).includes(value);
 }
 
 function parseProgress(value: string | null): number {
@@ -29,10 +42,15 @@ export function parseSceneConfig(search: string): SceneConfig {
   const params = new URLSearchParams(search);
   const exercise = params.get(URL_PARAMS.exercise);
   const modelA = params.get(URL_PARAMS.modelA);
+  const modelB = params.get(URL_PARAMS.modelB);
+  const view = params.get(URL_PARAMS.camera);
   return {
     exercise: isExercise(exercise) ? exercise : DEFAULT_EXERCISE,
     progress: parseProgress(params.get(URL_PARAMS.time)),
     animate: params.get(URL_PARAMS.animate) !== ANIMATION_OFF_VALUE,
     modelA: isPreset(modelA) ? modelA : DEFAULT_MODEL_A_PRESET,
+    modelB: isPreset(modelB) ? modelB : null,
+    view: isView(view) ? view : DEFAULT_CAMERA_VIEW,
+    sideBySide: params.get(URL_PARAMS.sideBySide) !== SIDE_BY_SIDE_OFF_VALUE,
   };
 }
