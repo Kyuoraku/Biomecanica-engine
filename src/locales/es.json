@@ -13,5 +13,15 @@
   },
   "scene": {
     "label": "Escena 3D: arrastrá para rotar, pellizcá o usá la rueda para acercar"
+  },
+  "views": {
+    "label": "Vista",
+    "names": {
+      "lateral": "Lateral",
+      "frontal": "Frontal",
+      "posterior": "Posterior",
+      "superior": "Superior",
+      "threeQuarter": "3/4"
+    }
   }
 }
