@@ -24,7 +24,7 @@ describe("S-04 Estado en la URL y modo evidencia", () => {
     expect(config).toMatchObject({ exercise: "squatHigh", progress: 1, animate: false });
     const poser = createExercisePoser(buildModel(PRESETS[config.modelA]), config.exercise);
     const bottom = poser.poseAt(config.progress);
-    expect(poser.bar).toBe("highBar");
+    expect(poser.grip).toBe("highBar");
     for (const progress of PROGRESS_SAMPLES) {
       expect(poser.poseAt(progress).joints.hip.y).toBeGreaterThan(bottom.joints.hip.y);
     }

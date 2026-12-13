@@ -1,19 +1,32 @@
 import type { BodyModel } from "../../biomechanics/model/bodyModel";
-import type { Pose } from "../../biomechanics/solvers/poseSolver";
+import type { Pose, PoseSolver } from "../../biomechanics/solvers/poseSolver";
 import { createSquatSolver } from "../../biomechanics/solvers/squat/squatSolver";
-import { type ExerciseId, SQUAT_EXERCISES } from "../../constants/exercises";
-import type { SquatBar } from "../../constants/squat";
+import { createPelvicTiltSolver } from "../../biomechanics/solvers/standing/pelvicTiltSolver";
+import { createScapulaSolver } from "../../biomechanics/solvers/standing/scapulaSolver";
+import { EXERCISES, type ExerciseId, type ExerciseSolver } from "../../constants/exercises";
+import type { GripMode } from "../../constants/grips";
 
 export type ExercisePoser = {
-  bar: SquatBar;
+  grip: GripMode;
   poseAt(progress: number): Pose;
 };
 
+function solverFor(solver: ExerciseSolver): PoseSolver {
+  switch (solver.kind) {
+    case "squat":
+      return createSquatSolver(solver.bar);
+    case "pelvicTilt":
+      return createPelvicTiltSolver();
+    case "scapula":
+      return createScapulaSolver(solver.mode);
+  }
+}
+
 export function createExercisePoser(model: BodyModel, exerciseId: ExerciseId): ExercisePoser {
-  const exercise = SQUAT_EXERCISES[exerciseId];
-  const solver = createSquatSolver(exercise.bar);
+  const exercise = EXERCISES[exerciseId];
+  const solver = solverFor(exercise.solver);
   return {
-    bar: exercise.bar,
+    grip: exercise.grip,
     poseAt: (progress) =>
       solver.solve(model, {
         progress,

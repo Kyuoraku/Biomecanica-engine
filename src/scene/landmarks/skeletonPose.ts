@@ -6,13 +6,13 @@ import { solveArm } from "../../biomechanics/kinematics/solveArm";
 import type { Vec2 } from "../../biomechanics/kinematics/vector";
 import type { Vec3 } from "../../biomechanics/kinematics/vector3";
 import type { BodyModel } from "../../biomechanics/model/bodyModel";
+import { neutralScapula, shoulderHalfWidth } from "../../biomechanics/solvers/neutralScapula";
+import type { ScapulaState } from "../../biomechanics/solvers/poseSolver";
 import type { GripMode } from "../../constants/grips";
-import {
-  HIP_JOINT_HALF_WIDTH_HEIGHT_FRACTION,
-  SCAPULA_MEDIAL_DISTANCE_HEIGHT_FRACTION,
-  SHOULDER_BEYOND_SCAPULA_HEIGHT_FRACTION,
-} from "../../constants/skeletonLayout";
+import { HEAD_TILT_TO_TORSO_RATIO } from "../../constants/head";
+import { HIP_JOINT_HALF_WIDTH_HEIGHT_FRACTION } from "../../constants/skeletonLayout";
 import { RADIANS_PER_DEGREE } from "../../constants/units";
+import type { SagittalFrame } from "./sagittalFrame";
 
 export const BODY_SIDES = [1, -1] as const;
 
@@ -30,12 +30,26 @@ export type LimbJoints = {
   wrist: Vec3;
 };
 
+export type AxialPosture = {
+  pelvicTiltRad: number;
+  scapula: ScapulaState;
+};
+
 export type SkeletonPose = {
   limbs: LimbJoints[];
   pelvisCenter: Vec3;
   shoulderCenter: Vec3;
   headCenter: Vec3;
+  pelvicTiltRad: number;
+  pelvisFrame: SagittalFrame;
+  torsoFrame: SagittalFrame;
+  headTiltRad: number;
+  scapula: ScapulaState;
 };
+
+export function neutralPosture(model: BodyModel): AxialPosture {
+  return { pelvicTiltRad: model.pelvicTiltRad, scapula: neutralScapula(model) };
+}
 
 function at(point: Vec2, z: number): Vec3 {
   return { x: point.x, y: point.y, z };
@@ -46,14 +60,15 @@ export function skeletonPose(
   angles: SagittalAngles,
   grip: GripMode,
   hands: Vec2 | null,
+  posture: AxialPosture = neutralPosture(model),
 ): SkeletonPose {
   const joints = forwardKinematics(model, angles);
   const hipHalf = HIP_JOINT_HALF_WIDTH_HEIGHT_FRACTION * model.height;
-  const shoulderHalf =
-    (SCAPULA_MEDIAL_DISTANCE_HEIGHT_FRACTION + SHOULDER_BEYOND_SCAPULA_HEIGHT_FRACTION) *
-    model.height;
+  const shoulderHalf = shoulderHalfWidth(model, posture.scapula);
+  const shoulderJoint = { x: joints.shoulder.x, y: joints.shoulder.y + posture.scapula.vertical };
+  const pelvisCenter = at(joints.hip, 0);
   const limbs = BODY_SIDES.map((side) => {
-    const shoulder = at(joints.shoulder, side * shoulderHalf);
+    const shoulder = at(shoulderJoint, side * shoulderHalf);
     const arm = solveArm(model, { ...shoulder, z: shoulderHalf }, grip, hands);
     return {
       side,
@@ -69,9 +84,14 @@ export function skeletonPose(
   });
   return {
     limbs,
-    pelvisCenter: at(joints.hip, 0),
-    shoulderCenter: at(joints.shoulder, 0),
+    pelvisCenter,
+    shoulderCenter: at(shoulderJoint, 0),
     headCenter: at(joints.headCenter, 0),
+    pelvicTiltRad: posture.pelvicTiltRad,
+    pelvisFrame: { origin: pelvisCenter, angle: angles.torsoRad + posture.pelvicTiltRad },
+    torsoFrame: { origin: pelvisCenter, angle: angles.torsoRad },
+    headTiltRad: angles.torsoRad * HEAD_TILT_TO_TORSO_RATIO,
+    scapula: posture.scapula,
   };
 }
 

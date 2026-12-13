@@ -1,7 +1,8 @@
-import { Group, Mesh, MeshStandardMaterial, type Object3D, SphereGeometry } from "three";
+import { Group, MeshStandardMaterial, type Object3D, SphereGeometry } from "three";
 import type { Vec3 } from "../../biomechanics/kinematics/vector3";
 import { add, normalize, scale, subtract } from "../../biomechanics/kinematics/vector3";
 import type { BodyModel } from "../../biomechanics/model/bodyModel";
+import { ACTOR_COLORS } from "../../constants/actorColors";
 import {
   type BoneShape,
   FEMUR_SHAPE,
@@ -9,14 +10,12 @@ import {
   FOREARM_SHAPE,
   HAND_SHAPE,
   HUMERUS_SHAPE,
-  SPINE_SHAPE,
   TIBIA_SHAPE,
 } from "../../constants/boneShapes";
 import {
   BONE_COLOR,
   BONE_ROUGHNESS,
   HAND_LENGTH_FOREARM_FRACTION,
-  HEAD_RADIUS_HEIGHT_FRACTION,
   SPHERE_HEIGHT_SEGMENTS,
   SPHERE_WIDTH_SEGMENTS,
 } from "../../constants/skeleton";
@@ -24,16 +23,14 @@ import { createBoneGeometry } from "../geometry/boneGeometry";
 import { type BoneGeometries, buildBone } from "../geometry/buildBone";
 import { orientSegment } from "../geometry/orientSegment";
 import type { LimbJoints, SkeletonPose } from "../landmarks/skeletonPose";
+import { createPelvisPart } from "./parts/pelvisPart";
+import type { RigMaterials, RigPart } from "./parts/rigPart";
+import { createShoulderGirdlePart } from "./parts/shoulderGirdlePart";
+import { createSkullPart } from "./parts/skullPart";
+import { createSpinePart } from "./parts/spinePart";
+import { createThoraxPart } from "./parts/thoraxPart";
 
-export const BONE_NAMES = [
-  "femur",
-  "tibia",
-  "foot",
-  "humerus",
-  "forearm",
-  "hand",
-  "spine",
-] as const;
+export const BONE_NAMES = ["femur", "tibia", "foot", "humerus", "forearm", "hand"] as const;
 
 export type BoneName = (typeof BONE_NAMES)[number];
 
@@ -99,39 +96,43 @@ function limbBones(model: BodyModel, side: number, index: number): BoneDefinitio
 export class SkeletonRig {
   readonly group = new Group();
   readonly segments: BoneSegment[];
-  readonly head: Mesh;
+  readonly parts: RigPart[];
+  readonly head: Object3D;
+  readonly materials: RigMaterials;
 
-  constructor(model: BodyModel, sides: readonly number[]) {
-    const material = new MeshStandardMaterial({ color: BONE_COLOR, roughness: BONE_ROUGHNESS });
+  constructor(model: BodyModel, sides: readonly number[], landmarkColor: number = ACTOR_COLORS.a) {
+    this.materials = {
+      bone: new MeshStandardMaterial({ color: BONE_COLOR, roughness: BONE_ROUGHNESS }),
+      landmark: new MeshStandardMaterial({ color: landmarkColor, roughness: BONE_ROUGHNESS }),
+    };
     const geometries: BoneGeometries = {
       shaft: createBoneGeometry(),
       knob: new SphereGeometry(1, SPHERE_WIDTH_SEGMENTS, SPHERE_HEIGHT_SEGMENTS),
     };
-    const definitions: BoneDefinition[] = [
-      ...sides.flatMap((side, index) => limbBones(model, side, index)),
-      {
-        name: "spine",
-        side: 0,
-        shape: SPINE_SHAPE,
-        restLength: model.lengths.torso,
-        ends: (pose) => [pose.pelvisCenter, pose.shoulderCenter],
-      },
-    ];
+    const definitions = sides.flatMap((side, index) => limbBones(model, side, index));
     this.segments = definitions.map(({ shape, ...definition }) => {
       const mesh = buildBone(
         shape,
         { length: definition.restLength, height: model.height, side: definition.side },
         geometries,
-        material,
+        this.materials.bone,
       );
       mesh.name = definition.name;
       this.group.add(mesh);
       return { ...definition, mesh };
     });
-    this.head = new Mesh(geometries.knob, material);
-    this.head.scale.setScalar(HEAD_RADIUS_HEIGHT_FRACTION * model.height);
-    this.head.castShadow = true;
-    this.group.add(this.head);
+    const skull = createSkullPart(model, geometries, this.materials);
+    this.parts = [
+      createPelvisPart(model, sides, geometries, this.materials),
+      createSpinePart(model, geometries, this.materials),
+      createThoraxPart(model, geometries, this.materials),
+      createShoulderGirdlePart(model, sides, geometries, this.materials),
+      skull,
+    ];
+    this.head = skull.object;
+    for (const part of this.parts) {
+      this.group.add(part.object);
+    }
   }
 
   update(pose: SkeletonPose): void {
@@ -139,6 +140,8 @@ export class SkeletonRig {
       const [from, to] = segment.ends(pose);
       orientSegment(segment.mesh, from, to, segment.restLength);
     }
-    this.head.position.set(pose.headCenter.x, pose.headCenter.y, pose.headCenter.z);
+    for (const part of this.parts) {
+      part.update(pose);
+    }
   }
 }
