@@ -1,5 +1,4 @@
-import { DEFAULT_CAMERA_VIEW } from "../../src/constants/cameraViews";
-import { DEFAULT_EXERCISE } from "../../src/constants/exercises";
+import { DEFAULT_EXERCISE, EXERCISES } from "../../src/constants/exercises";
 import { DEFAULT_MODEL_A_PRESET } from "../../src/constants/presets";
 import { DEFAULT_PROGRESS } from "../../src/constants/url";
 
@@ -20,7 +19,7 @@ export const DEFAULT_CONFIG = {
   progress: DEFAULT_PROGRESS,
   modelA: DEFAULT_MODEL_A_PRESET,
   modelB: null,
-  view: DEFAULT_CAMERA_VIEW,
+  view: EXERCISES[DEFAULT_EXERCISE].defaultView,
   sideBySide: true,
 } as const;
 

@@ -13,5 +13,15 @@
   },
   "scene": {
     "label": "3D scene: drag to rotate, pinch or scroll to zoom"
+  },
+  "views": {
+    "label": "View",
+    "names": {
+      "lateral": "Side",
+      "frontal": "Front",
+      "posterior": "Back",
+      "superior": "Top",
+      "threeQuarter": "3/4"
+    }
   }
 }

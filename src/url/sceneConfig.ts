@@ -1,4 +1,4 @@
-import { CAMERA_VIEW_IDS, type CameraViewId, DEFAULT_CAMERA_VIEW } from "../constants/cameraViews";
+import { CAMERA_VIEW_IDS, type CameraViewId } from "../constants/cameraViews";
 import { DEFAULT_EXERCISE, EXERCISES, type ExerciseId } from "../constants/exercises";
 import { DEFAULT_MODEL_A_PRESET, PRESET_IDS, type PresetId } from "../constants/presets";
 import {
@@ -44,13 +44,14 @@ export function parseSceneConfig(search: string): SceneConfig {
   const modelA = params.get(URL_PARAMS.modelA);
   const modelB = params.get(URL_PARAMS.modelB);
   const view = params.get(URL_PARAMS.camera);
+  const exerciseId = isExercise(exercise) ? exercise : DEFAULT_EXERCISE;
   return {
-    exercise: isExercise(exercise) ? exercise : DEFAULT_EXERCISE,
+    exercise: exerciseId,
     progress: parseProgress(params.get(URL_PARAMS.time)),
     animate: params.get(URL_PARAMS.animate) !== ANIMATION_OFF_VALUE,
     modelA: isPreset(modelA) ? modelA : DEFAULT_MODEL_A_PRESET,
     modelB: isPreset(modelB) ? modelB : null,
-    view: isView(view) ? view : DEFAULT_CAMERA_VIEW,
+    view: isView(view) ? view : EXERCISES[exerciseId].defaultView,
     sideBySide: params.get(URL_PARAMS.sideBySide) !== SIDE_BY_SIDE_OFF_VALUE,
   };
 }

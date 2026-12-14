@@ -18,4 +18,6 @@ export const CAMERA_VIEW_POSITIONS: Record<CameraViewId, { x: number; y: number;
   threeQuarter: CAMERA_START_POSITION,
 };
 
-export const DEFAULT_CAMERA_VIEW: CameraViewId = "threeQuarter";
+export const CAMERA_TRANSITION_MS = 600;
+
+export const VIEW_ATTRIBUTE = "data-view";

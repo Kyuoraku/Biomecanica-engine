@@ -34,4 +34,4 @@ export const CELL_PRECISION_DIGITS = 6;
 
 export const INTERACTION_TEST_TIMEOUT_MS = 120_000;
 
-export const PAUSED_SCENE_PATH = "/?anim=0";
+export const PAUSED_SCENE_PATH = "/?cam=threeQuarter&anim=0";
