@@ -7,6 +7,12 @@ import {
   SIDE_BY_SIDE_OFF_VALUE,
   URL_PARAMS,
 } from "../constants/url";
+import {
+  AIDS_LIST_SEPARATOR,
+  DEFAULT_VISUAL_AIDS,
+  VISUAL_AID_IDS,
+  type VisualAids,
+} from "../constants/visualAids";
 
 export type SceneConfig = {
   exercise: ExerciseId;
@@ -16,6 +22,7 @@ export type SceneConfig = {
   modelB: PresetId | null;
   view: CameraViewId;
   sideBySide: boolean;
+  aids: VisualAids;
 };
 
 function isExercise(value: string | null): value is ExerciseId {
@@ -38,6 +45,14 @@ function parseProgress(value: string | null): number {
   return Number.isFinite(number) ? Math.min(1, Math.max(0, number)) : DEFAULT_PROGRESS;
 }
 
+function parseAids(value: string | null): VisualAids {
+  if (value === null) {
+    return DEFAULT_VISUAL_AIDS;
+  }
+  const requested = new Set(value.split(AIDS_LIST_SEPARATOR).map((item) => item.trim()));
+  return Object.fromEntries(VISUAL_AID_IDS.map((id) => [id, requested.has(id)])) as VisualAids;
+}
+
 export function parseSceneConfig(search: string): SceneConfig {
   const params = new URLSearchParams(search);
   const exercise = params.get(URL_PARAMS.exercise);
@@ -53,5 +68,6 @@ export function parseSceneConfig(search: string): SceneConfig {
     modelB: isPreset(modelB) ? modelB : null,
     view: isView(view) ? view : EXERCISES[exerciseId].defaultView,
     sideBySide: params.get(URL_PARAMS.sideBySide) !== SIDE_BY_SIDE_OFF_VALUE,
+    aids: parseAids(params.get(URL_PARAMS.aids)),
   };
 }

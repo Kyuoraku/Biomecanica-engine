@@ -1,6 +1,7 @@
 import { PCFSoftShadowMap, WebGLRenderer } from "three";
 import { CAMERA_VIEW_POSITIONS, type CameraViewId, VIEW_ATTRIBUTE } from "../constants/cameraViews";
 import { MAX_PIXEL_RATIO, READY_ATTRIBUTE } from "../constants/scene";
+import type { VisualAids } from "../constants/visualAids";
 import type { SceneConfig } from "../url/sceneConfig";
 import { createCast } from "./actors/createCast";
 import { progressAtTime } from "./animation/cycleProgress";
@@ -13,6 +14,7 @@ import { createStage } from "./stage/createStage";
 export type MountedScene = {
   readonly initialView: CameraViewId;
   setView(view: CameraViewId): void;
+  setAids(aids: VisualAids): void;
   dispose(): void;
 };
 
@@ -31,20 +33,21 @@ export function mountScene(
   const scene = createStage();
   const cast = createCast(config);
   cast.showProgress(config.progress);
-  for (const { actor } of cast.members) {
-    scene.add(actor.rig.group);
+  for (const { actor, overlays } of cast.members) {
+    scene.add(actor.rig.group, overlays.object);
   }
   const camera = createCamera(1, CAMERA_VIEW_POSITIONS[config.view]);
   const controls = createCameraControls(camera, canvas);
   const transition = createViewTransition(camera, controls, config.view);
   controls.addEventListener("start", transition.cancel);
+  let view = config.view;
   const resize = () =>
     resizeViewport(
       renderer,
       camera,
       container.clientWidth,
       container.clientHeight,
-      cast.framedAspect,
+      cast.framedAspect(view),
     );
   resize();
   const observer = new ResizeObserver(resize);
@@ -67,9 +70,14 @@ export function mountScene(
   render();
   return {
     initialView: config.view,
-    setView(view) {
+    setAids(aids) {
+      cast.setAids(aids);
+    },
+    setView(next) {
+      view = next;
       canvas.removeAttribute(VIEW_ATTRIBUTE);
       cast.arrange(view);
+      resize();
       transition.start(view, clock(), !config.animate);
     },
     dispose() {

@@ -6,6 +6,7 @@ export const URL_PARAMS = {
   modelB: "b",
   camera: "cam",
   sideBySide: "side",
+  aids: "aids",
 } as const;
 
 export const ANIMATION_OFF_VALUE = "0";

@@ -8,6 +8,8 @@ import type { GripMode } from "../../constants/grips";
 
 export type ExercisePoser = {
   grip: GripMode;
+  kind: ExerciseSolver["kind"];
+  loadFraction: number;
   poseAt(progress: number): Pose;
 };
 
@@ -27,6 +29,8 @@ export function createExercisePoser(model: BodyModel, exerciseId: ExerciseId): E
   const solver = solverFor(exercise.solver);
   return {
     grip: exercise.grip,
+    kind: exercise.solver.kind,
+    loadFraction: exercise.loadFraction,
     poseAt: (progress) =>
       solver.solve(model, {
         progress,
