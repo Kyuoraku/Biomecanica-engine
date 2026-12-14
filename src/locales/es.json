@@ -23,5 +23,15 @@
       "superior": "Superior",
       "threeQuarter": "3/4"
     }
+  },
+  "sceneLabels": {
+    "kneeFlexion": "Rodilla {{value}}°",
+    "hipFlexion": "Cadera {{value}}°",
+    "torsoInclination": "Torso {{value}}°",
+    "hipMomentArm": "{{value}} cm",
+    "kneeMomentArm": "{{value}} cm",
+    "pelvicTilt": "Pelvis {{value}}°",
+    "scapulaDistance": "Escápulas {{value}} cm",
+    "compensation": "Retroversión {{value}}°"
   }
 }

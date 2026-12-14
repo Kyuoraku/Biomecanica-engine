@@ -6,7 +6,7 @@ export const SQUATS = ["squatHigh", "squatLow", "squatFront"] as const;
 
 export const PRESET_SAMPLES = ["shortFemur", "longFemur", "stiffAnkle"] as const;
 
-export const ALL_AIDS = "midfoot,centerOfMass,momentArms,trajectory,opaquePlates";
+export const ALL_AIDS = "midfoot,centerOfMass,momentArms,trajectory,opaquePlates,labels";
 
 export const AIDS_PATH_DEFAULT = "/?ex=squatHigh&t=0.6&b=longFemur&cam=lateral&anim=0";
 

@@ -9,6 +9,8 @@ import { createCamera } from "./camera/createCamera";
 import { createCameraControls } from "./camera/createCameraControls";
 import { resizeViewport } from "./camera/resizeViewport";
 import { createViewTransition } from "./camera/viewTransition";
+import { type LabelSink, NO_LABEL_SINK } from "./hud/labelSink";
+import { projectLabels } from "./hud/projectLabels";
 import { createStage } from "./stage/createStage";
 
 export type MountedScene = {
@@ -24,6 +26,7 @@ export function mountScene(
   container: HTMLElement,
   canvas: HTMLCanvasElement,
   config: SceneConfig,
+  labels: LabelSink = NO_LABEL_SINK,
   clock: Clock = () => performance.now(),
 ): MountedScene {
   const renderer = new WebGLRenderer({ canvas, antialias: true });
@@ -61,6 +64,9 @@ export function mountScene(
     transition.step(clock());
     controls.update();
     renderer.render(scene, camera);
+    labels.show(
+      projectLabels(cast.labels(), camera, container.clientWidth, container.clientHeight),
+    );
     canvas.setAttribute(READY_ATTRIBUTE, "true");
     if (!transition.moving) {
       canvas.setAttribute(VIEW_ATTRIBUTE, transition.view);
