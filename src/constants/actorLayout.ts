@@ -23,6 +23,19 @@ export const SIDE_BY_SIDE_HALF_SEPARATION_M: Record<LayoutAxis, number> = {
   z: 0.5,
 };
 
+export const SIDE_BY_SIDE_LOADED_HALF_SEPARATION_M: Record<LayoutAxis, number> = {
+  x: 0.72,
+  z: 1.2,
+};
+
 export const OVERLAID_ACTOR_OPACITY = 0.4;
 
-export const SIDE_BY_SIDE_MIN_FRAMED_ASPECT = 1.1;
+export const SIDE_BY_SIDE_MIN_FRAMED_ASPECT: Record<LayoutAxis, number> = {
+  x: 1.1,
+  z: 1.1,
+};
+
+export const SIDE_BY_SIDE_LOADED_MIN_FRAMED_ASPECT: Record<LayoutAxis, number> = {
+  x: 1.1,
+  z: 1.8,
+};

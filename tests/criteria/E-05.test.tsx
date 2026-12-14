@@ -43,6 +43,7 @@ function renderWithViews() {
   const mounter: SceneMounter = () => ({
     initialView: "lateral",
     setView: (view) => requested.push(view),
+    setAids() {},
     dispose() {},
   });
   const translator = createTranslator({ document });
