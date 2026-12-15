@@ -247,3 +247,9 @@ body {
   margin: 0.25rem 0 0 0;
   translate: -100% 0;
 }
+
+.scene__labels-toggle {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+}

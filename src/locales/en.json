@@ -33,5 +33,6 @@
     "pelvicTilt": "Pelvis {{value}}°",
     "scapulaDistance": "Scapulae {{value}} cm",
     "compensation": "Posterior tilt {{value}}°"
-  }
+  },
+  "labelsToggle": "Labels"
 }

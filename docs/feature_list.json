@@ -397,7 +397,8 @@
       "criterios_aceptacion": [
         "Las etiquetas siguen a su punto al rotar la cámara",
         "Los valores coinciden con las lecturas del panel",
-        "El rótulo de compensación aparece solo cuando hay compensación"
+        "El rótulo de compensación aparece solo cuando hay compensación",
+        "Un botón sobre la escena prende y apaga las etiquetas, que arrancan apagadas"
       ],
       "depende_de": [
         "E-06"

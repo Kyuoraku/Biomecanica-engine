@@ -17,7 +17,7 @@ export const DEFAULT_VISUAL_AIDS: VisualAids = {
   momentArms: true,
   trajectory: true,
   opaquePlates: false,
-  labels: true,
+  labels: false,
 };
 
 export const AIDS_LIST_SEPARATOR = ",";

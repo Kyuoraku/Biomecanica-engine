@@ -33,5 +33,6 @@
     "pelvicTilt": "Pelvis {{value}}°",
     "scapulaDistance": "Escápulas {{value}} cm",
     "compensation": "Retroversión {{value}}°"
-  }
+  },
+  "labelsToggle": "Etiquetas"
 }

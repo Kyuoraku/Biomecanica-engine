@@ -1,5 +1,6 @@
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import { PerspectiveCamera } from "three";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it } from "vitest";
 import { sagittalReadouts } from "../../src/biomechanics/readouts/sagittalReadouts";
 import {
   CAMERA_FAR_M,
@@ -15,22 +16,32 @@ import {
   type SceneLabelId,
 } from "../../src/constants/sceneLabels";
 import { CENTIMETERS_PER_METER, RADIANS_PER_DEGREE } from "../../src/constants/units";
-import { DEFAULT_VISUAL_AIDS } from "../../src/constants/visualAids";
+import { DEFAULT_VISUAL_AIDS, type VisualAids } from "../../src/constants/visualAids";
 import { createTranslator } from "../../src/i18n/createTranslator";
+import es from "../../src/locales/es.json";
 import { createCast } from "../../src/scene/actors/createCast";
 import { type ActorLabel, projectLabels, projectPoint } from "../../src/scene/hud/projectLabels";
+import { App } from "../../src/ui/App";
 import { createDomLabelSink } from "../../src/ui/hud/createDomLabelSink";
+import type { SceneMounter } from "../../src/ui/sceneMounter";
 import { parseSceneConfig } from "../../src/url/sceneConfig";
 import {
   BEHIND_CAMERA_POSITION,
   COMPENSATING_SEARCH,
   LABEL_VALUE_PRECISION_DIGITS,
+  LABELS_ON,
   ORBIT_CAMERA_POSITIONS,
   SCREEN_PRECISION_DIGITS,
   UPRIGHT_FRONT_SQUAT_SEARCH,
   VIEWPORT,
 } from "../constants/sceneLabels";
 import { PRESET_SAMPLES, PROGRESS_SAMPLES, SQUATS } from "../constants/visualAids";
+
+const LABELED_AIDS: VisualAids = { ...DEFAULT_VISUAL_AIDS, labels: true };
+
+function labeled(search: string) {
+  return parseSceneConfig(`${search}${LABELS_ON}`);
+}
 
 function cameraAt(position: { x: number; y: number; z: number }): PerspectiveCamera {
   const camera = new PerspectiveCamera(
@@ -49,6 +60,23 @@ function find(labels: readonly ActorLabel[], id: SceneLabelId, actor = 0): Actor
   return labels.find((label) => label.id === id && label.actor === actor);
 }
 
+function renderWithToggle(initialAids: VisualAids) {
+  const requested: VisualAids[] = [];
+  const mounter: SceneMounter = () => ({
+    initialView: "lateral",
+    initialAids,
+    setView() {},
+    setAids: (aids) => requested.push(aids),
+    dispose() {},
+  });
+  const translator = createTranslator({ document });
+  act(() => {
+    void translator.changeLanguage("es");
+  });
+  render(<App translator={translator} mountScene={mounter} />);
+  return { requested, button: screen.getByRole("button", { name: es.labelsToggle }) };
+}
+
 function labelLayer(): HTMLElement {
   const layer = document.createElement("div");
   document.body.append(layer);
@@ -56,8 +84,12 @@ function labelLayer(): HTMLElement {
 }
 
 describe("E-07 Etiquetas en la escena", () => {
+  afterEach(() => {
+    localStorage.clear();
+  });
+
   it("[E-07.1][feliz] las etiquetas siguen a su punto al rotar la cámara", () => {
-    const cast = createCast(parseSceneConfig("?ex=squatHigh&b=longFemur&t=0.8&cam=lateral"));
+    const cast = createCast(labeled("?ex=squatHigh&b=longFemur&t=0.8&cam=lateral"));
     const labels = cast.labels();
     cast.members.forEach(({ poser, overlays }, actor) => {
       const knee = poser.poseAt(0.8).joints.knee;
@@ -91,7 +123,7 @@ describe("E-07 Etiquetas en la escena", () => {
   });
 
   it("[E-07.1][triste] una etiqueta cuyo punto queda detrás de la cámara no se muestra", () => {
-    const cast = createCast(parseSceneConfig("?ex=squatHigh&t=0.8&cam=lateral"));
+    const cast = createCast(labeled("?ex=squatHigh&t=0.8&cam=lateral"));
     const camera = cameraAt(BEHIND_CAMERA_POSITION);
     camera.lookAt(0, 1, -10);
     camera.updateMatrixWorld();
@@ -112,7 +144,7 @@ describe("E-07 Etiquetas en la escena", () => {
     for (const exercise of SQUATS) {
       for (const preset of PRESET_SAMPLES) {
         for (const progress of PROGRESS_SAMPLES) {
-          const cast = createCast(parseSceneConfig(`?ex=${exercise}&a=${preset}&t=${progress}`));
+          const cast = createCast(labeled(`?ex=${exercise}&a=${preset}&t=${progress}`));
           const [member] = cast.members;
           if (!member) {
             throw new Error("missing actor");
@@ -132,20 +164,20 @@ describe("E-07 Etiquetas en la escena", () => {
         }
       }
     }
-    const pelvis = createCast(parseSceneConfig("?ex=pelvicTilt&t=1"));
+    const pelvis = createCast(labeled("?ex=pelvicTilt&t=1"));
     const pelvisPose = pelvis.members[0]?.poser.poseAt(1);
     expect(find(pelvis.labels(), "pelvicTilt")?.value).toBeCloseTo(
       (pelvisPose?.angles.pelvicTiltRad ?? Number.NaN) / RADIANS_PER_DEGREE,
       LABEL_VALUE_PRECISION_DIGITS,
     );
-    const scapula = createCast(parseSceneConfig("?ex=scapulaRetraction&t=1"));
+    const scapula = createCast(labeled("?ex=scapulaRetraction&t=1"));
     const scapulaPose = scapula.members[0]?.poser.poseAt(1);
     expect(find(scapula.labels(), "scapulaDistance")?.value).toBeCloseTo(
       (scapulaPose?.scapula.medialDistance ?? Number.NaN) * CENTIMETERS_PER_METER,
       LABEL_VALUE_PRECISION_DIGITS,
     );
     const camera = cameraAt(ORBIT_CAMERA_POSITIONS[0]);
-    const bottom = createCast(parseSceneConfig("?ex=squatLow&a=average&t=1"));
+    const bottom = createCast(labeled("?ex=squatLow&a=average&t=1"));
     const texts = (["es", "en"] as const).map((language) => {
       const layer = labelLayer();
       createDomLabelSink(layer, createTranslator({ language })).show(
@@ -163,7 +195,7 @@ describe("E-07 Etiquetas en la escena", () => {
   });
 
   it("[E-07.2][triste] cada actor muestra sus propias lecturas del instante actual, y sin etiquetas no hay valores", () => {
-    const cast = createCast(parseSceneConfig("?ex=squatHigh&a=shortFemur&b=longFemur&t=1"));
+    const cast = createCast(labeled("?ex=squatHigh&a=shortFemur&b=longFemur&t=1"));
     const [a, b] = cast.members;
     if (!a || !b) {
       throw new Error("missing actor");
@@ -187,16 +219,16 @@ describe("E-07 Etiquetas en la escena", () => {
       find(atBottom, "kneeFlexion")?.value ?? 0,
       1,
     );
-    cast.setAids({ ...DEFAULT_VISUAL_AIDS, momentArms: false });
+    cast.setAids({ ...LABELED_AIDS, momentArms: false });
     expect(find(cast.labels(), "hipMomentArm")).toBeUndefined();
     expect(find(cast.labels(), "kneeFlexion")).toBeDefined();
-    cast.setAids({ ...DEFAULT_VISUAL_AIDS, labels: false });
+    cast.setAids(DEFAULT_VISUAL_AIDS);
     expect(cast.labels()).toEqual([]);
     expect(createCast(parseSceneConfig("?aids=centerOfMass")).labels()).toEqual([]);
   });
 
   it("[E-07.3][feliz] con compensación aparece el rótulo con su valor junto a la pelvis", () => {
-    const cast = createCast(parseSceneConfig(COMPENSATING_SEARCH));
+    const cast = createCast(labeled(COMPENSATING_SEARCH));
     const pose = cast.members[0]?.poser.poseAt(1);
     if (!pose) {
       throw new Error("missing actor");
@@ -238,13 +270,13 @@ describe("E-07 Etiquetas en la escena", () => {
       "?ex=pelvicTilt&t=1",
       "?ex=scapulaElevation&t=1",
     ]) {
-      const cast = createCast(parseSceneConfig(search));
+      const cast = createCast(labeled(search));
       expect(cast.members[0]?.poser.poseAt(parseSceneConfig(search).progress).compensationRad).toBe(
         0,
       );
       expect(find(cast.labels(), "compensation")).toBeUndefined();
     }
-    const cast = createCast(parseSceneConfig(COMPENSATING_SEARCH));
+    const cast = createCast(labeled(COMPENSATING_SEARCH));
     const camera = cameraAt(ORBIT_CAMERA_POSITIONS[0]);
     const layer = labelLayer();
     const sink = createDomLabelSink(layer, createTranslator({ language: "es" }));
@@ -254,5 +286,29 @@ describe("E-07 Etiquetas en la escena", () => {
     sink.show(projectLabels(cast.labels(), camera, VIEWPORT.width, VIEWPORT.height));
     expect(layer.querySelector(`[${SCENE_LABEL_ATTRIBUTE}="compensation"]`)).toBeNull();
     layer.remove();
+  });
+
+  it("[E-07.4][feliz] el botón Etiquetas prende y apaga las etiquetas", () => {
+    const { requested, button } = renderWithToggle(DEFAULT_VISUAL_AIDS);
+    expect(button.getAttribute("aria-pressed")).toBe("false");
+    fireEvent.click(button);
+    expect(button.getAttribute("aria-pressed")).toBe("true");
+    fireEvent.click(button);
+    expect(button.getAttribute("aria-pressed")).toBe("false");
+    expect(requested).toEqual([LABELED_AIDS, DEFAULT_VISUAL_AIDS]);
+    const cast = createCast(parseSceneConfig("?ex=squatHigh&t=1"));
+    cast.setAids(requested[0] ?? DEFAULT_VISUAL_AIDS);
+    expect(cast.labels().length).toBeGreaterThan(0);
+    cast.setAids(requested[1] ?? LABELED_AIDS);
+    expect(cast.labels()).toEqual([]);
+  });
+
+  it("[E-07.4][triste] sin pedirlas no hay etiquetas, y el botón no cambia las otras ayudas", () => {
+    expect(parseSceneConfig("").aids.labels).toBe(false);
+    expect(createCast(parseSceneConfig("?ex=squatHigh&a=longFemur&t=1")).labels()).toEqual([]);
+    const others: VisualAids = { ...DEFAULT_VISUAL_AIDS, midfoot: false, opaquePlates: true };
+    const { requested, button } = renderWithToggle(others);
+    fireEvent.click(button);
+    expect(requested).toEqual([{ ...others, labels: true }]);
   });
 });

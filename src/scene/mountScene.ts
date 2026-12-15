@@ -15,6 +15,7 @@ import { createStage } from "./stage/createStage";
 
 export type MountedScene = {
   readonly initialView: CameraViewId;
+  readonly initialAids: VisualAids;
   setView(view: CameraViewId): void;
   setAids(aids: VisualAids): void;
   dispose(): void;
@@ -76,6 +77,7 @@ export function mountScene(
   render();
   return {
     initialView: config.view,
+    initialAids: config.aids,
     setAids(aids) {
       cast.setAids(aids);
     },

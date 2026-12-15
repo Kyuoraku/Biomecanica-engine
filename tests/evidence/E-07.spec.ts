@@ -3,6 +3,7 @@ import { SCENE_LABEL_ATTRIBUTE } from "../../src/constants/sceneLabels";
 import { INTERACTION_TEST_TIMEOUT_MS } from "../constants/scene";
 import {
   LABELS_PATH_COMPENSATION,
+  LABELS_PATH_DEFAULT,
   LABELS_PATH_LATERAL,
   LABELS_PATH_NO_COMPENSATION,
   LABELS_PATH_PELVIS,
@@ -59,4 +60,17 @@ test("[E-07.3][evidencia] el rótulo de compensación aparece solo con compensac
   await expect(label(page, "kneeFlexion")).toBeVisible();
   await expect(label(page, "compensation")).toHaveCount(0);
   await captureEvidence(page, testInfo, "E-07.3-sin-compensacion", false);
+});
+
+test("[E-07.4][evidencia] las etiquetas arrancan apagadas y se prenden con el botón", async ({
+  page,
+}, testInfo) => {
+  await openScene(page, LABELS_PATH_DEFAULT);
+  await expect(label(page, "kneeFlexion")).toHaveCount(0);
+  await captureEvidence(page, testInfo, "E-07.4-etiquetas-apagadas", false);
+  const toggle = page.getByRole("button", { name: "Etiquetas" });
+  await toggle.click();
+  await expect(toggle).toHaveAttribute("aria-pressed", "true");
+  await expect(label(page, "kneeFlexion")).toBeVisible();
+  await captureEvidence(page, testInfo, "E-07.4-etiquetas-prendidas", false);
 });

@@ -9,6 +9,7 @@ import {
 } from "../../src/constants/cameraViews";
 import { EXERCISES, type ExerciseId } from "../../src/constants/exercises";
 import { CAMERA_TARGET } from "../../src/constants/scene";
+import { DEFAULT_VISUAL_AIDS } from "../../src/constants/visualAids";
 import { createTranslator } from "../../src/i18n/createTranslator";
 import es from "../../src/locales/es.json";
 import { createCast } from "../../src/scene/actors/createCast";
@@ -42,6 +43,7 @@ function renderWithViews() {
   const requested: CameraViewId[] = [];
   const mounter: SceneMounter = () => ({
     initialView: "lateral",
+    initialAids: DEFAULT_VISUAL_AIDS,
     setView: (view) => requested.push(view),
     setAids() {},
     dispose() {},
