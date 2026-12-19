@@ -4,6 +4,7 @@ export const VISUAL_AID_IDS = [
   "momentArms",
   "trajectory",
   "opaquePlates",
+  "labels",
 ] as const;
 
 export type VisualAidId = (typeof VISUAL_AID_IDS)[number];
@@ -16,6 +17,7 @@ export const DEFAULT_VISUAL_AIDS: VisualAids = {
   momentArms: true,
   trajectory: true,
   opaquePlates: false,
+  labels: false,
 };
 
 export const AIDS_LIST_SEPARATOR = ",";

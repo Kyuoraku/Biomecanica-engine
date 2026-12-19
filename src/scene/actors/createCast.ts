@@ -1,3 +1,4 @@
+import { add } from "../../biomechanics/kinematics/vector3";
 import { buildModel } from "../../biomechanics/model/buildModel";
 import { ACTOR_COLORS } from "../../constants/actorColors";
 import {
@@ -10,6 +11,8 @@ import type { CameraViewId } from "../../constants/cameraViews";
 import { PRESETS, type PresetId } from "../../constants/presets";
 import { TRAJECTORY_SAMPLES, type VisualAids } from "../../constants/visualAids";
 import type { SceneConfig } from "../../url/sceneConfig";
+import type { ActorLabel } from "../hud/projectLabels";
+import { sceneLabels } from "../hud/sceneLabels";
 import { actorOffsets } from "../layout/actorLayout";
 import { type ActorOverlays, createActorOverlays } from "../overlays/createActorOverlays";
 import { type Actor, createActor } from "./createActor";
@@ -23,6 +26,7 @@ export type Cast = {
   showProgress(progress: number): void;
   arrange(view: CameraViewId): void;
   setAids(aids: VisualAids): void;
+  labels(): ActorLabel[];
 };
 
 function trajectoryOf(poser: ExercisePoser) {
@@ -94,6 +98,19 @@ export function createCast(config: SceneConfig): Cast {
     showProgress(progress) {
       poses = members.map(({ poser }) => poser.poseAt(progress));
       draw();
+    },
+    labels() {
+      return members.flatMap(({ actor, poser, overlays }, index) => {
+        const pose = poses[index];
+        if (!pose) {
+          return [];
+        }
+        return sceneLabels(actor.model, pose, poser.kind, aids).map((label) => ({
+          ...label,
+          actor: index,
+          anchor: add(label.anchor, overlays.object.position),
+        }));
+      });
     },
     setAids(next) {
       aids = next;

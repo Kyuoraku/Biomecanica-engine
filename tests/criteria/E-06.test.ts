@@ -23,7 +23,7 @@ import {
 
 function aidObjects(
   overlays: ActorOverlays,
-): Record<Exclude<VisualAidId, "opaquePlates">, Object3D[]> {
+): Record<Exclude<VisualAidId, "opaquePlates" | "labels">, Object3D[]> {
   return {
     midfoot: [overlays.midfoot],
     centerOfMass: [overlays.centerOfMass],

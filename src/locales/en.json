@@ -23,5 +23,16 @@
       "superior": "Top",
       "threeQuarter": "3/4"
     }
-  }
+  },
+  "sceneLabels": {
+    "kneeFlexion": "Knee {{value}}°",
+    "hipFlexion": "Hip {{value}}°",
+    "torsoInclination": "Torso {{value}}°",
+    "hipMomentArm": "{{value}} cm",
+    "kneeMomentArm": "{{value}} cm",
+    "pelvicTilt": "Pelvis {{value}}°",
+    "scapulaDistance": "Scapulae {{value}} cm",
+    "compensation": "Posterior tilt {{value}}°"
+  },
+  "labelsToggle": "Labels"
 }

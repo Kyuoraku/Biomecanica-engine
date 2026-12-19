@@ -198,3 +198,58 @@ body {
   border-color: var(--color-text);
   color: var(--color-surface);
 }
+
+.scene__labels {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.scene-label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  margin: -0.75rem 0 0 0.5rem;
+  padding: 1px 6px;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  line-height: 1.25rem;
+  white-space: nowrap;
+  color: var(--color-text);
+  background: rgb(255 255 255 / 0.85);
+  border: 1px solid currentcolor;
+}
+
+.scene-label--actor-0 {
+  color: #0e7a70;
+}
+
+.scene-label--actor-1 {
+  color: #b4501c;
+}
+
+.scene-label--hipFlexion {
+  margin: -0.25rem 0 0 -0.5rem;
+  translate: -100% -100%;
+}
+
+.scene-label--hipMomentArm,
+.scene-label--kneeMomentArm {
+  margin: 0.25rem 0 0 0;
+  translate: -50% 0;
+}
+
+.scene-label--compensation {
+  color: #fff;
+  background: #c62828;
+  border-color: #c62828;
+  margin: 0.25rem 0 0 0;
+  translate: -100% 0;
+}
+
+.scene__labels-toggle {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+}

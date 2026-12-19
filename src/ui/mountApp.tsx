@@ -16,8 +16,8 @@ export class MissingRootElementError extends Error {
 
 export function mountApp(
   document: Document,
-  sceneMounter: SceneMounter = (container, canvas) =>
-    mountScene(container, canvas, parseSceneConfig(document.location.search)),
+  sceneMounter: SceneMounter = (container, canvas, labels) =>
+    mountScene(container, canvas, parseSceneConfig(document.location.search), labels),
   rootId: string = ROOT_ELEMENT_ID,
 ): Root {
   const element = document.getElementById(rootId);
