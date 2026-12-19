@@ -47,6 +47,7 @@ Toda decisión de diseño o arquitectura la toma Nico. Este archivo registra las
 
 | ID | Tema | Quién | Sugerencia de Claude | Bloquea |
 | --- | --- | --- | --- | --- |
+| D-24 | Rango del control de carga (U-01) | Nico | 0–200 % del peso corporal, de a 5 % (implementado así en el PR de U-01 hasta que Nico decida) | U-01 |
 | D-22 | Fuente anatómica 3D y de contenido para el detalle de articulaciones y la base de conocimientos | Nico | Modelos de **Z-Anatomy** (huesos, músculos, tendones y ligamentos con sus nombres; licencia CC BY-SA 4.0, derivada de BodyParts3D) en una carpeta de assets con su propia licencia y atribución, sin cambiar la MIT del código. Textos de la base de conocimientos redactados por Claude con referencias a fuentes abiertas (OpenStax *Anatomy and Physiology*, CC BY 4.0). Alternativas: BodyParts3D directo (CC BY-SA 2.1 JP, menos curado) o un modelo comercial (Zygote, pago) | A-01, K-01 |
 
 ## Descartadas

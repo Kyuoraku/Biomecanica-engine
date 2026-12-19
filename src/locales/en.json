@@ -32,7 +32,32 @@
     "kneeMomentArm": "{{value}} cm",
     "pelvicTilt": "Pelvis {{value}}°",
     "scapulaDistance": "Scapulae {{value}} cm",
-    "compensation": "Posterior tilt {{value}}°"
+    "compensation": "Posterior tilt {{value}}°",
+    "lumbarFlexion": "Lumbar flexion {{value}}°"
   },
-  "labelsToggle": "Labels"
+  "labelsToggle": "Labels",
+  "exercises": {
+    "panel": "Exercise and parameters",
+    "label": "Exercise",
+    "names": {
+      "squatHigh": "High-bar squat",
+      "squatLow": "Low-bar squat",
+      "squatFront": "Front squat",
+      "hinge": "Hip hinge / RDL",
+      "pelvicTilt": "Anterior ↔ posterior pelvic tilt",
+      "scapulaRetraction": "Scapular retraction ↔ protraction",
+      "scapulaElevation": "Scapular elevation ↔ depression"
+    },
+    "range": {
+      "depth": "Depth (thigh flexion)",
+      "torsoInclination": "Maximum torso lean",
+      "pelvicAmplitude": "Amplitude",
+      "scapulaAmplitude": "Amplitude"
+    },
+    "load": "Load (% of body weight)"
+  },
+  "units": {
+    "degrees": "{{value}}°",
+    "percent": "{{value}}%"
+  }
 }

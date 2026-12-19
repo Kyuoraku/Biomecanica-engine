@@ -7,6 +7,7 @@ export const SCENE_LABEL_IDS = [
   "pelvicTilt",
   "scapulaDistance",
   "compensation",
+  "lumbarFlexion",
 ] as const;
 
 export type SceneLabelId = (typeof SCENE_LABEL_IDS)[number];
@@ -22,6 +23,7 @@ export const SCENE_LABEL_UNITS: Record<SceneLabelId, SceneLabelUnit> = {
   pelvicTilt: "degrees",
   scapulaDistance: "centimeters",
   compensation: "degrees",
+  lumbarFlexion: "degrees",
 };
 
 export const SCENE_LABEL_FRACTION_DIGITS: Record<SceneLabelUnit, number> = {

@@ -111,7 +111,7 @@ export function createActorOverlays({
   trajectory.name = "trajectory";
   const barbell = createBarbell(loadFraction);
   object.add(midfoot, centerOfMass, hipMomentArm, kneeMomentArm, trajectory, barbell.object);
-  const sagittal = kind === "squat";
+  const sagittal = kind === "squat" || kind === "hinge";
   const balanced = kind !== "scapula";
   return {
     object,
