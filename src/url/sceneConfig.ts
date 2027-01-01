@@ -1,5 +1,10 @@
 import { CAMERA_VIEW_IDS, type CameraViewId } from "../constants/cameraViews";
-import { DEFAULT_EXERCISE, EXERCISES, type ExerciseId } from "../constants/exercises";
+import {
+  DEFAULT_EXERCISE,
+  EXERCISES,
+  type ExerciseId,
+  RANGE_UNIT_SIZE,
+} from "../constants/exercises";
 import { DEFAULT_MODEL_A_PRESET, PRESET_IDS, type PresetId } from "../constants/presets";
 import {
   ANIMATION_OFF_VALUE,
@@ -13,6 +18,7 @@ import {
   VISUAL_AID_IDS,
   type VisualAids,
 } from "../constants/visualAids";
+import { exerciseLoad, exerciseRange } from "../exercise/exerciseParams";
 
 export type SceneConfig = {
   exercise: ExerciseId;
@@ -23,6 +29,8 @@ export type SceneConfig = {
   view: CameraViewId;
   sideBySide: boolean;
   aids: VisualAids;
+  range: number;
+  load: number;
 };
 
 function isExercise(value: string | null): value is ExerciseId {
@@ -53,6 +61,17 @@ function parseAids(value: string | null): VisualAids {
   return Object.fromEntries(VISUAL_AID_IDS.map((id) => [id, requested.has(id)])) as VisualAids;
 }
 
+function parseNumber(value: string | null): number | undefined {
+  if (value === null || value.trim() === "") {
+    return undefined;
+  }
+  return Number(value);
+}
+
+function scaled(value: number | undefined, unitSize: number): number | undefined {
+  return value === undefined ? undefined : value * unitSize;
+}
+
 export function parseSceneConfig(search: string): SceneConfig {
   const params = new URLSearchParams(search);
   const exercise = params.get(URL_PARAMS.exercise);
@@ -69,5 +88,16 @@ export function parseSceneConfig(search: string): SceneConfig {
     view: isView(view) ? view : EXERCISES[exerciseId].defaultView,
     sideBySide: params.get(URL_PARAMS.sideBySide) !== SIDE_BY_SIDE_OFF_VALUE,
     aids: parseAids(params.get(URL_PARAMS.aids)),
+    range: exerciseRange(
+      exerciseId,
+      scaled(
+        parseNumber(params.get(URL_PARAMS.range)),
+        RANGE_UNIT_SIZE[EXERCISES[exerciseId].range.unit],
+      ),
+    ),
+    load: exerciseLoad(
+      exerciseId,
+      scaled(parseNumber(params.get(URL_PARAMS.load)), RANGE_UNIT_SIZE.percent),
+    ),
   };
 }

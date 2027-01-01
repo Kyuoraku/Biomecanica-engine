@@ -31,7 +31,12 @@ function midpoint(a: Vec2, b: Vec2): Vec2 {
   return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
 }
 
-function squatLabels(model: BodyModel, pose: Pose, aids: VisualAids): SceneLabel[] {
+function sagittalLabels(
+  model: BodyModel,
+  pose: Pose,
+  aids: VisualAids,
+  compensation: SceneLabelId,
+): SceneLabel[] {
   const readouts = sagittalReadouts(pose, model);
   const { knee, hip, shoulder } = pose.joints;
   const midfootX = model.foot.midfoot;
@@ -48,7 +53,7 @@ function squatLabels(model: BodyModel, pose: Pose, aids: VisualAids): SceneLabel
   }
   if (pose.compensationRad > 0) {
     labels.push(
-      label("compensation", pose.compensationRad, {
+      label(compensation, pose.compensationRad, {
         x: hip.x - COMPENSATION_LABEL_BACK_OFFSET_M,
         y: hip.y - COMPENSATION_LABEL_DROP_M,
       }),
@@ -68,7 +73,9 @@ export function sceneLabels(
   }
   switch (kind) {
     case "squat":
-      return squatLabels(model, pose, aids);
+      return sagittalLabels(model, pose, aids, "compensation");
+    case "hinge":
+      return sagittalLabels(model, pose, aids, "lumbarFlexion");
     case "pelvicTilt":
       return [label("pelvicTilt", pose.angles.pelvicTiltRad, pose.joints.hip)];
     case "scapula":

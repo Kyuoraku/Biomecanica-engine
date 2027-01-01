@@ -39,7 +39,7 @@ function trajectoryOf(poser: ExercisePoser) {
 function member(preset: PresetId, color: number, config: SceneConfig): CastMember {
   const model = buildModel(PRESETS[preset]);
   const actor = createActor(model, color);
-  const poser = createExercisePoser(model, config.exercise);
+  const poser = createExercisePoser(model, config.exercise, config);
   const overlays = createActorOverlays({
     model,
     color,

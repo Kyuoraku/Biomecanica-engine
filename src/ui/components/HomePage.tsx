@@ -1,3 +1,4 @@
+import { ExercisePanel } from "./ExercisePanel";
 import { SceneCanvas } from "./SceneCanvas";
 import { SiteHeader } from "./SiteHeader";
 
@@ -7,6 +8,7 @@ export function HomePage() {
       <SiteHeader />
       <main className="home__content">
         <SceneCanvas />
+        <ExercisePanel />
       </main>
     </div>
   );

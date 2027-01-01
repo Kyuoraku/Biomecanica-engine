@@ -11,5 +11,5 @@ export const englishMissingKey = {
 export const sourceUsingMissingKeys = `
 const title = t("home.title");
 const label = t("menu.open");
-const name = t(\`exercises.names.\${id}\`);
+const name = t(\`muscles.names.\${id}\`);
 `;

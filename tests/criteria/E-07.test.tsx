@@ -2,6 +2,7 @@ import { act, fireEvent, render, screen } from "@testing-library/react";
 import { PerspectiveCamera } from "three";
 import { afterEach, describe, expect, it } from "vitest";
 import { sagittalReadouts } from "../../src/biomechanics/readouts/sagittalReadouts";
+import { DEFAULT_EXERCISE } from "../../src/constants/exercises";
 import {
   CAMERA_FAR_M,
   CAMERA_FOV_DEG,
@@ -17,6 +18,7 @@ import {
 } from "../../src/constants/sceneLabels";
 import { CENTIMETERS_PER_METER, RADIANS_PER_DEGREE } from "../../src/constants/units";
 import { DEFAULT_VISUAL_AIDS, type VisualAids } from "../../src/constants/visualAids";
+import { defaultExerciseParams } from "../../src/exercise/exerciseParams";
 import { createTranslator } from "../../src/i18n/createTranslator";
 import es from "../../src/locales/es.json";
 import { createCast } from "../../src/scene/actors/createCast";
@@ -65,8 +67,10 @@ function renderWithToggle(initialAids: VisualAids) {
   const mounter: SceneMounter = () => ({
     initialView: "lateral",
     initialAids,
+    initialExercise: defaultExerciseParams(DEFAULT_EXERCISE),
     setView() {},
     setAids: (aids) => requested.push(aids),
+    setExercise() {},
     dispose() {},
   });
   const translator = createTranslator({ document });

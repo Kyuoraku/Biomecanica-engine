@@ -32,7 +32,32 @@
     "kneeMomentArm": "{{value}} cm",
     "pelvicTilt": "Pelvis {{value}}°",
     "scapulaDistance": "Escápulas {{value}} cm",
-    "compensation": "Retroversión {{value}}°"
+    "compensation": "Retroversión {{value}}°",
+    "lumbarFlexion": "Flexión lumbar {{value}}°"
   },
-  "labelsToggle": "Etiquetas"
+  "labelsToggle": "Etiquetas",
+  "exercises": {
+    "panel": "Ejercicio y parámetros",
+    "label": "Ejercicio",
+    "names": {
+      "squatHigh": "Sentadilla con barra alta",
+      "squatLow": "Sentadilla con barra baja",
+      "squatFront": "Sentadilla frontal",
+      "hinge": "Bisagra de cadera / RDL",
+      "pelvicTilt": "Anteversión ↔ retroversión pélvica",
+      "scapulaRetraction": "Retracción ↔ protracción escapular",
+      "scapulaElevation": "Elevación ↔ depresión escapular"
+    },
+    "range": {
+      "depth": "Profundidad (flexión de muslo)",
+      "torsoInclination": "Inclinación máxima del torso",
+      "pelvicAmplitude": "Amplitud",
+      "scapulaAmplitude": "Amplitud"
+    },
+    "load": "Carga (% del peso corporal)"
+  },
+  "units": {
+    "degrees": "{{value}}°",
+    "percent": "{{value}} %"
+  }
 }

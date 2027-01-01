@@ -23,6 +23,8 @@ export const DEFAULT_CONFIG = {
   view: EXERCISES[DEFAULT_EXERCISE].defaultView,
   sideBySide: true,
   aids: DEFAULT_VISUAL_AIDS,
+  range: EXERCISES[DEFAULT_EXERCISE].range.defaultValue,
+  load: EXERCISES[DEFAULT_EXERCISE].loadFraction,
 } as const;
 
 export const OUT_OF_RANGE_TIMES = [

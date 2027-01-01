@@ -403,7 +403,7 @@
       "depende_de": [
         "E-06"
       ],
-      "estado": "en_review",
+      "estado": "hecho",
       "pr": 28
     },
     {
@@ -421,8 +421,8 @@
         "B-09",
         "E-04"
       ],
-      "estado": "pendiente",
-      "pr": null
+      "estado": "en_review",
+      "pr": 29
     },
     {
       "id": "U-02",

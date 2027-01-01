@@ -240,7 +240,8 @@ body {
   translate: -50% 0;
 }
 
-.scene-label--compensation {
+.scene-label--compensation,
+.scene-label--lumbarFlexion {
   color: #fff;
   background: #c62828;
   border-color: #c62828;
@@ -252,4 +253,55 @@ body {
   position: absolute;
   right: 8px;
   bottom: 8px;
+}
+
+.exercise-panel {
+  display: grid;
+  gap: 12px;
+  margin-top: 12px;
+  padding: 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--color-surface);
+}
+
+.exercise-select,
+.parameter-slider {
+  display: grid;
+  gap: 4px;
+  font-size: 0.875rem;
+}
+
+.exercise-select__label,
+.parameter-slider__header {
+  color: var(--color-muted);
+}
+
+.parameter-slider__header {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.parameter-slider__value {
+  color: var(--color-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.exercise-select__select {
+  min-height: var(--touch-target);
+  padding: 0 8px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-size: 1rem;
+}
+
+.parameter-slider__input {
+  width: 100%;
+  min-height: var(--touch-target);
+  margin: 0;
+  accent-color: var(--color-text);
 }

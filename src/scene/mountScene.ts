@@ -2,6 +2,7 @@ import { PCFSoftShadowMap, WebGLRenderer } from "three";
 import { CAMERA_VIEW_POSITIONS, type CameraViewId, VIEW_ATTRIBUTE } from "../constants/cameraViews";
 import { MAX_PIXEL_RATIO, READY_ATTRIBUTE } from "../constants/scene";
 import type { VisualAids } from "../constants/visualAids";
+import type { ExerciseParams } from "../exercise/exerciseParams";
 import type { SceneConfig } from "../url/sceneConfig";
 import { createCast } from "./actors/createCast";
 import { progressAtTime } from "./animation/cycleProgress";
@@ -9,6 +10,7 @@ import { createCamera } from "./camera/createCamera";
 import { createCameraControls } from "./camera/createCameraControls";
 import { resizeViewport } from "./camera/resizeViewport";
 import { createViewTransition } from "./camera/viewTransition";
+import { disposeObject } from "./disposeObject";
 import { type LabelSink, NO_LABEL_SINK } from "./hud/labelSink";
 import { projectLabels } from "./hud/projectLabels";
 import { createStage } from "./stage/createStage";
@@ -16,8 +18,10 @@ import { createStage } from "./stage/createStage";
 export type MountedScene = {
   readonly initialView: CameraViewId;
   readonly initialAids: VisualAids;
+  readonly initialExercise: ExerciseParams;
   setView(view: CameraViewId): void;
   setAids(aids: VisualAids): void;
+  setExercise(params: ExerciseParams): void;
   dispose(): void;
 };
 
@@ -35,11 +39,17 @@ export function mountScene(
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = PCFSoftShadowMap;
   const scene = createStage();
-  const cast = createCast(config);
-  cast.showProgress(config.progress);
-  for (const { actor, overlays } of cast.members) {
-    scene.add(actor.rig.group, overlays.object);
-  }
+  let current = config;
+  let progress = config.progress;
+  const castFor = (next: SceneConfig) => {
+    const created = createCast(next);
+    created.showProgress(progress);
+    for (const { actor, overlays } of created.members) {
+      scene.add(actor.rig.group, overlays.object);
+    }
+    return created;
+  };
+  let cast = castFor(config);
   const camera = createCamera(1, CAMERA_VIEW_POSITIONS[config.view]);
   const controls = createCameraControls(camera, canvas);
   const transition = createViewTransition(camera, controls, config.view);
@@ -60,7 +70,8 @@ export function mountScene(
   let frame = 0;
   const render = () => {
     if (config.animate) {
-      cast.showProgress(progressAtTime(config.progress, clock() - start));
+      progress = progressAtTime(config.progress, clock() - start);
+      cast.showProgress(progress);
     }
     transition.step(clock());
     controls.update();
@@ -78,8 +89,20 @@ export function mountScene(
   return {
     initialView: config.view,
     initialAids: config.aids,
+    initialExercise: { exercise: config.exercise, range: config.range, load: config.load },
     setAids(aids) {
+      current = { ...current, aids };
       cast.setAids(aids);
+    },
+    setExercise(params) {
+      current = { ...current, ...params };
+      for (const { actor, overlays } of cast.members) {
+        disposeObject(actor.rig.group);
+        disposeObject(overlays.object);
+      }
+      cast = castFor(current);
+      cast.arrange(view);
+      resize();
     },
     setView(next) {
       view = next;

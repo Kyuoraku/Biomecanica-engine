@@ -18,6 +18,8 @@ import {
 } from "../helpers/locales";
 import { noopSceneMounter } from "../helpers/scene";
 
+const LANGUAGE_LABEL = new RegExp(`${es.language.label}|${en.language.label}`);
+
 function renderApp() {
   const translator = createTranslator({ document });
   return { translator, ...render(<App translator={translator} mountScene={noopSceneMounter} />) };
@@ -64,7 +66,9 @@ describe("S-05 Idiomas: español e inglés", () => {
     const header = container.querySelector("header");
     const location = window.location.href;
     await act(async () => {
-      fireEvent.change(screen.getByRole("combobox"), { target: { value: "en" } });
+      fireEvent.change(screen.getByRole("combobox", { name: LANGUAGE_LABEL }), {
+        target: { value: "en" },
+      });
     });
     expect(screen.getByRole("heading", { level: 1 }).textContent).toBe(en.home.title);
     expect(screen.getByText(en.home.subtitle)).toBeTruthy();
@@ -78,7 +82,9 @@ describe("S-05 Idiomas: español e inglés", () => {
     stubBrowserLanguages(["es-AR"]);
     const { translator } = renderApp();
     await act(async () => {
-      fireEvent.change(screen.getByRole("combobox"), { target: { value: "fr" } });
+      fireEvent.change(screen.getByRole("combobox", { name: LANGUAGE_LABEL }), {
+        target: { value: "fr" },
+      });
     });
     expect(activeLanguage(translator)).toBe("es");
     expect(screen.getByRole("heading", { level: 1 }).textContent).toBe(es.home.title);
@@ -89,7 +95,9 @@ describe("S-05 Idiomas: español e inglés", () => {
     stubBrowserLanguages(["es-AR"]);
     const { unmount } = renderApp();
     await act(async () => {
-      fireEvent.change(screen.getByRole("combobox"), { target: { value: "en" } });
+      fireEvent.change(screen.getByRole("combobox", { name: LANGUAGE_LABEL }), {
+        target: { value: "en" },
+      });
     });
     unmount();
     expect(localStorage.getItem(LANGUAGE_STORAGE_KEY)).toBe("en");
@@ -115,7 +123,7 @@ describe("S-05 Idiomas: español e inglés", () => {
   it("[S-05.5][triste] una clave de más, una de menos o una usada que no existe se detectan", () => {
     expect(findKeyDifferences(spanishWithExtraKey, englishMissingKey)).toEqual(["home.subtitle"]);
     const used = extractUsedKeys(sourceUsingMissingKeys);
-    expect(findMissingKeys(used, es)).toEqual(["menu.open", "exercises.names."]);
+    expect(findMissingKeys(used, es)).toEqual(["menu.open", "muscles.names."]);
     expect(findUnusedKeys({ exact: [], prefixes: [] }, englishMissingKey)).toEqual([
       "home.title",
       "language.label",

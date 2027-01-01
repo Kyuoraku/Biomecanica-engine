@@ -3,6 +3,8 @@ import en from "../../src/locales/en.json" with { type: "json" };
 import es from "../../src/locales/es.json" with { type: "json" };
 import { captureEvidence } from "../helpers/evidence";
 
+const LANGUAGE_SELECT = ".language-selector__select";
+
 test.describe("navegador en inglés", () => {
   test.use({ locale: "en-US" });
 
@@ -36,7 +38,7 @@ test.describe("navegador en español", () => {
   }, testInfo) => {
     await page.goto("/");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(es.home.title);
-    await page.getByRole("combobox").selectOption("en");
+    await page.locator(LANGUAGE_SELECT).selectOption("en");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(en.home.title);
     await captureEvidence(page, testInfo, "S-05.3-cambio-a-ingles");
   });
@@ -45,10 +47,10 @@ test.describe("navegador en español", () => {
     page,
   }, testInfo) => {
     await page.goto("/");
-    await page.getByRole("combobox").selectOption("en");
+    await page.locator(LANGUAGE_SELECT).selectOption("en");
     await page.reload();
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(en.home.title);
-    await expect(page.getByRole("combobox")).toHaveValue("en");
+    await expect(page.locator(LANGUAGE_SELECT)).toHaveValue("en");
     await captureEvidence(page, testInfo, "S-05.4-eleccion-recordada");
   });
 });
